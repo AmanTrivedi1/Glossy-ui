@@ -1,0 +1,146 @@
+---
+title: Field
+description: Compose accessible labels, controls, descriptions and validation messages.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Field
+</div>
+
+# Field
+
+The Field family provides composable structure for labels, controls, descriptions and validation messages. It does not own form state or depend on a particular control; use it with the current Glossy UI Input and future Textarea, Select, Checkbox, Radio Group or Switch components.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+## Preview
+
+<ComponentPreview name="field-basic" />
+
+## Composition
+
+A typical field is composed from `Field`, a native `FieldLabel`, a control, optional `FieldDescription`, and optional `FieldError`. Associate the label with the control using `htmlFor` and `id`. Connect descriptions and errors explicitly with `aria-describedby`; Field does not generate IDs or clone controls.
+
+## FieldGroup
+
+Use `FieldGroup` to stack related fields with consistent spacing. It can also be styled by its parent for grids and other layouts.
+
+<ComponentPreview name="field-group" />
+
+## Grid layout
+
+Use standard CSS grid utilities on `FieldGroup` for side-by-side layouts. Choose breakpoints appropriate for the container and keep a single-column layout available at narrow widths.
+
+<ComponentPreview name="field-grid" />
+
+## Orientation
+
+Fields are vertical by default. `orientation="horizontal"` aligns content and the control in a row; put the label and description in `FieldContent` to keep them grouped. `orientation="responsive"` stays vertical until the surrounding `FieldGroup` container reaches the medium container breakpoint.
+
+<ComponentPreview name="field-horizontal" />
+
+<ComponentPreview name="field-responsive" />
+
+## Disabled
+
+`data-disabled` styles the Field block only; it does not disable controls. Set the native `disabled` attribute on each control as well to prevent interaction and exclude it from form submission. A disabled `FieldSet` uses native fieldset behavior.
+
+<ComponentPreview name="field-disabled" />
+
+## Invalid and error messages
+
+Set `data-invalid` on the Field for group styling and `aria-invalid="true"` on the invalid control for assistive technology. `FieldError` can render children or message-shaped entries in its `errors` prop; duplicate messages are removed. Associate the error with the control using `aria-describedby`.
+
+<ComponentPreview name="field-invalid" />
+
+<ComponentPreview name="field-errors" />
+
+## Required
+
+Use the native `required` attribute to participate in browser constraint validation. Provide a visible label and describe the requirement in the label or nearby text.
+
+<ComponentPreview name="field-required" />
+
+## FieldSet and FieldLegend
+
+Use `FieldSet` and `FieldLegend` for semantically related controls. They render native `fieldset` and `legend` elements. The `label` legend variant provides a smaller visual treatment for nested groups.
+
+<ComponentPreview name="field-set" />
+
+## FieldTitle
+
+`FieldTitle` is a visual title for a composite control; it is not a label. Provide the control with its own accessible name, such as `aria-label`, or pair it with a real `FieldLabel`.
+
+<ComponentPreview name="field-title" />
+
+## FieldSeparator
+
+`FieldSeparator` uses the exported Glossy UI `Separator` for its decorative rule and can show a short caption between sections.
+
+<ComponentPreview name="field-separator" />
+
+## Right-to-left
+
+Field layout inherits the native `dir` attribute. Horizontal grid layouts follow the inline direction, while component spacing uses logical CSS properties. Set direction on the relevant form or group; keep individual values such as URLs explicitly LTR only when their content requires it.
+
+<ComponentPreview name="field-rtl" />
+
+## Accessibility
+
+- Use `FieldLabel` as a native `<label>` and associate it with the control using `htmlFor`/`id` or nesting.
+- Placeholder text is not a label.
+- Use `FieldDescription` and `FieldError` IDs in the control's `aria-describedby`.
+- Mark invalid controls with `aria-invalid`; Field styling alone does not communicate errors to assistive technology.
+- `FieldSet` and `FieldLegend` provide native group semantics.
+- Field layout components do not intercept keyboard behavior, manage values, or alter the native control's form semantics.
+
+## API reference
+
+The Field components extend native HTML props for their rendered elements. Orientation and FieldError message inputs are the family-specific props.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Field.orientation",
+      type: '"vertical" | "horizontal" | "responsive"',
+      defaultValue: '"vertical"',
+      description:
+        "Sets the Field layout. Responsive orientation uses the containing FieldGroup.",
+    },
+    {
+      name: "Field data-invalid",
+      type: "boolean",
+      description: "Applies invalid styling to the Field and its label.",
+    },
+    {
+      name: "Field data-disabled",
+      type: "boolean",
+      description:
+        "Applies disabled styling only; set disabled on native controls separately.",
+    },
+    {
+      name: "FieldError.errors",
+      type: "readonly (string | { message?: string } | null | undefined)[]",
+      description:
+        "Renders unique non-empty messages as a single message or a list.",
+    },
+    {
+      name: "FieldLegend.variant",
+      type: '"legend" | "label"',
+      defaultValue: '"legend"',
+      description: "Selects the standard or compact legend typography.",
+    },
+    {
+      name: "Other props",
+      type: "Native props for the rendered HTML element",
+      description:
+        "Field, FieldGroup, FieldContent and FieldSet forward div/fieldset props; labels, descriptions, legends and errors forward native element props.",
+    },
+  ]}
+/>
+
+## Related components
+
+Available: [Input](/components/input), [Button](/components/button), [Card](/components/card) and [Separator](/components/separator). InputGroup and ButtonGroup are future separate component families; they are not included in this release.

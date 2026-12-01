@@ -1,0 +1,250 @@
+@import "tailwindcss";
+@import "@glossy-ui/styles/tailwind-source.css";
+@source "../../../packages/react/src";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer components {
+  .docs-code-content pre {
+    min-width: max-content;
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    white-space: pre;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+
+  .docs-code-content pre[data-theme] {
+    color: var(--shiki-light);
+  }
+
+  .docs-code-content pre[data-theme] span {
+    color: var(--shiki-light);
+  }
+
+  .dark .docs-code-content pre[data-theme] {
+    color: var(--shiki-dark);
+  }
+
+  .dark .docs-code-content pre[data-theme] span {
+    color: var(--shiki-dark);
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --glossy-font-sans: var(--font-geist-sans);
+}
+
+@layer components {
+  .marketing-page {
+    --marketing-stage-blue-glow: color-mix(
+      in oklab,
+      var(--glossy-primary) 42%,
+      transparent
+    );
+    --marketing-violet-glow: oklch(0.56 0.2 300 / 0.22);
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    background-color: var(--glossy-background);
+  }
+
+  .light .marketing-page {
+    --marketing-stage-blue-glow: color-mix(
+      in oklab,
+      var(--glossy-primary) 24%,
+      transparent
+    );
+    --marketing-violet-glow: oklch(0.7 0.13 300 / 0.12);
+  }
+
+  .marketing-showcase-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--glossy-radius-xl);
+    background:
+      radial-gradient(
+        ellipse at 15% 10%,
+        var(--marketing-stage-blue-glow),
+        transparent 44%
+      ),
+      radial-gradient(
+        ellipse at 84% 78%,
+        var(--marketing-violet-glow),
+        transparent 46%
+      ),
+      color-mix(in oklab, var(--glossy-background) 78%, var(--glossy-surface));
+  }
+
+  .marketing-showcase-stage::before,
+  .marketing-showcase-stage::after {
+    position: absolute;
+    z-index: 0;
+    border: 1px solid color-mix(in oklab, var(--glossy-glass-border) 70%, transparent);
+    border-radius: 50%;
+    pointer-events: none;
+    content: "";
+  }
+
+  .marketing-showcase-stage::before {
+    top: -62%;
+    left: -18%;
+    width: 76%;
+    aspect-ratio: 1;
+    transform: rotate(-18deg);
+  }
+
+  .marketing-showcase-stage::after {
+    right: -17%;
+    bottom: -72%;
+    width: 84%;
+    aspect-ratio: 1;
+    transform: rotate(12deg);
+  }
+
+  .marketing-orb {
+    position: absolute;
+    z-index: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: var(--glossy-shadow-glass);
+  }
+
+  .marketing-orb-blue {
+    top: 11%;
+    left: 7%;
+    width: clamp(3.5rem, 8vw, 6.5rem);
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 32% 28%, white 0%, #82aaff 8%, #3268e9 34%, transparent 74%);
+  }
+
+  .marketing-orb-violet {
+    top: 18%;
+    right: 7%;
+    width: clamp(2.75rem, 6vw, 4.5rem);
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 32% 28%, white 0%, #dfa3ff 8%, #9a45da 38%, transparent 76%);
+  }
+
+  .marketing-orb-teal {
+    bottom: 8%;
+    left: 13%;
+    width: clamp(2rem, 4vw, 3rem);
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 32% 28%, white 0%, #8deee5 9%, #269d9b 40%, transparent 76%);
+  }
+
+  .marketing-orb-rose {
+    right: 12%;
+    bottom: 7%;
+    width: clamp(3rem, 7vw, 5rem);
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 32% 28%, white 0%, #ffb1cf 8%, #d54e91 40%, transparent 76%);
+  }
+
+  .card-glass-environment {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(
+        ellipse at 12% 0%,
+        rgb(248 239 225 / 0.96) 0%,
+        transparent 42%
+      ),
+      radial-gradient(
+        ellipse at 90% 80%,
+        rgb(67 49 40 / 0.62) 0%,
+        transparent 51%
+      ),
+      linear-gradient(128deg, #c8b49d 0%, #887365 48%, #d1c2ae 100%);
+  }
+
+  .card-glass-environment::before,
+  .card-glass-environment::after {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+    content: "";
+  }
+
+  .card-glass-environment::before {
+    top: -45%;
+    left: -22%;
+    width: 125%;
+    height: 95%;
+    border: 1px solid rgb(255 255 255 / 0.42);
+    background: linear-gradient(
+      138deg,
+      rgb(255 255 255 / 0.28),
+      transparent 56%
+    );
+    transform: rotate(-13deg);
+  }
+
+  .card-glass-environment::after {
+    right: -28%;
+    bottom: -42%;
+    width: 112%;
+    height: 70%;
+    border: 1px solid rgb(64 45 35 / 0.2);
+    background: linear-gradient(
+      140deg,
+      rgb(255 255 255 / 0.14),
+      rgb(58 43 35 / 0.18) 68%
+    );
+    transform: rotate(-18deg);
+  }
+
+  section.dark .card-glass-environment {
+    background:
+      radial-gradient(
+        ellipse at 10% 12%,
+        rgb(150 107 77 / 0.6) 0%,
+        transparent 42%
+      ),
+      radial-gradient(
+        ellipse at 92% 84%,
+        rgb(220 196 168 / 0.28) 0%,
+        transparent 54%
+      ),
+      linear-gradient(130deg, #2c2521 0%, #58463b 48%, #191715 100%);
+  }
+
+  section.dark .card-glass-environment::before {
+    border-color: rgb(255 255 255 / 0.2);
+    background: linear-gradient(
+      138deg,
+      rgb(255 255 255 / 0.14),
+      transparent 56%
+    );
+  }
+
+  section.dark .card-glass-environment::after {
+    border-color: rgb(255 255 255 / 0.12);
+    background: linear-gradient(
+      140deg,
+      rgb(255 255 255 / 0.08),
+      rgb(0 0 0 / 0.24) 68%
+    );
+  }
+}

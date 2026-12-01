@@ -1,0 +1,16 @@
+:root {
+  --glossy-neutral-0: oklch(1 0 0);
+  --glossy-neutral-50: oklch(0.985 0.003 260);
+  --glossy-neutral-100: oklch(0.96 0.004 260);
+  --glossy-neutral-200: oklch(0.91 0.006 260);
+  --glossy-neutral-300: oklch(0.83 0.008 260);
+  --glossy-neutral-400: oklch(0.68 0.01 260);
+  --glossy-neutral-500: oklch(0.53 0.012 260);
+  --glossy-neutral-600: oklch(0.42 0.014 260);
+  --glossy-neutral-700: oklch(0.33 0.014 260);
+  --glossy-neutral-800: oklch(0.25 0.014 260);
+  --glossy-neutral-900: oklch(0.19 0.014 260);
+  --glossy-neutral-950: oklch(0.14 0.014 260);
+  --glossy-blue-300: oklch(0.77 0.12 260);
+  --glossy-blue-700: oklch(0.46 0.18 260);
+}

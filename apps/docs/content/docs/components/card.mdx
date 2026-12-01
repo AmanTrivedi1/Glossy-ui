@@ -1,0 +1,104 @@
+---
+title: Card
+description: A composable surface with default, glass, and elevated variants.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Card
+</div>
+
+# Card
+
+A composable surface with default, glass, and elevated variants.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+## Preview
+
+The glass Card is the real exported component, rendered over the existing preview environment in both themes.
+
+<ComponentPreview name="card-glass-composition" />
+
+## Usage
+
+Compose the exported parts to structure a Card. The subcomponents render semantic heading and paragraph elements where their API specifies them; content remains application-owned.
+
+```tsx title="glass-card.tsx"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@glossy-ui/react";
+
+export function SearchCard() {
+  return (
+    <Card variant="glass">
+      <CardHeader>
+        <CardTitle>Search or ask</CardTitle>
+        <CardDescription>Find something across your workspace.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p>Search applications, files, or actions.</p>
+      </CardContent>
+      <CardFooter>
+        <span>Ready to search</span>
+      </CardFooter>
+    </Card>
+  );
+}
+```
+
+## Examples and variants
+
+<ComponentPreview name="card-variants" />
+
+## API reference
+
+Card is a div wrapper; its composition parts forward attributes to their documented native element.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Card",
+      type: 'ComponentPropsWithoutRef<"div">',
+      description: "Native div attributes and className are forwarded.",
+    },
+    {
+      name: "variant",
+      type: '"default" | "glass" | "elevated"',
+      defaultValue: '"default"',
+      description:
+        "Selects the semantic surface, shared glass, or raised surface.",
+    },
+    {
+      name: "CardHeader",
+      type: 'ComponentPropsWithoutRef<"div">',
+      description: "Header region; accepts native div attributes and className.",
+    },
+    {
+      name: "CardTitle",
+      type: 'ComponentPropsWithoutRef<"h3">',
+      description: "Title element rendered as an h3.",
+    },
+    {
+      name: "CardDescription",
+      type: 'ComponentPropsWithoutRef<"p">',
+      description: "Description paragraph.",
+    },
+    {
+      name: "CardContent",
+      type: 'ComponentPropsWithoutRef<"div">',
+      description: "Main content region.",
+    },
+    {
+      name: "CardFooter",
+      type: 'ComponentPropsWithoutRef<"div">',
+      description: "Footer region.",
+    },
+  ]}
+/>

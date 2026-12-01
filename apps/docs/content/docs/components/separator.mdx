@@ -1,0 +1,88 @@
+---
+title: Separator
+description: A subtle divider for grouping related content.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Separator
+</div>
+
+# Separator
+
+A subtle horizontal or vertical divider for grouping related content.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+## Preview
+
+The examples use the exported Separator component. Their live previews, displayed source and copied source all come from the registered TSX files.
+
+<ComponentPreview name="separator-basic" />
+
+## Usage
+
+Import `Separator` from `@glossy-ui/react` in applications that consume the workspace package.
+
+## Horizontal orientation
+
+Horizontal is the default orientation. Render `<Separator />` between content groups, or set `orientation="horizontal"` explicitly. Spacing is controlled by the parent layout.
+
+<ComponentPreview name="separator-horizontal" />
+
+## Vertical orientation
+
+Set `orientation="vertical"` inside a parent with a defined height or cross-axis size. The separator fills that available height.
+
+<ComponentPreview name="separator-vertical" />
+
+## Content groups
+
+Place separators between related sections. The component itself adds no large margins, so spacing remains owned by the surrounding layout.
+
+<ComponentPreview name="separator-content" />
+
+## Accessibility
+
+Separators are decorative by default and are hidden from assistive technology. Set `decorative={false}` to expose the element as a semantic separator with its horizontal or vertical orientation. A separator is not interactive and does not need to be keyboard-focusable.
+
+<ComponentPreview name="separator-accessibility" />
+
+## API reference
+
+`Separator` renders a `div`, forwards native div attributes and refs, and manages its semantic role and orientation from its props.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      defaultValue: '"horizontal"',
+      description: "Controls the divider direction and semantic orientation.",
+    },
+    {
+      name: "decorative",
+      type: "boolean",
+      defaultValue: "true",
+      description:
+        "Hides decorative separators from the accessibility tree. Set false to expose role=separator.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Adds classes to the native div element.",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      description: "Receives a ref to the rendered div.",
+    },
+    {
+      name: "Other div props",
+      type: 'Omit<ComponentPropsWithoutRef<"div">, "role" | "aria-orientation">',
+      description:
+        "Standard div attributes are forwarded; role and aria-orientation are controlled by orientation and decorative.",
+    },
+  ]}
+/>

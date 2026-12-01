@@ -1,0 +1,35 @@
+.dark {
+  color-scheme: dark;
+  --glossy-background: var(--glossy-neutral-950);
+  --glossy-foreground: var(--glossy-neutral-50);
+  --glossy-surface: color-mix(in oklab, var(--glossy-neutral-800) 86%, transparent);
+  --glossy-surface-raised: var(--glossy-neutral-900);
+  --glossy-primary: var(--glossy-blue-300);
+  --glossy-primary-foreground: var(--glossy-neutral-950);
+  --glossy-danger: oklch(0.72 0.14 25);
+  --glossy-border: color-mix(in oklab, var(--glossy-neutral-400) 36%, transparent);
+  --glossy-glass-border: color-mix(in oklab, var(--glossy-neutral-0) 24%, transparent);
+  --glossy-focus: var(--glossy-blue-300);
+  --glossy-glass-fallback: var(--glossy-neutral-900);
+  --glossy-glass-highlight: rgb(255 255 255 / 0.42);
+  --glossy-glass-surface: color-mix(in oklab, var(--glossy-neutral-900) 28%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark) {
+    color-scheme: dark;
+    --glossy-background: var(--glossy-neutral-950);
+    --glossy-foreground: var(--glossy-neutral-50);
+    --glossy-surface: color-mix(in oklab, var(--glossy-neutral-800) 86%, transparent);
+    --glossy-surface-raised: var(--glossy-neutral-900);
+    --glossy-primary: var(--glossy-blue-300);
+    --glossy-primary-foreground: var(--glossy-neutral-950);
+    --glossy-danger: oklch(0.72 0.14 25);
+    --glossy-border: color-mix(in oklab, var(--glossy-neutral-400) 36%, transparent);
+    --glossy-glass-border: color-mix(in oklab, var(--glossy-neutral-0) 24%, transparent);
+    --glossy-focus: var(--glossy-blue-300);
+    --glossy-glass-fallback: var(--glossy-neutral-900);
+    --glossy-glass-highlight: rgb(255 255 255 / 0.42);
+    --glossy-glass-surface: color-mix(in oklab, var(--glossy-neutral-900) 28%, transparent);
+  }
+}

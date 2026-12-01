@@ -1,0 +1,4 @@
+:root {
+  --glossy-control-size: 2.5rem;
+  --glossy-control-radius: var(--glossy-radius-lg);
+}

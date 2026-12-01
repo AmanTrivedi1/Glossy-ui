@@ -1,0 +1,194 @@
+---
+title: Input
+description: A native input control with Glossy UI surfaces and variants.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Input
+</div>
+
+# Input
+
+Input wraps the native HTML `<input>` element with Glossy UI styling. Use it for single-line text and native form controls. Compose it with `Field` and `FieldLabel` when a labeled field is appropriate. For multi-line text, use a textarea element until a dedicated Glossy UI Textarea component is available.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+## Preview
+
+The basic preview composes the exported `Input`, `Field`, and `FieldLabel`. The live control, displayed source, and copied source come from the registered TSX example.
+
+<ComponentPreview name="input-basic" />
+
+## Field composition
+
+Use the control-agnostic [Field](/components/field) family to compose Input with an associated label, optional description, and validation message. Field does not add form state or alter Input's native behavior. The [Field documentation](/components/field) covers the full composition API and grouped layouts.
+
+## FieldGroup and layouts
+
+Use FieldGroup to organize related Inputs; use grid utilities for columns and responsive Field orientation for label/control rows. Set group spacing to suit the surrounding form.
+
+<ComponentPreview name="field-group" />
+
+<ComponentPreview name="field-grid" />
+
+<ComponentPreview name="field-responsive" />
+
+## Import
+
+Import `Input` from the public `@glossy-ui/react` package entry point. The examples that use Field composition import those components from the same entry point.
+
+## Input types
+
+The native `type` attribute is forwarded. Browser validation and interaction remain native; text-like types share the field surface, while native controls such as checkbox, radio, range and color retain their browser-managed appearance.
+
+<ComponentPreview name="input-types" />
+
+## Ref forwarding
+
+The forwarded ref targets the native `HTMLInputElement`, so callers can use standard focus, selection and form-library integration patterns.
+
+<ComponentPreview name="input-ref" />
+
+## Variants
+
+The default variant uses the semantic surface tokens. The glass variant reuses the shared `.glossy-glass` material.
+
+<ComponentPreview name="input-variants" />
+
+## Sizes
+
+String values `sm`, `md` and `lg` set the visual control size. A numeric `size` remains the native HTML character-width attribute; omit it for the default full-width field or use `className` to control width.
+
+<ComponentPreview name="input-sizes" />
+
+## Disabled
+
+The native `disabled` attribute prevents interaction and excludes the field from form submission.
+
+<ComponentPreview name="input-disabled" />
+
+The example also uses `Field data-disabled` so its label reflects the disabled state. The data attribute only styles the Field; the Input still needs its native `disabled` attribute.
+
+<ComponentPreview name="field-disabled" />
+
+## Read-only
+
+`readOnly` prevents editing while leaving the value focusable and available for form submission. Unlike disabled inputs, read-only values are included in `FormData`.
+
+<ComponentPreview name="input-readonly" />
+
+## Invalid state
+
+Set `aria-invalid="true"` on the Input when its value is invalid. Use `Field data-invalid` for group styling and `FieldError` for the message, then associate the error ID using `aria-describedby`. Validation state management remains the application's responsibility.
+
+<ComponentPreview name="input-invalid" />
+
+<ComponentPreview name="field-invalid" />
+
+<ComponentPreview name="field-errors" />
+
+## Required
+
+The native `required` attribute participates in browser constraint validation. Always provide a visible label and indicate required status in nearby text where appropriate.
+
+<ComponentPreview name="input-required" />
+
+<ComponentPreview name="field-required" />
+
+## File input
+
+File inputs retain the browser's file picker and selected-file management. Use `accept` as a chooser hint and `multiple` to allow selecting more than one file; the server must still validate uploaded content.
+
+<ComponentPreview name="input-file" />
+
+## Controlled and uncontrolled usage
+
+Use `value` with `onChange` for controlled React state. Use `defaultValue` when the browser should manage the current value after initialization.
+
+<ComponentPreview name="input-controlled" />
+
+<ComponentPreview name="input-uncontrolled" />
+
+## Events
+
+Native React input events are forwarded unchanged, including change, focus, blur and keyboard events.
+
+<ComponentPreview name="input-events" />
+
+## Forms
+
+Input forwards native form attributes such as `name`, `required`, `min`, `max`, `pattern` and `autoComplete`. Browser validation runs before a valid form reaches its submit handler. The example demonstrates `FormData`, native reset, and how disabled values are omitted while read-only values remain submitted.
+
+<ComponentPreview name="input-form" />
+
+## Autocomplete
+
+Set `autoComplete` to a value appropriate to the information being collected. This allows browsers and password managers to offer relevant stored data.
+
+<ComponentPreview name="input-autocomplete" />
+
+## Right-to-left layouts
+
+Input inherits the native `dir` attribute. When using Field, set direction on the form or group; the layout uses the surrounding writing direction.
+
+<ComponentPreview name="field-rtl" />
+
+## Styling and customization
+
+`className` is forwarded to the input. Semantic tokens support light and dark themes; the `glass` variant uses the shared Liquid Glass material. Text-like fields fill their parent by default, while the parent layout or `className` controls responsive width. Native input types keep browser behavior instead of receiving an aggressive custom reset.
+
+## Accessibility
+
+Associate each input with a visible `FieldLabel` inside `Field`, using matching `htmlFor` and `id`; a native `<label>` remains appropriate when Field composition is not needed. Placeholder text is not a label. Use `aria-label` or `aria-labelledby` when a visible label is intentionally absent, and `aria-describedby` to associate `FieldDescription` and `FieldError`. Native keyboard behavior, focus, disabled state and input semantics are preserved; no redundant ARIA role is added.
+
+<ComponentPreview name="input-accessibility" />
+
+## API reference
+
+`Input` forwards native input props and refs. String sizes select visual dimensions; numeric `size` values preserve the native HTML attribute.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "variant",
+      type: 'InputVariant ("default" | "glass")',
+      defaultValue: '"default"',
+      description: "Selects the semantic surface or shared glass material.",
+    },
+    {
+      name: "size",
+      type: 'InputSize ("sm" | "md" | "lg") | number',
+      defaultValue: '"md"',
+      description:
+        "A string sets visual sizing; a number is forwarded as the native HTML size attribute.",
+    },
+    {
+      name: "type",
+      type: "HTMLInputTypeAttribute",
+      defaultValue: '"text"',
+      description: "Selects a native browser input type.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Adds classes to the native input element.",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLInputElement>",
+      description: "Receives a ref to the rendered input element.",
+    },
+    {
+      name: "Other input props",
+      type: 'Omit<ComponentPropsWithoutRef<"input">, "size">',
+      description:
+        "Native input attributes, events, form constraints and ARIA attributes are forwarded.",
+    },
+  ]}
+/>
+
+## Related components
+
+Available: [Field](/components/field), [Button](/components/button), [Card](/components/card) and [Separator](/components/separator). Planned separately: InputGroup, ButtonGroup and Textarea. Input does not include password visibility, search behavior or form validation state management.

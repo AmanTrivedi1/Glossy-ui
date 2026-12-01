@@ -1,0 +1,17 @@
+:root,
+.light {
+  color-scheme: light;
+  --glossy-background: var(--glossy-neutral-50);
+  --glossy-foreground: var(--glossy-neutral-950);
+  --glossy-surface: color-mix(in oklab, var(--glossy-neutral-0) 82%, transparent);
+  --glossy-surface-raised: var(--glossy-neutral-0);
+  --glossy-primary: var(--glossy-blue-700);
+  --glossy-primary-foreground: var(--glossy-neutral-0);
+  --glossy-danger: oklch(0.52 0.19 25);
+  --glossy-border: color-mix(in oklab, var(--glossy-neutral-500) 28%, transparent);
+  --glossy-glass-border: color-mix(in oklab, var(--glossy-neutral-0) 34%, transparent);
+  --glossy-focus: var(--glossy-blue-700);
+  --glossy-glass-fallback: var(--glossy-neutral-100);
+  --glossy-glass-highlight: rgb(255 255 255 / 0.56);
+  --glossy-glass-surface: color-mix(in oklab, var(--glossy-neutral-0) 22%, transparent);
+}

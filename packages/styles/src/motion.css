@@ -1,0 +1,26 @@
+:root {
+  --glossy-motion-duration-fast: 140ms;
+  --glossy-motion-duration-normal: 220ms;
+  --glossy-motion-easing-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --glossy-motion-distance: 0.35rem;
+}
+
+@keyframes glossy-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--glossy-motion-distance));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --glossy-motion-duration-fast: 1ms;
+    --glossy-motion-duration-normal: 1ms;
+    --glossy-motion-distance: 0;
+  }
+}

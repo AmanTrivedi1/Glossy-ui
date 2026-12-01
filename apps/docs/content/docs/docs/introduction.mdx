@@ -1,0 +1,47 @@
+---
+title: Introduction
+description: An overview of Glossy UI, its components, and design system.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Getting Started
+</div>
+
+# Introduction
+
+Glossy UI is an independent React component library built around reusable components, semantic tokens, and a shared Liquid Glass material.
+
+## Overview
+
+The canonical React components live in `packages/react`. They are framework-independent and consume CSS variables rather than managing application themes themselves.
+
+## Components
+
+<div className="grid gap-glossy-3 sm:grid-cols-2">
+  <a
+    className="rounded-glossy-lg border border-glossy-border bg-glossy-surface/60 p-glossy-4 hover:bg-glossy-surface-raised focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glossy-focus"
+    href="/components/button"
+  >
+    <h3 className="font-medium">Button</h3>
+    <div className="mt-glossy-2 text-glossy-sm text-glossy-foreground/70">
+      Native button with default and glass variants.
+    </div>
+  </a>
+  <a
+    className="rounded-glossy-lg border border-glossy-border bg-glossy-surface/60 p-glossy-4 hover:bg-glossy-surface-raised focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glossy-focus"
+    href="/components/card"
+  >
+    <h3 className="font-medium">Card</h3>
+    <div className="mt-glossy-2 text-glossy-sm text-glossy-foreground/70">
+      Composable surface with default, glass, and elevated variants.
+    </div>
+  </a>
+</div>
+
+## Design system
+
+Shared semantic tokens and material styles are maintained in `packages/styles`. The docs application provides its own theme preference; consumers remain free to choose their own theme-management solution.
+
+## Distribution status
+
+The React and styles packages are currently private workspace packages. Public component installation through a CLI and registry is planned, but is not available yet. See the [installation status](/docs/installation).

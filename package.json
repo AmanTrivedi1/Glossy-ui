@@ -1,0 +1,19 @@
+{
+  "name": "glossy-ui",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@glossy-ui/docs",
+    "dev:example": "turbo run dev --filter=@glossy-ui/next-example",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.13"
+  }
+}

@@ -1,0 +1,100 @@
+---
+title: Button
+description: A native, keyboard-accessible button with default and shared Liquid Glass variants.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Button
+</div>
+
+# Button
+
+A native, keyboard-accessible button with default and shared Liquid Glass variants.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+## Preview
+
+<ComponentPreview name="button-variants" />
+
+Live instances of the exported Button component, shown independently in Light and Dark themes.
+
+## Usage
+
+Button forwards native button attributes. Set `type` explicitly when using it inside a form.
+
+```tsx title="button-form.tsx"
+import { Button } from "@glossy-ui/react";
+
+export function SaveForm() {
+  return (
+    <form>
+      <Button type="submit">Save changes</Button>
+    </form>
+  );
+}
+```
+
+## Examples and variants
+
+<ComponentPreview name="button-sizes" />
+
+<ComponentPreview name="button-disabled" />
+
+There is no icon-specific prop. Since the component accepts standard button children, callers can compose their own icon and label as children; decorative icons should be hidden from assistive technology.
+
+## API reference
+
+Button props extend React's native button attributes.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "variant",
+      type: '"default" | "glass"',
+      defaultValue: '"default"',
+      description: "Selects the standard or shared Liquid Glass surface.",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "Sets the control height, padding, and text size.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Adds classes to the native button element.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "Button content. There is no dedicated icon prop.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Native button disabled state.",
+    },
+    {
+      name: "type",
+      type: '"button" | "submit" | "reset"',
+      description:
+        "Native button type; when omitted, the browser's native default applies.",
+    },
+    {
+      name: "onClick",
+      type: "MouseEventHandler<HTMLButtonElement>",
+      description: "Native button event handler.",
+    },
+    {
+      name: "Other button props",
+      type: "ComponentPropsWithoutRef<'button'>",
+      description:
+        "Standard React button attributes, including aria and form attributes, are forwarded.",
+    },
+  ]}
+/>

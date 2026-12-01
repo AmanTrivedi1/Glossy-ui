@@ -1,0 +1,40 @@
+---
+title: Theming
+description: How Glossy UI components consume semantic CSS variables and leave theme management to the application.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Getting Started
+</div>
+
+# Theming
+
+Components consume shared semantic CSS variables and leave theme preference management to the application.
+
+## Semantic tokens
+
+The canonical token definitions live in `packages/styles/src`. Use semantic colors so surfaces and text adapt together when the active theme changes.
+
+```css title="theme-tokens.css"
+:root {
+  color: var(--glossy-foreground);
+  background: var(--glossy-background);
+}
+
+.surface {
+  background: var(--glossy-glass-surface);
+  border-color: var(--glossy-glass-border);
+}
+```
+
+## Light and dark themes
+
+The shared stylesheet defines Light and Dark values for the same semantic variables. The documentation app uses `next-themes` for Light and Dark preferences; that preference provider belongs to the docs app and is not required by the React package.
+
+## Glass material
+
+Card and Button glass variants both use the canonical `.glossy-glass` material from the styles source. Components do not define separate glass surfaces or manage global theme state.
+
+## Consumer setup
+
+Public theme setup is not yet distributed separately from the workspace. The planned CLI will generate consumer-owned theme CSS; until then, these internal workspace tokens are documented for project development and review.
