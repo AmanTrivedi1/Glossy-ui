@@ -21,10 +21,24 @@
     "language": "tsx"
   },
   {
+    "id": "button-basic",
+    "sourceFile": "examples/button/button-basic.tsx",
+    "exportName": "ButtonBasic",
+    "title": "Basic Button",
+    "language": "tsx"
+  },
+  {
     "id": "card-glass-composition",
     "sourceFile": "examples/card/card-glass-composition.tsx",
     "exportName": "CardGlassComposition",
     "title": "Glass Card composition",
+    "language": "tsx"
+  },
+  {
+    "id": "card-image",
+    "sourceFile": "examples/card/card-image.tsx",
+    "exportName": "CardImage",
+    "title": "Image Card",
     "language": "tsx"
   },
   {
@@ -270,6 +284,223 @@
     "sourceFile": "examples/field/field-rtl.tsx",
     "exportName": "FieldRtl",
     "title": "Right-to-left fields",
+    "language": "tsx"
+  },
+  {
+    "id": "sheet-basic",
+    "sourceFile": "examples/sheet/sheet-basic.tsx",
+    "exportName": "SheetBasic",
+    "title": "Basic Sheet",
+    "language": "tsx"
+  },
+  {
+    "id": "sheet-placements",
+    "sourceFile": "examples/sheet/sheet-placements.tsx",
+    "exportName": "SheetPlacements",
+    "title": "Sheet placement",
+    "language": "tsx"
+  },
+  {
+    "id": "sheet-controlled",
+    "sourceFile": "examples/sheet/sheet-controlled.tsx",
+    "exportName": "SheetControlled",
+    "title": "Controlled Sheet",
+    "language": "tsx"
+  },
+  {
+    "id": "dropdown-basic-actions",
+    "sourceFile": "examples/dropdown-menu/dropdown-basic-actions.tsx",
+    "exportName": "DropdownBasicActions",
+    "title": "Basic actions",
+    "language": "tsx"
+  },
+  {
+    "id": "dropdown-selection",
+    "sourceFile": "examples/dropdown-menu/dropdown-selection.tsx",
+    "exportName": "DropdownSelection",
+    "title": "Checkbox and radio items",
+    "language": "tsx"
+  },
+  {
+    "id": "dropdown-submenu",
+    "sourceFile": "examples/dropdown-menu/dropdown-submenu.tsx",
+    "exportName": "DropdownSubmenu",
+    "title": "Nested submenu",
+    "language": "tsx"
+  },
+  {
+    "id": "dropdown-workspace-switcher",
+    "sourceFile": "examples/dropdown-menu/dropdown-workspace-switcher.tsx",
+    "exportName": "DropdownWorkspaceSwitcher",
+    "title": "Workspace switcher",
+    "language": "tsx"
+  },
+  {
+    "id": "dropdown-account-menu",
+    "sourceFile": "examples/dropdown-menu/dropdown-account-menu.tsx",
+    "exportName": "DropdownAccountMenu",
+    "title": "Account menu",
+    "language": "tsx"
+  },
+  {
+    "id": "dropdown-controlled-positioning",
+    "sourceFile": "examples/dropdown-menu/dropdown-controlled-positioning.tsx",
+    "exportName": "DropdownControlledPositioning",
+    "title": "Controlled state and positioning",
+    "language": "tsx"
+  },
+  {
+    "id": "collapsible-basic",
+    "sourceFile": "examples/collapsible/collapsible-basic.tsx",
+    "exportName": "CollapsibleBasic",
+    "title": "Basic Collapsible",
+    "language": "tsx"
+  },
+  {
+    "id": "collapsible-controlled",
+    "sourceFile": "examples/collapsible/collapsible-controlled.tsx",
+    "exportName": "CollapsibleControlled",
+    "title": "Controlled state",
+    "language": "tsx"
+  },
+  {
+    "id": "collapsible-settings",
+    "sourceFile": "examples/collapsible/collapsible-settings.tsx",
+    "exportName": "CollapsibleSettings",
+    "title": "Settings panel",
+    "language": "tsx"
+  },
+  {
+    "id": "collapsible-nested",
+    "sourceFile": "examples/collapsible/collapsible-nested.tsx",
+    "exportName": "CollapsibleNested",
+    "title": "Nested file tree",
+    "language": "tsx"
+  },
+  {
+    "id": "collapsible-disabled",
+    "sourceFile": "examples/collapsible/collapsible-disabled.tsx",
+    "exportName": "CollapsibleDisabled",
+    "title": "Disabled state",
+    "language": "tsx"
+  },
+  {
+    "id": "collapsible-button-trigger",
+    "sourceFile": "examples/collapsible/collapsible-button-trigger.tsx",
+    "exportName": "CollapsibleButtonTrigger",
+    "title": "Button trigger",
+    "language": "tsx"
+  },
+  {
+    "id": "collapsible-keyboard",
+    "sourceFile": "examples/collapsible/collapsible-keyboard.tsx",
+    "exportName": "CollapsibleKeyboard",
+    "title": "Keyboard accessibility",
+    "language": "tsx"
+  },
+  {
+    "id": "tooltip-basic",
+    "sourceFile": "examples/tooltip/tooltip-basic.tsx",
+    "exportName": "TooltipBasic",
+    "title": "Basic tooltip",
+    "language": "tsx"
+  },
+  {
+    "id": "tooltip-placements",
+    "sourceFile": "examples/tooltip/tooltip-placements.tsx",
+    "exportName": "TooltipPlacements",
+    "title": "Tooltip placements",
+    "language": "tsx"
+  },
+  {
+    "id": "tooltip-alignment-offset",
+    "sourceFile": "examples/tooltip/tooltip-alignment-offset.tsx",
+    "exportName": "TooltipAlignmentOffset",
+    "title": "Alignment and offset",
+    "language": "tsx"
+  },
+  {
+    "id": "tooltip-controlled",
+    "sourceFile": "examples/tooltip/tooltip-controlled.tsx",
+    "exportName": "TooltipControlled",
+    "title": "Controlled state and delay",
+    "language": "tsx"
+  },
+  {
+    "id": "tooltip-icon-button",
+    "sourceFile": "examples/tooltip/tooltip-icon-button.tsx",
+    "exportName": "TooltipIconButton",
+    "title": "Icon-only Button",
+    "language": "tsx"
+  },
+  {
+    "id": "tooltip-toolbar",
+    "sourceFile": "examples/tooltip/tooltip-toolbar.tsx",
+    "exportName": "TooltipToolbar",
+    "title": "Toolbar tooltips",
+    "language": "tsx"
+  },
+  {
+    "id": "tooltip-disabled",
+    "sourceFile": "examples/tooltip/tooltip-disabled.tsx",
+    "exportName": "TooltipDisabled",
+    "title": "Disabled trigger",
+    "language": "tsx"
+  },
+  {
+    "id": "sidebar-basic",
+    "sourceFile": "examples/sidebar/sidebar-basic.tsx",
+    "exportName": "SidebarBasic",
+    "title": "Basic Sidebar",
+    "language": "tsx"
+  },
+  {
+    "id": "sidebar-controlled",
+    "sourceFile": "examples/sidebar/sidebar-controlled.tsx",
+    "exportName": "SidebarControlled",
+    "title": "Controlled state",
+    "language": "tsx"
+  },
+  {
+    "id": "sidebar-variants",
+    "sourceFile": "examples/sidebar/sidebar-variants.tsx",
+    "exportName": "SidebarVariants",
+    "title": "Variants and collapse modes",
+    "language": "tsx"
+  },
+  {
+    "id": "sidebar-nested-navigation",
+    "sourceFile": "examples/sidebar/sidebar-nested-navigation.tsx",
+    "exportName": "SidebarNestedNavigation",
+    "title": "Nested navigation",
+    "language": "tsx"
+  },
+  {
+    "id": "sidebar-workspace-menus",
+    "sourceFile": "examples/sidebar/sidebar-workspace-menus.tsx",
+    "exportName": "SidebarWorkspaceMenus",
+    "title": "Workspace and account menus",
+    "language": "tsx"
+  },
+  {
+    "id": "sidebar-mobile",
+    "sourceFile": "examples/sidebar/sidebar-mobile.tsx",
+    "exportName": "SidebarMobile",
+    "title": "Responsive mobile Sidebar",
+    "language": "tsx"
+  },
+  {
+    "id": "sidebar-loading",
+    "sourceFile": "examples/sidebar/sidebar-loading.tsx",
+    "exportName": "SidebarLoading",
+    "title": "Loading navigation",
+    "language": "tsx"
+  },
+  {
+    "id": "sidebar-rtl",
+    "sourceFile": "examples/sidebar/sidebar-rtl.tsx",
+    "exportName": "SidebarRtl",
+    "title": "Right-to-left layout",
     "language": "tsx"
   }
 ]

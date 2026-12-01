@@ -15,39 +15,45 @@ A subtle horizontal or vertical divider for grouping related content.
 
 Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
 
-## Preview
+## Import
 
-The examples use the exported Separator component. Their live previews, displayed source and copied source all come from the registered TSX files.
+```tsx
+import { Separator } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+The default orientation is horizontal and decorative. Its surrounding layout controls spacing.
 
 <ComponentPreview name="separator-basic" />
 
-## Usage
+## Examples and variants
 
-Import `Separator` from `@glossy-ui/react` in applications that consume the workspace package.
-
-## Horizontal orientation
+### Horizontal orientation
 
 Horizontal is the default orientation. Render `<Separator />` between content groups, or set `orientation="horizontal"` explicitly. Spacing is controlled by the parent layout.
 
 <ComponentPreview name="separator-horizontal" />
 
-## Vertical orientation
+### Vertical orientation
 
 Set `orientation="vertical"` inside a parent with a defined height or cross-axis size. The separator fills that available height.
 
 <ComponentPreview name="separator-vertical" />
 
-## Content groups
+### Content groups
 
 Place separators between related sections. The component itself adds no large margins, so spacing remains owned by the surrounding layout.
 
 <ComponentPreview name="separator-content" />
 
+### Decorative and semantic separators
+
+<ComponentPreview name="separator-accessibility" />
+
 ## Accessibility
 
 Separators are decorative by default and are hidden from assistive technology. Set `decorative={false}` to expose the element as a semantic separator with its horizontal or vertical orientation. A separator is not interactive and does not need to be keyboard-focusable.
-
-<ComponentPreview name="separator-accessibility" />
 
 ## API reference
 
@@ -86,3 +92,7 @@ Separators are decorative by default and are hidden from assistive technology. S
     },
   ]}
 />
+
+## Related components
+
+Use [Field](/components/field) for labelled form controls and [Card](/components/card) to group related content.

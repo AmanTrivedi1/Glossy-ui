@@ -15,19 +15,39 @@ A native, keyboard-accessible button with default and shared Liquid Glass varian
 
 Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
 
-## Preview
+## Import
 
-<ComponentPreview name="button-variants" />
+```tsx title="button-import.tsx"
+import { Button } from "@glossy-ui/react";
+```
 
-Live instances of the exported Button component, shown independently in Light and Dark themes.
-
-## Usage
+## Basic usage
 
 Button forwards native button attributes. Set `type` explicitly when using it inside a form.
 
-```tsx title="button-form.tsx"
-import { Button } from "@glossy-ui/react";
+<ComponentPreview name="button-basic" />
 
+## Examples and variants
+
+### Variants
+
+<ComponentPreview name="button-variants" />
+
+Live examples of the exported Button component, styled by the documentation site's active theme.
+
+### Sizes
+
+<ComponentPreview name="button-sizes" />
+
+### Disabled
+
+<ComponentPreview name="button-disabled" />
+
+### Form submission
+
+Set `type="submit"` when the button should submit its containing form.
+
+```tsx title="button-form.tsx"
 export function SaveForm() {
   return (
     <form>
@@ -37,13 +57,9 @@ export function SaveForm() {
 }
 ```
 
-## Examples and variants
+## Accessibility
 
-<ComponentPreview name="button-sizes" />
-
-<ComponentPreview name="button-disabled" />
-
-There is no icon-specific prop. Since the component accepts standard button children, callers can compose their own icon and label as children; decorative icons should be hidden from assistive technology.
+Button renders a native button, preserving normal keyboard activation and focus behavior. Use a visible label or an accessible name for icon-only buttons; mark decorative icons as hidden from assistive technology. Set `type` explicitly inside forms to avoid unintended submission.
 
 ## API reference
 
@@ -98,3 +114,7 @@ Button props extend React's native button attributes.
     },
   ]}
 />
+
+## Related components
+
+Use Button as an actionable trigger for [Tooltip](/components/tooltip), [Dropdown Menu](/components/dropdown-menu), or [Sheet](/components/sheet).

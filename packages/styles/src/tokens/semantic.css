@@ -3,6 +3,7 @@
   --color-glossy-foreground: var(--glossy-foreground);
   --color-glossy-surface: var(--glossy-surface);
   --color-glossy-surface-raised: var(--glossy-surface-raised);
+  --color-glossy-surface-hover: var(--glossy-surface-hover);
   --color-glossy-primary: var(--glossy-primary);
   --color-glossy-primary-foreground: var(--glossy-primary-foreground);
   --color-glossy-danger: var(--glossy-danger);

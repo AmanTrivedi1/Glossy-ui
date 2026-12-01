@@ -1,9 +1,9 @@
-import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { basename, isAbsolute, relative, resolve, sep } from "node:path";
+import { isAbsolute, relative, resolve, sep } from "node:path";
 import { defineConfig, defineDocs } from "fumadocs-mdx/config";
 import rehypePrettyCode from "rehype-pretty-code";
 import type { ShikiTransformer } from "shiki";
+import { codeThemes } from "./code-themes";
 
 type ExampleDefinition = {
   id: string;
@@ -37,35 +37,44 @@ function readExampleName(node: AstNode, filePath: string) {
   return nameAttribute.value;
 }
 
-function createExampleSourcePlugin() {
+function createExampleRegistryPlugin() {
   const appRoot = process.cwd();
   const examplesRoot = resolve(appRoot, "examples");
   const registryPath = resolve(examplesRoot, "registry.json");
-  const registryValue: unknown = JSON.parse(
-    readFileSync(registryPath, "utf8"),
-  );
 
-  if (!Array.isArray(registryValue)) {
-    throw new Error("The example registry must be an array.");
+  async function readExamples() {
+    const registryValue: unknown = JSON.parse(
+      await readFile(registryPath, "utf8"),
+    );
+
+    if (!Array.isArray(registryValue)) {
+      throw new Error("The example registry must be an array.");
+    }
+
+    const examples = new Map<string, ExampleDefinition>();
+    for (const value of registryValue) {
+      if (
+        !isRecord(value) ||
+        typeof value.id !== "string" ||
+        typeof value.sourceFile !== "string" ||
+        typeof value.exportName !== "string"
+      ) {
+        throw new Error("The example registry contains an invalid entry.");
+      }
+      if (examples.has(value.id)) {
+        throw new Error(`Duplicate example ID "${value.id}".`);
+      }
+      examples.set(value.id, value as ExampleDefinition);
+    }
+
+    return examples;
   }
 
-  const examples = new Map<string, ExampleDefinition>();
-  for (const value of registryValue) {
-    if (
-      !isRecord(value) ||
-      typeof value.id !== "string" ||
-      typeof value.sourceFile !== "string" ||
-      typeof value.exportName !== "string"
-    ) {
-      throw new Error("The example registry contains an invalid entry.");
-    }
-    if (examples.has(value.id)) {
-      throw new Error(`Duplicate example ID "${value.id}".`);
-    }
-    examples.set(value.id, value as ExampleDefinition);
-  }
-
-  async function visit(node: unknown, filePath: string) {
+  async function visit(
+    node: unknown,
+    filePath: string,
+    examples: Map<string, ExampleDefinition>,
+  ) {
     if (!isRecord(node)) {
       return;
     }
@@ -102,42 +111,22 @@ function createExampleSourcePlugin() {
         );
       }
 
-      const source = await readFile(sourcePath, "utf8");
-      node.children = [
-        {
-          type: "mdxJsxFlowElement",
-          name: "PreviewCode",
-          attributes: [],
-          children: [
-            {
-              type: "code",
-              lang: example.language ?? "tsx",
-              meta: `title="${basename(example.sourceFile)}"`,
-              value: source,
-              data: {
-                hProperties: {
-                  __raw__: source,
-                },
-              },
-            },
-          ],
-        },
-      ];
     }
 
     if (Array.isArray(node.children)) {
       for (const child of node.children) {
-        await visit(child, filePath);
+        await visit(child, filePath, examples);
       }
     }
   }
 
   return async (tree: unknown, file: unknown) => {
+    const examples = await readExamples();
     const filePath =
       isRecord(file) && typeof file.path === "string"
         ? file.path
         : "documentation content";
-    await visit(tree, filePath);
+    await visit(tree, filePath, examples);
   };
 }
 
@@ -159,16 +148,13 @@ const rawCodeTransformer: ShikiTransformer = {
 export default defineConfig({
   mdxOptions: {
     rehypeCodeOptions: false,
-    remarkPlugins: (plugins) => [createExampleSourcePlugin, ...plugins],
+    remarkPlugins: (plugins) => [createExampleRegistryPlugin, ...plugins],
     rehypePlugins: (plugins) => [
       [
         rehypePrettyCode,
         {
           keepBackground: false,
-          theme: {
-            dark: "github-dark-default",
-            light: "github-light-default",
-          },
+          theme: codeThemes,
           transformers: [rawCodeTransformer],
         },
       ],

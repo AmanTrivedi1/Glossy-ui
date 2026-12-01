@@ -1,0 +1,143 @@
+---
+title: Sheet
+description: A composable, modal panel that slides in from a viewport edge.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Sheet
+</div>
+
+# Sheet
+
+Sheet presents focused content in a panel attached to one edge of the viewport. It supports four placements, responsive sizing, and controlled or uncontrolled open state.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+For local development in this monorepo, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+`Sheet` is uncontrolled by default. Compose its trigger, content, and optional close action:
+
+<ComponentPreview name="sheet-basic" />
+
+## Examples and variants
+
+### Placement and sizing
+
+Set `side` to `top`, `right`, `bottom`, or `left`. The default size is `md`; choose `sm`, `lg`, or `full` as needed. `className` and `style` can further customize the panel.
+
+<ComponentPreview name="sheet-placements" />
+
+### Controlled state
+
+Pass `open` and `onOpenChange` when the parent needs to control the Sheet. Use `defaultOpen` for an uncontrolled Sheet that should initially be open.
+
+<ComponentPreview name="sheet-controlled" />
+
+### Composition
+
+- `Sheet` owns state and provides the dialog context.
+- `SheetTrigger` opens the panel; `asChild` lets it compose with a button such as Glossy UI `Button`.
+- `SheetContent` renders the portal, modal overlay, and panel. It includes a close button by default; set `showCloseButton={false}` to omit it.
+- `SheetHeader`, `SheetTitle`, and `SheetDescription` provide a consistent heading structure.
+- `SheetFooter` and `SheetClose` are optional composition parts.
+
+## Accessibility
+
+Sheet uses Radix Dialog internally for modal semantics, focus containment and restoration, Escape handling, and outside-interaction dismissal. Provide a meaningful `SheetTitle` for every content panel. `SheetDescription` is optional; when omitting it, pass `aria-describedby={undefined}` to `SheetContent`.
+
+The trigger and close controls are keyboard-operable buttons and retain visible focus styles. When opened, focus moves into the dialog; Tab stays within it; closing returns focus to the trigger. The modal overlay prevents interaction with the page behind the Sheet.
+
+Animations respect the shared reduced-motion preference. The panel uses Glossy UI glass and surface tokens, which adapt to Light and Dark themes.
+
+## API reference
+
+Sheet props extend the controlled/uncontrolled state options. Trigger and close controls forward native button props. Content forwards native div props, including ARIA attributes, `className`, and `style`.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Sheet",
+      type: "SheetProps",
+      description:
+        "Root composition. Accepts open, defaultOpen, onOpenChange, and children.",
+    },
+    {
+      name: "SheetTrigger",
+      type: 'ComponentPropsWithoutRef<"button"> & { asChild?: boolean }',
+      description: "Opens the Sheet and composes with a child using asChild.",
+    },
+    {
+      name: "SheetContent.side",
+      type: '"top" | "right" | "bottom" | "left"',
+      defaultValue: '"right"',
+      description: "Viewport edge from which the panel appears.",
+    },
+    {
+      name: "SheetContent.size",
+      type: '"sm" | "md" | "lg" | "full"',
+      defaultValue: '"md"',
+      description:
+        "Sets the width of side panels or maximum height of top/bottom panels.",
+    },
+    {
+      name: "SheetContent.showCloseButton",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Shows the built-in accessible close button.",
+    },
+    {
+      name: "SheetContent.overlayClassName",
+      type: "string",
+      description: "Adds classes to the overlay.",
+    },
+    {
+      name: "SheetClose",
+      type: 'ComponentPropsWithoutRef<"button"> & { asChild?: boolean }',
+      description: "Closes the Sheet and composes with a child using asChild.",
+    },
+    {
+      name: "SheetHeader / SheetFooter",
+      type: 'ComponentPropsWithoutRef<"div">',
+      description: "Layout regions that forward native div props.",
+    },
+    {
+      name: "SheetTitle",
+      type: 'ComponentPropsWithoutRef<"h2">',
+      description: "Accessible dialog title; include one in each Sheet.",
+    },
+    {
+      name: "SheetDescription",
+      type: 'ComponentPropsWithoutRef<"p">',
+      description: "Optional accessible description.",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      description:
+        "Customize panel styling; style can override --glossy-sheet-size.",
+    },
+  ]}
+/>
+
+## Related components
+
+Use [Button](/components/button) for triggers and close actions. [Field](/components/field) and [Input](/components/input) are useful when the Sheet contains a form; [Card](/components/card) can structure content within it.

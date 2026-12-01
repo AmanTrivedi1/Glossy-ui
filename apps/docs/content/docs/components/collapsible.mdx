@@ -1,0 +1,106 @@
+---
+title: Collapsible
+description: An accessible disclosure primitive for showing and hiding related content.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Collapsible
+</div>
+
+# Collapsible
+
+Collapsible provides a composable disclosure with controlled or uncontrolled state. It leaves surrounding layout and content styling to you.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+For local development in this monorepo, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+The root is uncontrolled by default. `defaultOpen` sets its initial state.
+
+<ComponentPreview name="collapsible-basic" />
+
+## Examples and variants
+
+### Controlled state
+
+Pass `open` and `onOpenChange` when the parent needs to own the disclosure state.
+The example also changes its content while open to demonstrate that the panel keeps its natural height.
+
+<ComponentPreview name="collapsible-controlled" />
+
+### Settings panel
+
+Compose any content inside `CollapsibleContent`; the component does not apply a default card, border, surface, or padding.
+
+<ComponentPreview name="collapsible-settings" />
+
+### Nested Collapsible
+
+Nested instances maintain independent state and can be used to build expandable file trees or grouped settings.
+
+<ComponentPreview name="collapsible-nested" />
+
+### Disabled state
+
+Set `disabled` on the root to disable its trigger and prevent state changes.
+
+<ComponentPreview name="collapsible-disabled" />
+
+### Custom Button trigger
+
+Use `CollapsibleTrigger` with `asChild` to compose it with the public Glossy UI `Button`.
+
+<ComponentPreview name="collapsible-button-trigger" />
+
+### Keyboard interaction
+
+<ComponentPreview name="collapsible-keyboard" />
+
+## Accessibility
+
+The trigger is a native button by default, so it supports Enter and Space, participates in normal tab order, and exposes its expanded state. Radix provides the trigger/content relationship and state attributes. A disabled trigger cannot receive focus or be activated.
+
+## API reference
+
+All components forward refs and accept their primitive attributes, including `className`, ARIA attributes, and event handlers.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Collapsible",
+      type: "CollapsibleProps",
+      description:
+        "Root state provider; accepts open, defaultOpen, onOpenChange, disabled, dir, and children.",
+    },
+    {
+      name: "CollapsibleTrigger",
+      type: "CollapsibleTriggerProps",
+      description:
+        "Native button trigger with asChild composition support and standard button attributes.",
+    },
+    {
+      name: "CollapsibleContent",
+      type: "CollapsibleContentProps",
+      description:
+        "Disclosure content with asChild and forceMount primitive props; content remains mounted through its closing animation.",
+    },
+  ]}
+/>
+
+## Related components
+
+Use [Button](/components/button) when the trigger should match an existing action control. Use [Sheet](/components/sheet) for larger modal content and [Dropdown Menu](/components/dropdown-menu) for compact action menus.

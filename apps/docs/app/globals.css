@@ -26,19 +26,23 @@
     line-height: 1.7;
   }
 
-  .docs-code-content pre[data-theme] {
+  .docs-code-content pre[data-theme],
+  .docs-code-content pre.shiki-themes {
     color: var(--shiki-light);
   }
 
-  .docs-code-content pre[data-theme] span {
+  .docs-code-content pre[data-theme] span,
+  .docs-code-content pre.shiki-themes span {
     color: var(--shiki-light);
   }
 
-  .dark .docs-code-content pre[data-theme] {
+  .dark .docs-code-content pre[data-theme],
+  .dark .docs-code-content pre.shiki-themes {
     color: var(--shiki-dark);
   }
 
-  .dark .docs-code-content pre[data-theme] span {
+  .dark .docs-code-content pre[data-theme] span,
+  .dark .docs-code-content pre.shiki-themes span {
     color: var(--shiki-dark);
   }
 }

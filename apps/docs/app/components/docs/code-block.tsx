@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { codeToHtml } from "shiki";
+import { codeThemes } from "../../../code-themes";
 import { CodeCopyButton } from "./code-copy-button";
 
 type CodeBlockProps = {
@@ -8,13 +10,26 @@ type CodeBlockProps = {
   language?: string;
 };
 
-export function CodeBlock({
+export async function CodeBlock({
   code,
   filename = "example.tsx",
   highlightedCode,
   language = "tsx",
 }: CodeBlockProps) {
   const languageLabel = language.toUpperCase();
+  const renderedCode =
+    highlightedCode ??
+    (
+      <div
+        dangerouslySetInnerHTML={{
+          __html: await codeToHtml(code, {
+            defaultColor: false,
+            lang: language,
+            themes: codeThemes,
+          }),
+        }}
+      />
+    );
 
   return (
     <div
@@ -39,11 +54,7 @@ export function CodeBlock({
         </div>
       </div>
       <div className="docs-code-content max-w-full overflow-x-auto">
-        {highlightedCode ?? (
-          <pre>
-            <code>{code}</code>
-          </pre>
-        )}
+        {renderedCode}
       </div>
     </div>
   );

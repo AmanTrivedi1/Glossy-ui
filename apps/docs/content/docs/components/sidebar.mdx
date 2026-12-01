@@ -1,0 +1,169 @@
+---
+title: Sidebar
+description: A composable, responsive navigation frame for React applications.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Sidebar
+</div>
+
+# Sidebar
+
+Sidebar provides a composable navigation layout with controlled or uncontrolled state, desktop collapse modes, and a mobile drawer powered by Glossy UI Sheet. It stays framework-independent: links can be native anchors, React Router links, Next.js Link, or any compatible element.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+For local development in this monorepo, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+  useSidebar,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Place `Sidebar` and `SidebarInset` inside one `SidebarProvider`. Compose navigation links with `SidebarMenuButton asChild` so the library does not depend on a router.
+
+<ComponentPreview name="sidebar-basic" />
+
+## Examples and variants
+
+### Controlled state and keyboard shortcut
+
+`SidebarProvider` supports `defaultOpen` for uncontrolled state and `open` with `onOpenChange` for controlled state. By default, Ctrl+B or Cmd+B toggles the desktop sidebar. Set `keyboardShortcut={false}` to disable it, or pass another single key.
+
+<ComponentPreview name="sidebar-controlled" />
+
+Use `useSidebar` in provider descendants to read `state`, `open`, and `isMobile`, or to call `setOpen`, `setOpenMobile`, and `toggleSidebar`.
+
+### Variants and collapse modes
+
+Choose `variant="sidebar" | "floating" | "inset"` to adjust the panel treatment. Choose `collapsible="offcanvas" | "icon" | "none"` to control how desktop collapse behaves. The default width is 16rem, icon width 3.25rem, and mobile width 18rem; customize these on `SidebarProvider` with `--glossy-sidebar-width`, `--glossy-sidebar-width-icon`, and `--glossy-sidebar-width-mobile` style variables.
+
+<ComponentPreview name="sidebar-variants" />
+
+### Nested navigation
+
+Use the independent Glossy UI Collapsible for expandable navigation groups. Set `closeOnSelect={false}` on a menu button that toggles a group rather than navigating.
+
+<ComponentPreview name="sidebar-nested-navigation" />
+
+### Workspace and account menus
+
+Workspace selectors, profile menus, and project actions are consumer compositions. Combine Sidebar with the existing Dropdown Menu instead of embedding application-specific behavior in Sidebar.
+
+<ComponentPreview name="sidebar-workspace-menus" />
+
+### Mobile behavior
+
+At viewports narrower than 48rem, Sidebar renders through the existing Sheet primitive. The Sheet supplies its portal, overlay, focus management, Escape/outside dismissal, and scroll locking. Navigation menu buttons close the mobile panel on selection by default; set `closeOnSelect={false}` for non-navigation actions.
+
+<ComponentPreview name="sidebar-mobile" />
+
+### Loading and right-to-left layouts
+
+`SidebarMenuSkeleton` provides a reduced-motion-aware placeholder for loading navigation. Set `dir="rtl"` and choose the desired `side` to support right-to-left layouts.
+
+<ComponentPreview name="sidebar-loading" />
+
+<ComponentPreview name="sidebar-rtl" />
+
+## Accessibility
+
+- The desktop Sidebar is a complementary landmark with a default accessible name. Include a labelled `<nav>` for the navigation list.
+- Use anchors (or router links composed with `asChild`) for navigation. `isActive` adds `aria-current="page"` and a matching data attribute.
+- Native keyboard focus order is preserved; links and buttons remain individually focusable.
+- `SidebarTrigger` and `SidebarRail` are labelled toggle buttons and expose `aria-expanded`.
+- The default Ctrl+B / Cmd+B shortcut ignores inputs, textareas, selects, and editable content. Disable it when the application reserves that shortcut.
+- On mobile, Sheet handles focus trapping/restoration, Escape, outside dismissal, and background scroll locking.
+- In icon-collapse mode, visible text labels are hidden. Supply `aria-label` for icon-only custom controls; a string `tooltip` also supplies an accessible name.
+- Respect reduced motion: Sidebar transitions become near-instant and loading skeleton pulse animation is disabled.
+
+## API reference
+
+All components forward their supported native or Radix props, refs, and `className`. Sidebar styles use semantic Glossy tokens and remain theme-aware.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "SidebarProvider",
+      type: "SidebarProviderProps",
+      description:
+        "Provides controlled/uncontrolled desktop state, mobile state, responsive detection, and the optional keyboard shortcut.",
+    },
+    {
+      name: "useSidebar",
+      type: "SidebarContextValue",
+      description:
+        "Reads open/state/mobile values and exposes state setters and toggleSidebar.",
+    },
+    {
+      name: "Sidebar",
+      type: "SidebarProps",
+      defaultValue: 'side="left", variant="sidebar", collapsible="offcanvas"',
+      description:
+        "Renders the desktop panel or the Sheet-backed mobile panel.",
+    },
+    {
+      name: "SidebarHeader, SidebarContent, SidebarFooter",
+      type: "SidebarHeaderProps, SidebarContentProps, SidebarFooterProps",
+      description:
+        "Compose the fixed header/footer and scrollable navigation region.",
+    },
+    {
+      name: "SidebarGroup, SidebarGroupLabel, SidebarGroupAction, SidebarGroupContent",
+      type: "SidebarGroupProps, SidebarGroupLabelProps, SidebarGroupActionProps, SidebarGroupContentProps",
+      description:
+        "Group related navigation and optional heading/action content.",
+    },
+    {
+      name: "SidebarMenu, SidebarMenuItem, SidebarMenuButton",
+      type: "SidebarMenuProps, SidebarMenuItemProps, SidebarMenuButtonProps",
+      description:
+        "Create navigation lists; menu buttons support asChild, active state, tooltip labels, and mobile close-on-select.",
+    },
+    {
+      name: "SidebarMenuAction, SidebarMenuBadge, SidebarMenuSkeleton",
+      type: "SidebarMenuActionProps, SidebarMenuBadgeProps, SidebarMenuSkeletonProps",
+      description:
+        "Add optional actions, status badges, or loading placeholders.",
+    },
+    {
+      name: "SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton",
+      type: "SidebarMenuSubProps, SidebarMenuSubItemProps, SidebarMenuSubButtonProps",
+      description: "Compose nested navigation links.",
+    },
+    {
+      name: "SidebarTrigger, SidebarRail",
+      type: "SidebarTriggerProps, SidebarRailProps",
+      description: "Accessible controls for toggling the sidebar.",
+    },
+    {
+      name: "SidebarInset",
+      type: "SidebarInsetProps",
+      description: "Main content region placed alongside the sidebar.",
+    },
+  ]}
+/>
+
+## Related components
+
+Use [Collapsible](/components/collapsible) for expandable navigation groups, [Dropdown Menu](/components/dropdown-menu) for workspace and account actions, [Tooltip](/components/tooltip) for supplemental help, and [Sheet](/components/sheet) for a standalone mobile drawer.

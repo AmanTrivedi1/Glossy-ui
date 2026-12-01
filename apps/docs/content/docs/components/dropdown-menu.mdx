@@ -1,0 +1,176 @@
+---
+title: Dropdown Menu
+description: An accessible, composable menu for actions, selection, and nested navigation.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Dropdown Menu
+</div>
+
+# Dropdown Menu
+
+Dropdown Menu provides an accessible popup menu for actions and choices. It supports keyboard navigation, selection items, nested submenus, controlled state, and collision-aware positioning.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+For local development in this monorepo, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+`DropdownMenu` is uncontrolled by default. Compose a trigger with a content panel and menu items:
+
+<ComponentPreview name="dropdown-basic-actions" />
+
+## Examples and variants
+
+### Icons, labels, and separators
+
+Icons are ordinary React children, so use any icon component without coupling the menu to an icon library. The examples use Lucide React icons. The basic actions example also includes a label, a separator, shortcut hints, and a disabled item. `DropdownMenuShortcut` displays a keyboard hint; it does not register a keyboard shortcut. Disabled items are skipped during keyboard navigation and cannot be selected.
+
+### Checkbox and radio items
+
+Checkbox items can be independently selected. Radio items are grouped so only one value is selected at a time.
+
+<ComponentPreview name="dropdown-selection" />
+
+### Nested submenus
+
+Compose `DropdownMenuSub`, `DropdownMenuSubTrigger`, and `DropdownMenuSubContent` for a nested action set. Submenus open from the pointer or keyboard and reposition when space is constrained.
+
+<ComponentPreview name="dropdown-submenu" />
+
+### Workspace and account compositions
+
+Workspace selectors and account menus are consumer compositions, not special Dropdown Menu APIs. Their labels, icons, and actions are built from the same public menu parts.
+
+<ComponentPreview name="dropdown-workspace-switcher" />
+
+<ComponentPreview name="dropdown-account-menu" />
+
+### Controlled state
+
+Pass `open` and `onOpenChange` when the parent needs to control visibility. `defaultOpen` sets the initial state for an uncontrolled menu.
+
+<ComponentPreview name="dropdown-controlled-positioning" />
+
+### Positioning and alignment
+
+`DropdownMenuContent` is portalled and uses collision detection to stay within the viewport. It forwards Radix positioning props, including `side`, `sideOffset`, `align`, `alignOffset`, `avoidCollisions`, and `collisionPadding`. Defaults are `side="bottom"`, `align="start"`, and `sideOffset={4}`. When content is taller than the available space, the menu scrolls vertically. Submenus are also portalled and accept their primitive positioning props.
+
+## Accessibility
+
+Dropdown Menu uses Radix Dropdown Menu internally for menu semantics, keyboard interaction, focus management, typeahead, and dismissal. The trigger exposes menu state to assistive technology; content uses menu roles, and checkbox/radio items expose their checked state. Disabled items remain announced as disabled and are not activated. Provide clear item text; icons should be decorative unless they convey additional information.
+
+### Keyboard interaction
+
+- `Enter`, `Space`, or `ArrowDown` opens the menu from its trigger and activates a focused item when the menu is open.
+- `ArrowDown` and `ArrowUp` move between enabled items.
+- `Home` and `End` move to the first and last enabled items.
+- Typing a character moves focus to the next matching item (typeahead).
+- `ArrowRight` opens a submenu; `ArrowLeft` returns to its parent, with direction-aware behavior for RTL.
+- `Escape` closes the menu and restores focus to its trigger.
+- `Tab` closes the menu and continues normal page tab navigation.
+
+## API reference
+
+All components forward their primitive or native attributes, including `className`, ARIA props, event handlers, and refs. Use `DropdownMenuTrigger` with `asChild` to compose it with a Glossy UI `Button` or another button-like component.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "DropdownMenu",
+      type: "DropdownMenuProps",
+      description:
+        "Root state provider; accepts open, defaultOpen, onOpenChange, dir, modal, and children.",
+    },
+    {
+      name: "DropdownMenuTrigger",
+      type: "DropdownMenuTriggerProps",
+      description: "Button trigger with asChild composition support.",
+    },
+    {
+      name: "DropdownMenuContent",
+      type: "DropdownMenuContentProps",
+      defaultValue: 'side="bottom", align="start", sideOffset={4}',
+      description:
+        "Portalled menu content with collision handling and primitive positioning props.",
+    },
+    {
+      name: "DropdownMenuGroup",
+      type: "DropdownMenuGroupProps",
+      description: "Groups related menu items.",
+    },
+    {
+      name: "DropdownMenuLabel",
+      type: "DropdownMenuLabelProps",
+      description: "Non-interactive heading for a group of menu items.",
+    },
+    {
+      name: "DropdownMenuItem",
+      type: "DropdownMenuItemProps",
+      description: "Action item; supports disabled, textValue, and onSelect.",
+    },
+    {
+      name: "DropdownMenuCheckboxItem",
+      type: "DropdownMenuCheckboxItemProps",
+      description: "Selectable checkbox item with checked and onCheckedChange.",
+    },
+    {
+      name: "DropdownMenuRadioGroup / DropdownMenuRadioItem",
+      type: "DropdownMenuRadioGroupProps / DropdownMenuRadioItemProps",
+      description: "Single-selection group and its value-bearing items.",
+    },
+    {
+      name: "DropdownMenuSeparator",
+      type: "DropdownMenuSeparatorProps",
+      description: "Visual and semantic divider between item groups.",
+    },
+    {
+      name: "DropdownMenuShortcut",
+      type: 'ComponentPropsWithoutRef<"span">',
+      description: "Trailing shortcut hint; display only, not a key binding.",
+    },
+    {
+      name: "DropdownMenuSub",
+      type: "DropdownMenuSubProps",
+      description: "Root for a nested submenu.",
+    },
+    {
+      name: "DropdownMenuSubTrigger",
+      type: "DropdownMenuSubTriggerProps",
+      description: "Opens a nested submenu and displays a directional indicator.",
+    },
+    {
+      name: "DropdownMenuSubContent",
+      type: "DropdownMenuSubContentProps",
+      description: "Portalled content for a nested submenu.",
+    },
+  ]}
+/>
+
+## Related components
+
+Use [Button](/components/button) as a trigger. [Sheet](/components/sheet) is suited to larger modal tasks; use a Dropdown Menu for a compact set of actions or choices.

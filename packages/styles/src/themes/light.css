@@ -5,6 +5,11 @@
   --glossy-foreground: var(--glossy-neutral-950);
   --glossy-surface: color-mix(in oklab, var(--glossy-neutral-0) 82%, transparent);
   --glossy-surface-raised: var(--glossy-neutral-0);
+  --glossy-surface-hover: color-mix(
+    in oklab,
+    var(--glossy-neutral-200) 68%,
+    var(--glossy-neutral-0)
+  );
   --glossy-primary: var(--glossy-blue-700);
   --glossy-primary-foreground: var(--glossy-neutral-0);
   --glossy-danger: oklch(0.52 0.19 25);

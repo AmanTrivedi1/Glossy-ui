@@ -1,6 +1,7 @@
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
 import {
   Children,
-  Fragment,
   isValidElement,
   type ComponentProps,
   type ReactElement,
@@ -17,73 +18,32 @@ import { CodeBlock } from "./app/components/docs/code-block";
 import { ComponentPreview } from "./app/components/docs/component-preview";
 import { DocsSection } from "./app/components/docs/docs-section";
 
-type PreviewCodeProps = {
-  children?: ReactNode;
-};
-
-function PreviewCode({ children }: PreviewCodeProps) {
-  return <>{children}</>;
-}
-
-function splitPreviewChildren(children: ReactNode) {
-  const previewChildren: ReactNode[] = [];
-  let codePanel: ReactNode = null;
-
-  Children.forEach(children, (child) => {
-    if (
-      isValidElement<PreviewCodeProps>(child) &&
-      child.type === PreviewCode
-    ) {
-      codePanel = child.props.children;
-      return;
-    }
-
-    if (
-      isValidElement<{ children?: ReactNode }>(child) &&
-      child.type === Fragment
-    ) {
-      const nested = splitPreviewChildren(child.props.children);
-      previewChildren.push(...nested.previewChildren);
-      if (nested.codePanel !== null) {
-        codePanel = nested.codePanel;
-      }
-      return;
-    }
-
-    if (typeof child === "string" && child.trim() === "") {
-      return;
-    }
-
-    previewChildren.push(child);
-  });
-
-  return { codePanel, previewChildren };
-}
-
-function MdxComponentPreview({
-  children,
-  name,
-}: {
-  children?: ReactNode;
-  name: string;
-}) {
-  const { codePanel, previewChildren } = splitPreviewChildren(children);
+async function MdxComponentPreview({ name }: { name: string }) {
   if (!Object.prototype.hasOwnProperty.call(exampleRegistry, name)) {
     throw new Error(`Unknown ComponentPreview example "${name}".`);
-  }
-  if (previewChildren.length > 0 || codePanel === null) {
-    throw new Error(
-      `ComponentPreview "${name}" must use its registered example source.`,
-    );
   }
 
   const exampleId = name as ExampleId;
   const example = exampleRegistry[exampleId];
   const Example = example.component;
+  const source = await readFile(
+    resolve(
+      process.cwd(),
+      "examples",
+      example.sourceFile.slice("examples/".length),
+    ),
+    "utf8",
+  );
 
   return (
     <ComponentPreview
-      codePanel={codePanel}
+      codePanel={
+        <CodeBlock
+          code={source}
+          filename={example.fileName}
+          language={example.language ?? "tsx"}
+        />
+      }
       title={example.title ?? example.id}
     >
       <Example />
@@ -258,6 +218,5 @@ export function getMDXComponents(): MDXComponents {
     ComponentApiReference,
     ComponentPreview: MdxComponentPreview,
     DocsSection,
-    PreviewCode,
   };
 }

@@ -1,11 +1,22 @@
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import {
+  Button,
   Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
   Separator,
 } from "@glossy-ui/react";
 
@@ -59,9 +70,24 @@ export function Showcase() {
                 />
                 Card / Glass
               </span>
-              <span className="text-glossy-xs text-glossy-foreground/65">
-                Tailwind CSS v4
-              </span>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button size="sm" type="button" variant="glass">
+                    Quick actions
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>Component options</DropdownMenuLabel>
+                  <DropdownMenuItem>
+                    Copy import
+                    <DropdownMenuShortcut>⌘I</DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    View source
+                    <DropdownMenuShortcut>⌘U</DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
             <CardTitle className="text-glossy-2xl sm:text-3xl">
               The quiet confidence of glass.
@@ -99,6 +125,20 @@ export function Showcase() {
                 </p>
               </div>
             </div>
+            <Collapsible className="mt-glossy-4">
+              <CollapsibleTrigger className="group flex w-full items-center justify-between rounded-glossy-md p-glossy-2 text-start">
+                  <span>Explore the glass material</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="size-4 text-glossy-foreground/65 transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none"
+                  />
+              </CollapsibleTrigger>
+              <CollapsibleContent className="px-glossy-2 pt-glossy-2 text-glossy-sm leading-relaxed text-glossy-foreground/75">
+                  Glossy UI components stay composable: the disclosure behavior
+                  comes from the library, while you choose the surrounding
+                  surface, spacing, and content.
+              </CollapsibleContent>
+            </Collapsible>
           </CardContent>
 
           <Separator />

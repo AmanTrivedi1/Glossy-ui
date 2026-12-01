@@ -15,47 +15,42 @@ A composable surface with default, glass, and elevated variants.
 
 Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
 
-## Preview
+## Import
 
-The glass Card is the real exported component, rendered over the existing preview environment in both themes.
-
-<ComponentPreview name="card-glass-composition" />
-
-## Usage
-
-Compose the exported parts to structure a Card. The subcomponents render semantic heading and paragraph elements where their API specifies them; content remains application-owned.
-
-```tsx title="glass-card.tsx"
+```tsx title="card-import.tsx"
 import {
+  Button,
   Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
+  Separator,
 } from "@glossy-ui/react";
-
-export function SearchCard() {
-  return (
-    <Card variant="glass">
-      <CardHeader>
-        <CardTitle>Search or ask</CardTitle>
-        <CardDescription>Find something across your workspace.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p>Search applications, files, or actions.</p>
-      </CardContent>
-      <CardFooter>
-        <span>Ready to search</span>
-      </CardFooter>
-    </Card>
-  );
-}
 ```
+
+## Basic usage
+
+Compose the exported parts to structure a Card. The subcomponents render semantic heading and paragraph elements where their API specifies them; content remains application-owned.
+
+<ComponentPreview name="card-glass-composition" />
 
 ## Examples and variants
 
+### Variants
+
 <ComponentPreview name="card-variants" />
+
+### Image Card
+
+An event card composed with the existing Card parts and a meetup photograph.
+
+<ComponentPreview name="card-image" />
+
+## Accessibility
+
+Use headings in a logical order and provide meaningful alternative text for images. A Card is a content container, not an interactive control; use a Button or link for actions rather than making the entire Card behave like a button.
 
 ## API reference
 
@@ -102,3 +97,7 @@ Card is a div wrapper; its composition parts forward attributes to their documen
     },
   ]}
 />
+
+## Related components
+
+Use [Button](/components/button) for Card actions and [Separator](/components/separator) to divide related content within a Card.

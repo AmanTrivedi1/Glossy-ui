@@ -1,0 +1,127 @@
+---
+title: Tooltip
+description: Brief contextual information revealed on hover or keyboard focus.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Tooltip
+</div>
+
+# Tooltip
+
+Tooltip provides a short description for an element without moving focus. It opens on pointer hover or keyboard focus and uses collision-aware positioning.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+For local development in this monorepo, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx
+import {
+  Tooltip,
+  TooltipArrow,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Use `TooltipTrigger asChild` to compose Tooltip with a Glossy UI Button or another focusable element. The trigger receives an accessible description while the tooltip is open.
+
+<ComponentPreview name="tooltip-basic" />
+
+## Examples and variants
+
+### Placement examples
+
+`TooltipContent` supports `side="top" | "right" | "bottom" | "left"`. Radix collision handling can change the requested side when there is not enough room in the viewport.
+
+<ComponentPreview name="tooltip-placements" />
+
+### Alignment and offset
+
+Set `align` to `start`, `center`, or `end`, and use `sideOffset` or `alignOffset` to adjust the position. Collision detection remains enabled by default; `collisionPadding` defaults to 8px.
+
+<ComponentPreview name="tooltip-alignment-offset" />
+
+### Delay and controlled state
+
+`TooltipProvider` configures the shared `delayDuration` and `skipDelayDuration`. A Tooltip can override its delay and can be controlled with `open` and `onOpenChange`; `defaultOpen` sets its initial uncontrolled state.
+
+<ComponentPreview name="tooltip-controlled" />
+
+### Icon-only Button composition
+
+Give an icon-only trigger an accessible name with `aria-label`. The tooltip supplements that name with a brief description; it should not be the only source of essential information.
+
+<ComponentPreview name="tooltip-icon-button" />
+
+### Multiple tooltips in a toolbar
+
+Group related triggers in a toolbar and use one provider so moving between triggers can use the configured skip delay.
+
+<ComponentPreview name="tooltip-toolbar" />
+
+### Disabled triggers
+
+Native disabled controls cannot receive keyboard focus or reliably emit pointer events, so they cannot directly reveal a tooltip. When an explanation is needed, keep the trigger focusable and use `aria-disabled="true"` rather than the native `disabled` attribute; separately prevent activation in the action handler. This lets keyboard and pointer users discover why the action is unavailable.
+
+<ComponentPreview name="tooltip-disabled" />
+
+## Accessibility
+
+- Tooltip opens when its trigger receives keyboard focus and closes with `Escape`.
+- Focus stays on the trigger; tooltip content is not a focus destination.
+- Radix provides the tooltip role and links it to the trigger with `aria-describedby` while open.
+- Keep tooltip content concise and non-interactive. Use a dialog or popover for interactive content.
+- Touch pointer movement does not open the tooltip. Do not put essential or action-only information in a tooltip.
+- Reduced-motion preferences shorten the entrance and exit animation.
+
+## API reference
+
+All components forward primitive props, including `className`, ARIA attributes, event handlers, and refs where the primitive provides a DOM element. `TooltipContent` is portalled by default and supports Radix placement, alignment, offset, and collision props.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "TooltipProvider",
+      type: "TooltipProviderProps",
+      description:
+        "Configures shared delayDuration, skipDelayDuration, and disableHoverableContent behavior.",
+    },
+    {
+      name: "Tooltip",
+      type: "TooltipProps",
+      description:
+        "Root state provider; supports open, defaultOpen, onOpenChange, delayDuration, and disableHoverableContent.",
+    },
+    {
+      name: "TooltipTrigger",
+      type: "TooltipTriggerProps",
+      description:
+        "Button trigger with asChild composition and native button attributes, including disabled.",
+    },
+    {
+      name: "TooltipContent",
+      type: "TooltipContentProps",
+      defaultValue: 'side="top", align="center", sideOffset={8}, collisionPadding={8}',
+      description:
+        "Portalled tooltip content with Radix positioning and collision handling props.",
+    },
+    {
+      name: "TooltipArrow",
+      type: "TooltipArrowProps",
+      description:
+        "Optional Radix arrow, styled to match the shared Glossy glass surface.",
+    },
+  ]}
+/>
+
+## Related components
+
+Use [Button](/components/button) for actionable triggers. [Dropdown Menu](/components/dropdown-menu) is appropriate when a trigger opens interactive choices or actions.

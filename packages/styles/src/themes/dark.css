@@ -4,6 +4,11 @@
   --glossy-foreground: var(--glossy-neutral-50);
   --glossy-surface: color-mix(in oklab, var(--glossy-neutral-800) 86%, transparent);
   --glossy-surface-raised: var(--glossy-neutral-900);
+  --glossy-surface-hover: color-mix(
+    in oklab,
+    var(--glossy-neutral-700) 80%,
+    var(--glossy-neutral-800)
+  );
   --glossy-primary: var(--glossy-blue-300);
   --glossy-primary-foreground: var(--glossy-neutral-950);
   --glossy-danger: oklch(0.72 0.14 25);
@@ -22,6 +27,11 @@
     --glossy-foreground: var(--glossy-neutral-50);
     --glossy-surface: color-mix(in oklab, var(--glossy-neutral-800) 86%, transparent);
     --glossy-surface-raised: var(--glossy-neutral-900);
+    --glossy-surface-hover: color-mix(
+      in oklab,
+      var(--glossy-neutral-700) 80%,
+      var(--glossy-neutral-800)
+    );
     --glossy-primary: var(--glossy-blue-300);
     --glossy-primary-foreground: var(--glossy-neutral-950);
     --glossy-danger: oklch(0.72 0.14 25);

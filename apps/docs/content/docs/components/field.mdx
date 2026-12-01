@@ -15,27 +15,42 @@ The Field family provides composable structure for labels, controls, description
 
 Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
 
-## Preview
+## Import
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+  Input,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Compose a visible label, control, and optional description. Associate the label and description with the control; Field does not generate IDs or clone controls.
 
 <ComponentPreview name="field-basic" />
 
-## Composition
+## Examples and variants
+
+### Composition
 
 A typical field is composed from `Field`, a native `FieldLabel`, a control, optional `FieldDescription`, and optional `FieldError`. Associate the label with the control using `htmlFor` and `id`. Connect descriptions and errors explicitly with `aria-describedby`; Field does not generate IDs or clone controls.
 
-## FieldGroup
+### FieldGroup
 
 Use `FieldGroup` to stack related fields with consistent spacing. It can also be styled by its parent for grids and other layouts.
 
 <ComponentPreview name="field-group" />
 
-## Grid layout
+### Grid layout
 
 Use standard CSS grid utilities on `FieldGroup` for side-by-side layouts. Choose breakpoints appropriate for the container and keep a single-column layout available at narrow widths.
 
 <ComponentPreview name="field-grid" />
 
-## Orientation
+### Orientation
 
 Fields are vertical by default. `orientation="horizontal"` aligns content and the control in a row; put the label and description in `FieldContent` to keep them grouped. `orientation="responsive"` stays vertical until the surrounding `FieldGroup` container reaches the medium container breakpoint.
 
@@ -43,13 +58,13 @@ Fields are vertical by default. `orientation="horizontal"` aligns content and th
 
 <ComponentPreview name="field-responsive" />
 
-## Disabled
+### Disabled
 
 `data-disabled` styles the Field block only; it does not disable controls. Set the native `disabled` attribute on each control as well to prevent interaction and exclude it from form submission. A disabled `FieldSet` uses native fieldset behavior.
 
 <ComponentPreview name="field-disabled" />
 
-## Invalid and error messages
+### Invalid and error messages
 
 Set `data-invalid` on the Field for group styling and `aria-invalid="true"` on the invalid control for assistive technology. `FieldError` can render children or message-shaped entries in its `errors` prop; duplicate messages are removed. Associate the error with the control using `aria-describedby`.
 
@@ -57,31 +72,31 @@ Set `data-invalid` on the Field for group styling and `aria-invalid="true"` on t
 
 <ComponentPreview name="field-errors" />
 
-## Required
+### Required
 
 Use the native `required` attribute to participate in browser constraint validation. Provide a visible label and describe the requirement in the label or nearby text.
 
 <ComponentPreview name="field-required" />
 
-## FieldSet and FieldLegend
+### FieldSet and FieldLegend
 
 Use `FieldSet` and `FieldLegend` for semantically related controls. They render native `fieldset` and `legend` elements. The `label` legend variant provides a smaller visual treatment for nested groups.
 
 <ComponentPreview name="field-set" />
 
-## FieldTitle
+### FieldTitle
 
 `FieldTitle` is a visual title for a composite control; it is not a label. Provide the control with its own accessible name, such as `aria-label`, or pair it with a real `FieldLabel`.
 
 <ComponentPreview name="field-title" />
 
-## FieldSeparator
+### FieldSeparator
 
 `FieldSeparator` uses the exported Glossy UI `Separator` for its decorative rule and can show a short caption between sections.
 
 <ComponentPreview name="field-separator" />
 
-## Right-to-left
+### Right-to-left
 
 Field layout inherits the native `dir` attribute. Horizontal grid layouts follow the inline direction, while component spacing uses logical CSS properties. Set direction on the relevant form or group; keep individual values such as URLs explicitly LTR only when their content requires it.
 
