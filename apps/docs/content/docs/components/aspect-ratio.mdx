@@ -1,0 +1,90 @@
+---
+title: Aspect Ratio
+description: Keep media and content inside a consistent proportional frame.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Aspect Ratio
+</div>
+
+# Aspect Ratio
+
+`AspectRatio` creates a responsive frame from a positive width-to-height ratio. Its child layer fills the frame, making it useful for video previews, artwork, and editorial media.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="aspect-ratio-import.tsx"
+import { AspectRatio } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Set `ratio` to the desired width divided by height. The ratio is required and must be positive and finite.
+
+
+<ComponentPreview name="aspect-ratio-video" />
+
+## Examples and variants
+
+### Square artwork
+
+Use a ratio of `1` for square media such as album art or product thumbnails.
+
+<ComponentPreview name="aspect-ratio-square" />
+
+### Portrait cover
+
+Portrait ratios work well for book covers, profiles, and mobile media previews.
+
+<ComponentPreview name="aspect-ratio-portrait" />
+
+### Compare landscape frames
+
+Choose a ratio to match the content rather than forcing every piece of media into the same crop.
+
+<ComponentPreview name="aspect-ratio-comparison" />
+
+## Accessibility
+
+`AspectRatio` is a layout wrapper and does not add an ARIA role or accessible name. Provide meaningful semantics on its children—for example, an `alt` text for an informative image or controls and labels for video. Decorative visuals should be hidden from assistive technology.
+
+## API reference
+
+`AspectRatio` renders a `div`, forwards its ref and native div attributes, and wraps its children in a layer that fills the ratio frame.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "ratio",
+      type: "number",
+      defaultValue: "—",
+      description:
+        "Required positive, finite width-to-height ratio. For example, 16 / 9.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Adds classes to the outer ratio frame.",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      description: "Receives a ref to the outer ratio frame.",
+    },
+    {
+      name: "Other div props",
+      type: 'ComponentPropsWithoutRef<"div">',
+      description:
+        "Standard div attributes and inline styles are forwarded. The ratio prop determines the frame's aspect ratio.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Card](/docs/components/card) for grouping media with related content.
+- [Empty](/docs/components/empty) for a meaningful no-content state.

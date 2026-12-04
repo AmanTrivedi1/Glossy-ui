@@ -1,4 +1,4 @@
 {
   "title": "Components",
-  "pages": ["button", "card", "separator", "input", "input-group", "input-otp", "field", "slider", "switch", "dialog", "sheet", "dropdown-menu", "collapsible", "tooltip", "sidebar", "pagination", "popover", "hover-card", "empty"]
+  "pages": ["button", "card", "separator", "input", "input-group", "input-otp", "field", "slider", "switch", "dialog", "sheet", "dropdown-menu", "collapsible", "tooltip", "sidebar", "pagination", "popover", "hover-card", "empty", "accordion", "alert", "aspect-ratio"]
 }

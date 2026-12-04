@@ -1,0 +1,97 @@
+---
+title: Alert
+description: A composable callout for important information and status messages.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Alert
+</div>
+
+# Alert
+
+Alert presents important information in context. Compose it with a title, description, optional icon, and an optional action.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="alert-import.tsx"
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Use the default variant for a neutral callout. The component defaults to `role="alert"`; for routine, non-urgent updates, choose `role="status"` with `aria-live="polite"`.
+
+<ComponentPreview name="alert-basic" />
+
+## Examples and variants
+
+### Destructive
+
+Use `variant="destructive"` for an error or action that needs attention.
+
+<ComponentPreview name="alert-destructive" />
+
+### With an action
+
+`AlertAction` places an action at the inline end of the callout. Use an existing Button or a link as its child.
+
+<ComponentPreview name="alert-action" />
+
+### Custom styling and right-to-left
+
+Use `className` to add semantic token-based styling without changing the component's behavior. Direction is inherited from the document or can be set on the Alert.
+
+<ComponentPreview name="alert-customized" />
+
+<ComponentPreview name="alert-rtl" />
+
+## Accessibility
+
+Alert defaults to the assertive `alert` role, which is appropriate for dynamically inserted urgent information. For non-urgent updates, set `role="status"` and `aria-live="polite"` as shown above. Provide an accessible heading when the content benefits from one, and mark decorative icons with `aria-hidden="true"`. Alert is a static callout, not a dismissible notification or modal dialog.
+
+## API reference
+
+All parts forward attributes and `className` to their corresponding native elements.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Alert",
+      type: "AlertProps",
+      defaultValue: 'variant="default", role="alert"',
+      description:
+        "Callout container. Supports default and destructive variants, native div attributes, ARIA props, and role overrides.",
+    },
+    {
+      name: "AlertTitle",
+      type: "AlertTitleProps",
+      defaultValue: "h3",
+      description: "Heading for the callout; supports native heading attributes.",
+    },
+    {
+      name: "AlertDescription",
+      type: "AlertDescriptionProps",
+      description: "Supporting content region; accepts arbitrary React children.",
+    },
+    {
+      name: "AlertAction",
+      type: "AlertActionProps",
+      description:
+        "Inline-end action region for a Button, link, or other action element.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Empty](/docs/components/empty) for a section or page with no content.
+- [Dialog](/docs/components/dialog) for modal confirmation flows.

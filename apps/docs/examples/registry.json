@@ -1146,5 +1146,117 @@
     "exportName": "EmptyCustomContent",
     "title": "Custom Empty State content",
     "language": "tsx"
+  },
+  {
+    "id": "accordion-basic",
+    "sourceFile": "examples/accordion/accordion-basic.tsx",
+    "exportName": "AccordionBasic",
+    "title": "Basic Accordion",
+    "language": "tsx"
+  },
+  {
+    "id": "accordion-multiple",
+    "sourceFile": "examples/accordion/accordion-multiple.tsx",
+    "exportName": "AccordionMultiple",
+    "title": "Multiple expanded sections",
+    "language": "tsx"
+  },
+  {
+    "id": "accordion-disabled",
+    "sourceFile": "examples/accordion/accordion-disabled.tsx",
+    "exportName": "AccordionDisabled",
+    "title": "Disabled section",
+    "language": "tsx"
+  },
+  {
+    "id": "accordion-borders",
+    "sourceFile": "examples/accordion/accordion-borders.tsx",
+    "exportName": "AccordionBorders",
+    "title": "Outlined Accordion",
+    "language": "tsx"
+  },
+  {
+    "id": "accordion-card",
+    "sourceFile": "examples/accordion/accordion-card.tsx",
+    "exportName": "AccordionCard",
+    "title": "Accordion inside a Card",
+    "language": "tsx"
+  },
+  {
+    "id": "accordion-controlled",
+    "sourceFile": "examples/accordion/accordion-controlled.tsx",
+    "exportName": "AccordionControlled",
+    "title": "Controlled Accordion",
+    "language": "tsx"
+  },
+  {
+    "id": "accordion-rtl",
+    "sourceFile": "examples/accordion/accordion-rtl.tsx",
+    "exportName": "AccordionRtl",
+    "title": "Right-to-left Accordion",
+    "language": "tsx"
+  },
+  {
+    "id": "alert-basic",
+    "sourceFile": "examples/alert/alert-basic.tsx",
+    "exportName": "AlertBasic",
+    "title": "Basic Alert",
+    "language": "tsx"
+  },
+  {
+    "id": "alert-destructive",
+    "sourceFile": "examples/alert/alert-destructive.tsx",
+    "exportName": "AlertDestructive",
+    "title": "Destructive Alert",
+    "language": "tsx"
+  },
+  {
+    "id": "alert-action",
+    "sourceFile": "examples/alert/alert-action.tsx",
+    "exportName": "AlertActionExample",
+    "title": "Alert with an action",
+    "language": "tsx"
+  },
+  {
+    "id": "alert-customized",
+    "sourceFile": "examples/alert/alert-customized.tsx",
+    "exportName": "AlertCustomized",
+    "title": "Customized Alert",
+    "language": "tsx"
+  },
+  {
+    "id": "alert-rtl",
+    "sourceFile": "examples/alert/alert-rtl.tsx",
+    "exportName": "AlertRtl",
+    "title": "Right-to-left Alert",
+    "language": "tsx"
+  },
+  {
+    "id": "aspect-ratio-video",
+    "sourceFile": "examples/aspect-ratio/aspect-ratio-video.tsx",
+    "exportName": "AspectRatioVideo",
+    "title": "16:9 Video Frame",
+    "language": "tsx"
+  },
+  {
+    "id": "aspect-ratio-square",
+    "sourceFile": "examples/aspect-ratio/aspect-ratio-square.tsx",
+    "exportName": "AspectRatioSquare",
+    "title": "Square Artwork",
+    "language": "tsx"
+  },
+  {
+    "id": "aspect-ratio-portrait",
+    "sourceFile": "examples/aspect-ratio/aspect-ratio-portrait.tsx",
+    "exportName": "AspectRatioPortrait",
+    "title": "Portrait Cover",
+    "language": "tsx"
+  },
+  {
+    "id": "aspect-ratio-comparison",
+    "sourceFile": "examples/aspect-ratio/aspect-ratio-comparison.tsx",
+    "exportName": "AspectRatioComparison",
+    "title": "Landscape Ratio Comparison",
+    "language": "tsx"
   }
 ]

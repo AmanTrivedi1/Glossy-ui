@@ -1,4 +1,7 @@
 import { CollapsibleDemo } from "./collapsible-demo";
+import { AccordionDemo } from "./accordion-demo";
+import { AspectRatioDemo } from "./aspect-ratio-demo";
+import { AlertDemo } from "./alert-demo";
 import { DialogDemo } from "./dialog-demo";
 import { EmptyDemo } from "./empty-demo";
 import { HoverCardDemo } from "./hover-card-demo";
@@ -29,6 +32,9 @@ export default function Home() {
           </p>
         </header>
         <DialogDemo />
+        <AlertDemo />
+        <AccordionDemo />
+        <AspectRatioDemo />
         <HoverCardDemo />
         <EmptyDemo />
         <PaginationDemo />

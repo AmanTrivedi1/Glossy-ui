@@ -5,6 +5,37 @@ export type {
   ButtonVariant,
 } from "./components/button/index.js";
 export {
+  AspectRatio,
+  type AspectRatioProps,
+} from "./components/aspect-ratio/index.js";
+export {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+} from "./components/alert/index.js";
+export type {
+  AlertActionProps,
+  AlertDescriptionProps,
+  AlertProps,
+  AlertTitleProps,
+  AlertVariant,
+} from "./components/alert/index.js";
+export {
+  Accordion,
+  AccordionContent,
+  AccordionHeader,
+  AccordionItem,
+  AccordionTrigger,
+} from "./components/accordion/index.js";
+export type {
+  AccordionContentProps,
+  AccordionHeaderProps,
+  AccordionItemProps,
+  AccordionProps,
+  AccordionTriggerProps,
+} from "./components/accordion/index.js";
+export {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,

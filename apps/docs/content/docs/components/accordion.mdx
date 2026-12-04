@@ -1,0 +1,113 @@
+---
+title: Accordion
+description: A stack of expandable sections for organizing related information.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Accordion
+</div>
+
+# Accordion
+
+Accordion organizes related information into vertically stacked sections. Each section has a heading button that reveals its associated content.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="accordion-import.tsx"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionHeader,
+  AccordionItem,
+  AccordionTrigger,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Give each item a unique `value`. `type="single"` permits one expanded item at a time; set `collapsible` to let the current item close when selected again.
+
+<ComponentPreview name="accordion-basic" />
+
+## Examples and variants
+
+### Multiple expanded sections
+
+Use `type="multiple"` when readers may want to keep several sections open. Its `value`, `defaultValue`, and `onValueChange` values are arrays of item values.
+
+<ComponentPreview name="accordion-multiple" />
+
+### Disabled sections and borders
+
+Disable an individual item with `disabled`. Accordion items have subtle dividers by default; add a border and padding to the root for a contained outline.
+
+<ComponentPreview name="accordion-disabled" />
+
+<ComponentPreview name="accordion-borders" />
+
+### Card composition and controlled state
+
+Accordion composes with existing Card surfaces. Set `value` and `onValueChange` when the parent needs to own the expanded item.
+
+<ComponentPreview name="accordion-card" />
+
+<ComponentPreview name="accordion-controlled" />
+
+### Right-to-left
+
+The component follows inherited document direction. You can also set `dir="rtl"` on the root or a surrounding element.
+
+<ComponentPreview name="accordion-rtl" />
+
+## Accessibility
+
+Accordion uses heading elements containing native buttons. Buttons expose `aria-expanded` and `aria-controls`, and the content is associated with its trigger. The primitive provides Arrow, Home, and End keyboard navigation between triggers, respects disabled items, and supports right-to-left direction. Use a single Accordion for a structured set of related disclosures; use Collapsible for an independent disclosure without accordion keyboard navigation.
+
+## API reference
+
+Parts forward refs and their corresponding primitive or native attributes, including `className`, ARIA props, and event handlers.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Accordion",
+      type: "AccordionProps",
+      defaultValue: 'type="single", collapsible=false',
+      description:
+        "Root state provider. Single mode uses string values; multiple mode uses string arrays. Supports value, defaultValue, onValueChange, disabled, orientation, and dir.",
+    },
+    {
+      name: "AccordionItem",
+      type: "AccordionItemProps",
+      description:
+        "Section wrapper with a required unique value. Supports per-item disabled, asChild, and native div attributes.",
+    },
+    {
+      name: "AccordionHeader",
+      type: "AccordionHeaderProps",
+      defaultValue: "h3",
+      description: "Heading wrapper for the trigger; supports native heading attributes.",
+    },
+    {
+      name: "AccordionTrigger",
+      type: "AccordionTriggerProps",
+      description:
+        "Button that toggles its item. Supports asChild, native button attributes, and keyboard focus.",
+    },
+    {
+      name: "AccordionContent",
+      type: "AccordionContentProps",
+      description:
+        "Associated content panel. Supports forceMount and native div attributes.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Collapsible](/docs/components/collapsible) for a standalone disclosure.
+- [Card](/docs/components/card) for a surrounding surface.
