@@ -4,6 +4,8 @@ import { AspectRatioDemo } from "./aspect-ratio-demo";
 import { BadgeDemo } from "./badge-demo";
 import { BreadcrumbDemo } from "./breadcrumb-demo";
 import { ButtonGroupDemo } from "./button-group-demo";
+import { CarouselDemo } from "./carousel-demo";
+import { CheckboxDemo } from "./checkbox-demo";
 import { AvatarDemo } from "./avatar-demo";
 import { AttachmentDemo } from "./attachment-demo";
 import { AlertDemo } from "./alert-demo";
@@ -43,6 +45,8 @@ export default function Home() {
         <BadgeDemo />
         <BreadcrumbDemo />
         <ButtonGroupDemo />
+        <CarouselDemo />
+        <CheckboxDemo />
         <AttachmentDemo />
         <AvatarDemo />
         <HoverCardDemo />

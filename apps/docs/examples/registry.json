@@ -1447,5 +1447,82 @@
     "exportName": "ButtonGroupNested",
     "title": "Nested Button Groups",
     "language": "tsx"
+  },
+  {
+    "id": "carousel-basic",
+    "sourceFile": "examples/carousel/carousel-basic.tsx",
+    "exportName": "CarouselBasic",
+    "title": "Basic Carousel",
+    "language": "tsx"
+  },
+  {
+    "id": "carousel-sizes",
+    "sourceFile": "examples/carousel/carousel-sizes.tsx",
+    "exportName": "CarouselSizes",
+    "title": "Responsive Slide Sizes",
+    "language": "tsx"
+  },
+  {
+    "id": "carousel-vertical",
+    "sourceFile": "examples/carousel/carousel-vertical.tsx",
+    "exportName": "CarouselVertical",
+    "title": "Vertical Carousel",
+    "language": "tsx"
+  },
+  {
+    "id": "carousel-api",
+    "sourceFile": "examples/carousel/carousel-api.tsx",
+    "exportName": "CarouselApiExample",
+    "title": "Carousel API and Events",
+    "language": "tsx"
+  },
+  {
+    "id": "carousel-rtl",
+    "sourceFile": "examples/carousel/carousel-rtl.tsx",
+    "exportName": "CarouselRtl",
+    "title": "Right-to-Left Carousel",
+    "language": "tsx"
+  },
+  {
+    "id": "checkbox-basic",
+    "sourceFile": "examples/checkbox/checkbox-basic.tsx",
+    "exportName": "CheckboxBasic",
+    "title": "Basic Checkbox",
+    "language": "tsx"
+  },
+  {
+    "id": "checkbox-description",
+    "sourceFile": "examples/checkbox/checkbox-description.tsx",
+    "exportName": "CheckboxDescription",
+    "title": "Checkbox with description",
+    "language": "tsx"
+  },
+  {
+    "id": "checkbox-controlled",
+    "sourceFile": "examples/checkbox/checkbox-controlled.tsx",
+    "exportName": "CheckboxControlled",
+    "title": "Controlled Checkbox",
+    "language": "tsx"
+  },
+  {
+    "id": "checkbox-indeterminate",
+    "sourceFile": "examples/checkbox/checkbox-indeterminate.tsx",
+    "exportName": "CheckboxIndeterminate",
+    "title": "Indeterminate Checkbox",
+    "language": "tsx"
+  },
+  {
+    "id": "checkbox-group",
+    "sourceFile": "examples/checkbox/checkbox-group.tsx",
+    "exportName": "CheckboxGroup",
+    "title": "Grouped checkboxes",
+    "language": "tsx"
+  },
+  {
+    "id": "checkbox-states",
+    "sourceFile": "examples/checkbox/checkbox-states.tsx",
+    "exportName": "CheckboxStates",
+    "title": "Disabled and invalid states",
+    "language": "tsx"
   }
 ]

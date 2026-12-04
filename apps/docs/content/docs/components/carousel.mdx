@@ -1,0 +1,134 @@
+---
+title: Carousel
+description: Swipeable, snap-aligned slides with optional navigation controls.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Carousel
+</div>
+
+# Carousel
+
+Carousel displays a sequence of slides that can be navigated with touch, pointer dragging, or the provided previous/next controls. It is built on Embla Carousel and supports Embla options and plugins.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`. `embla-carousel-react` is included as a dependency of `@glossy-ui/react`; no additional package is needed for core carousel behavior.
+
+## Import
+
+```tsx title="carousel-import.tsx"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Use `CarouselContent` for the viewport and track, then place each slide in a `CarouselItem`. Add a descriptive label and navigation controls.
+
+<ComponentPreview name="carousel-basic" />
+
+## Examples and variants
+
+### Responsive slide sizes
+
+Set responsive `basis-*` classes on items to show multiple slides at once. Embla recalculates snaps when the viewport changes.
+
+<ComponentPreview name="carousel-sizes" />
+
+### Vertical orientation
+
+Set `orientation="vertical"` and give the carousel a constrained height so its viewport and slides have a measurable size.
+
+<ComponentPreview name="carousel-vertical" />
+
+### API and events
+
+Pass `setApi` to receive the Embla API. Subscribe to `select` and `reInit` events in an effect, and remove listeners during cleanup.
+
+<ComponentPreview name="carousel-api" />
+
+### Right-to-left
+
+Set both `dir="rtl"` and `opts={{ direction: "rtl" }}` so the DOM direction and Embla's scroll direction stay aligned.
+
+<ComponentPreview name="carousel-rtl" />
+
+## Accessibility
+
+Carousel renders a labelled region with `aria-roledescription="carousel"`. Each slide is exposed as a group with `aria-roledescription="slide"`. Name the carousel with `aria-label` or `aria-labelledby`, and ensure slide content has a meaningful reading order. Previous and next controls are native buttons, receive descriptive labels by default, and are disabled when no further snap is available. The carousel does not auto-advance.
+
+## API reference
+
+All rendered parts forward native attributes, `className`, and refs. `CarouselContent` forwards its ref and native attributes to the viewport; its `className` styles the inner slide track and `viewportClassName` styles the viewport.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Carousel",
+      type: "CarouselProps",
+      defaultValue: 'orientation="horizontal", opts.align="start"',
+      description:
+        "Client component that owns Embla, exposes setApi, and provides navigation state to its child controls.",
+    },
+    {
+      name: "Carousel.orientation",
+      type: '"horizontal" | "vertical"',
+      defaultValue: '"horizontal"',
+      description: "Sets slide layout and the Embla scrolling axis.",
+    },
+    {
+      name: "Carousel.opts",
+      type: "CarouselOptions",
+      description:
+        "Embla options; the orientation prop controls axis. Options such as loop, align, direction, and breakpoints are supported.",
+    },
+    {
+      name: "Carousel.plugins",
+      type: "CarouselPlugin[]",
+      description:
+        "Embla plugins. Install any plugin package separately in the consuming application.",
+    },
+    {
+      name: "Carousel.setApi",
+      type: "(api: CarouselApi | undefined) => void",
+      description:
+        "Receives the initialized Embla API and receives undefined when it is cleaned up.",
+    },
+    {
+      name: "CarouselContent",
+      type: "CarouselContentProps",
+      description:
+        "Embla viewport and slide track. className applies to the inner track; viewportClassName applies to the viewport.",
+    },
+    {
+      name: "CarouselItem",
+      type: "CarouselItemProps",
+      defaultValue: 'role="group", aria-roledescription="slide"',
+      description:
+        "A single slide. Use responsive basis classes to control how many slides are visible.",
+    },
+    {
+      name: "CarouselPrevious / CarouselNext",
+      type: "ButtonProps",
+      description:
+        "Native Button controls that call the corresponding Embla method and disable at the start/end when looping is off.",
+    },
+    {
+      name: "CarouselApi",
+      type: "EmblaCarouselType",
+      description:
+        "Embla instance type, available from the Glossy UI package for event subscriptions and programmatic navigation.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Aspect Ratio](/docs/components/aspect-ratio) for consistent media proportions inside slides.
+- [Pagination](/docs/components/pagination) for discrete page navigation.

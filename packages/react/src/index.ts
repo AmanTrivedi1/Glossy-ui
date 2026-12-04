@@ -36,6 +36,26 @@ export type {
   BreadcrumbSeparatorProps,
 } from "./components/breadcrumb/index.js";
 export {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "./components/carousel/index.js";
+export type {
+  CarouselApi,
+  CarouselContentProps,
+  CarouselItemProps,
+  CarouselNextProps,
+  CarouselOptions,
+  CarouselOrientation,
+  CarouselPlugin,
+  CarouselPreviousProps,
+  CarouselProps,
+} from "./components/carousel/index.js";
+export { Checkbox } from "./components/checkbox/index.js";
+export type { CheckboxProps } from "./components/checkbox/index.js";
+export {
   AspectRatio,
   type AspectRatioProps,
 } from "./components/aspect-ratio/index.js";

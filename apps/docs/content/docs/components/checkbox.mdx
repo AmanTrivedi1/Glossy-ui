@@ -1,0 +1,125 @@
+---
+title: Checkbox
+description: Select or clear one or more options, with optional partial-selection state.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Checkbox
+</div>
+
+# Checkbox
+
+Checkbox is a form control for independently selectable choices. It supports checked, unchecked, and indeterminate states and preserves native form participation through Radix UI's accessible checkbox primitive.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+## Import
+
+```tsx title="checkbox-import.tsx"
+import { Checkbox } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Associate a visible label with the checkbox using `FieldLabel` and `id`. Uncontrolled checkboxes can use `defaultChecked`; checked controls contribute their `name` and `value` to form submission.
+
+<ComponentPreview name="checkbox-basic" />
+
+## Examples and variants
+
+### Description
+
+Connect helper text with `aria-describedby` so it is announced with the checkbox.
+
+<ComponentPreview name="checkbox-description" />
+
+### Controlled state
+
+Use `checked` and `onCheckedChange` when the parent owns the selection state.
+
+<ComponentPreview name="checkbox-controlled" />
+
+### Indeterminate state
+
+Set `checked="indeterminate"` when a group contains a mixture of selected and unselected items. It communicates a partial selection; it is not a third submitted value.
+
+<ComponentPreview name="checkbox-indeterminate" />
+
+### Related choices
+
+Use native `fieldset` and `legend` semantics to group related checkboxes. Give each control the same `name` and a distinct `value` when they submit a list of selections.
+
+<ComponentPreview name="checkbox-group" />
+
+### Disabled and invalid
+
+The native `disabled` prop prevents interaction. Use `aria-invalid="true"` on the control and connect its error text with `aria-describedby`.
+
+<ComponentPreview name="checkbox-states" />
+
+## Accessibility
+
+- The control exposes checkbox semantics and its checked or mixed state through Radix UI.
+- Provide an accessible name with a visible associated label, `aria-label`, or `aria-labelledby`.
+- Space toggles a focused checkbox. Disabled checkboxes cannot be activated or submitted.
+- Use `aria-describedby` to associate descriptions or errors, and `aria-invalid="true"` to expose invalid state. Validation and error messaging remain the responsibility of the form.
+- Use `fieldset` and `legend` to label related checkbox groups.
+- `name`, `value`, `required`, and `form` preserve form behavior. A mixed state is represented as indeterminate and is not submitted as a third value.
+
+## API reference
+
+`Checkbox` forwards its ref to the underlying button and accepts the checkbox primitive's checked-state, form, native, and ARIA props. `className` customizes the control itself.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "checked",
+      type: "boolean | \"indeterminate\"",
+      description: "Controlled checked state, including partial selection.",
+    },
+    {
+      name: "defaultChecked",
+      type: "boolean | \"indeterminate\"",
+      defaultValue: "false",
+      description: "Initial checked state when used uncontrolled.",
+    },
+    {
+      name: "onCheckedChange",
+      type: "(checked: boolean | \"indeterminate\") => void",
+      description: "Called when the user changes the checked state.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Prevents interaction and form submission.",
+    },
+    {
+      name: "required",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Participates in native required-field validation.",
+    },
+    {
+      name: "name / value / form",
+      type: "native form attributes",
+      description: "Associates the checkbox with form submission.",
+    },
+    {
+      name: "id / aria-label / aria-labelledby / aria-describedby / aria-invalid",
+      type: "native and ARIA attributes",
+      description: "Supports explicit naming, descriptions, and invalid state.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Adds classes to the checkbox control.",
+    },
+  ]}
+/>
+
+## Related components
+
+Compose Checkbox with [Field](/components/field), or use [Switch](/components/switch) for a setting that takes effect immediately.
