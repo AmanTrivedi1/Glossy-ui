@@ -1,5 +1,7 @@
 import { CollapsibleDemo } from "./collapsible-demo";
 import { DialogDemo } from "./dialog-demo";
+import { EmptyDemo } from "./empty-demo";
+import { HoverCardDemo } from "./hover-card-demo";
 import { DropdownMenuDemo } from "./dropdown-menu-demo";
 import { InputGroupDemo } from "./input-group-demo";
 import { InputOTPDemo } from "./input-otp-demo";
@@ -27,6 +29,8 @@ export default function Home() {
           </p>
         </header>
         <DialogDemo />
+        <HoverCardDemo />
+        <EmptyDemo />
         <PaginationDemo />
         <PopoverDemo />
         <InputGroupDemo />

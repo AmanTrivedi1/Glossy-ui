@@ -1069,5 +1069,82 @@
     "exportName": "PopoverRtl",
     "title": "Right-to-left Popover",
     "language": "tsx"
+  },
+  {
+    "id": "hover-card-basic",
+    "sourceFile": "examples/hover-card/hover-card-basic.tsx",
+    "exportName": "HoverCardBasic",
+    "title": "Basic Hover Card",
+    "language": "tsx"
+  },
+  {
+    "id": "hover-card-profile",
+    "sourceFile": "examples/hover-card/hover-card-profile.tsx",
+    "exportName": "HoverCardProfile",
+    "title": "User profile preview",
+    "language": "tsx"
+  },
+  {
+    "id": "hover-card-product",
+    "sourceFile": "examples/hover-card/hover-card-product.tsx",
+    "exportName": "HoverCardProduct",
+    "title": "Product information preview",
+    "language": "tsx"
+  },
+  {
+    "id": "hover-card-positioning",
+    "sourceFile": "examples/hover-card/hover-card-positioning.tsx",
+    "exportName": "HoverCardPositioning",
+    "title": "Alignment and positioning",
+    "language": "tsx"
+  },
+  {
+    "id": "hover-card-controlled",
+    "sourceFile": "examples/hover-card/hover-card-controlled.tsx",
+    "exportName": "HoverCardControlled",
+    "title": "Controlled Hover Card",
+    "language": "tsx"
+  },
+  {
+    "id": "empty-basic",
+    "sourceFile": "examples/empty/empty-basic.tsx",
+    "exportName": "EmptyBasic",
+    "title": "Basic Empty State",
+    "language": "tsx"
+  },
+  {
+    "id": "empty-icon",
+    "sourceFile": "examples/empty/empty-icon.tsx",
+    "exportName": "EmptyIcon",
+    "title": "Empty State with an icon",
+    "language": "tsx"
+  },
+  {
+    "id": "empty-action",
+    "sourceFile": "examples/empty/empty-action.tsx",
+    "exportName": "EmptyAction",
+    "title": "Empty State with an action",
+    "language": "tsx"
+  },
+  {
+    "id": "empty-multiple-actions",
+    "sourceFile": "examples/empty/empty-multiple-actions.tsx",
+    "exportName": "EmptyMultipleActions",
+    "title": "Empty State with multiple actions",
+    "language": "tsx"
+  },
+  {
+    "id": "empty-card",
+    "sourceFile": "examples/empty/empty-card.tsx",
+    "exportName": "EmptyCard",
+    "title": "Empty State inside a Card",
+    "language": "tsx"
+  },
+  {
+    "id": "empty-custom-content",
+    "sourceFile": "examples/empty/empty-custom-content.tsx",
+    "exportName": "EmptyCustomContent",
+    "title": "Custom Empty State content",
+    "language": "tsx"
   }
 ]

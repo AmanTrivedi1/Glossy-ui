@@ -1,0 +1,90 @@
+---
+title: Hover Card
+description: A delayed, accessible preview surface for passive contextual information.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Hover Card
+</div>
+
+# Hover Card
+
+Hover Card reveals a small preview when a trigger is hovered or receives focus. It is designed for passive contextual information such as a profile or product summary, not interactive forms or menus.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. For local development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="hover-card-import.tsx"
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+The trigger can be composed with a Glossy UI Button or another focusable element. Content is portalled and positioned near the trigger.
+
+<ComponentPreview name="hover-card-basic" />
+
+## Examples and variants
+
+### Informational previews
+
+Use the content for short, passive details that add context without replacing the trigger's primary action.
+
+<ComponentPreview name="hover-card-profile" />
+
+<ComponentPreview name="hover-card-product" />
+
+### Positioning and state
+
+HoverCard supports collision-aware placement and forwards Radix positioning props such as `side`, `align`, `sideOffset`, `alignOffset`, and `collisionPadding`. Pass `open` and `onOpenChange` when the parent owns its state.
+
+<ComponentPreview name="hover-card-positioning" />
+
+<ComponentPreview name="hover-card-controlled" />
+
+The default open delay is 700 ms and the default close delay is 300 ms. Configure `openDelay` and `closeDelay` on the root to suit the interaction. The close delay gives the pointer time to move from the trigger into the content without flicker.
+
+## Accessibility
+
+The trigger is focusable and opens the preview on keyboard focus as well as pointer hover. Touch interaction focuses the trigger to open the preview. Escape closes it; the trigger references the content through `aria-describedby`, and the content uses a tooltip role. Hover Card content is not a focus-trapped surface and is intended for non-interactive preview information. Use [Popover](/docs/components/popover) for forms, controls, or actions.
+
+## API reference
+
+Props extend the corresponding Radix Hover Card primitive props, including standard event handlers, refs, and `className`.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "HoverCard",
+      type: "HoverCardProps",
+      defaultValue: "openDelay={700}, closeDelay={300}",
+      description:
+        "Root state provider. Supports open, defaultOpen, onOpenChange, openDelay, and closeDelay.",
+    },
+    {
+      name: "HoverCardTrigger",
+      type: "HoverCardTriggerProps",
+      description:
+        "Focusable trigger with asChild composition support and an automatic description relationship to its content.",
+    },
+    {
+      name: "HoverCardContent",
+      type: "HoverCardContentProps",
+      defaultValue: 'side="bottom", align="center", sideOffset={8}',
+      description:
+        "Portalled floating preview. Supports side, align, sideOffset, alignOffset, collisionPadding, avoidCollisions, forceMount, and custom classes.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Popover](/docs/components/popover) for interactive contextual content.
+- [Tooltip](/docs/components/tooltip) for concise, text-only descriptions.

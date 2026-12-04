@@ -1,0 +1,109 @@
+---
+title: Empty
+description: Flexible empty-state composition for pages, lists, and sections without data.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Empty
+</div>
+
+# Empty
+
+Empty provides a composable layout for communicating that a page, list, or section has no content yet. Add a title and description, then optionally include media, custom content, and actions.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. For local development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="empty-import.tsx"
+import {
+  Empty,
+  EmptyActions,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Compose a heading and supporting description. The component has no state or fixed height; place it wherever an empty result needs explanation.
+
+<ComponentPreview name="empty-basic" />
+
+## Examples and variants
+
+### Media and actions
+
+Media is optional and accepts any React content, including an icon. Use existing Buttons or links for actions.
+
+<ComponentPreview name="empty-icon" />
+
+<ComponentPreview name="empty-action" />
+
+<ComponentPreview name="empty-multiple-actions" />
+
+### Container and custom content
+
+Empty works inside Card and other containers. Add application-specific hints, filters, or rich content through `EmptyContent`.
+
+<ComponentPreview name="empty-card" />
+
+<ComponentPreview name="empty-custom-content" />
+
+## Accessibility
+
+`EmptyTitle` renders an `h3` heading and `EmptyDescription` renders a paragraph. Keep the title in the page's logical heading order; use a different native heading within `EmptyHeader` if the surrounding structure requires another level. The root does not set a live-region role. If the empty state appears dynamically and should be announced, provide an appropriate `role` or `aria-live` attribute and associate it with the title using `aria-labelledby`.
+
+## API reference
+
+All parts forward attributes and `className` to their corresponding native elements.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Empty",
+      type: "EmptyProps",
+      description: "Responsive, centered layout wrapper; no fixed height or state.",
+    },
+    {
+      name: "EmptyHeader",
+      type: "EmptyHeaderProps",
+      description: "Groups media, title, and description.",
+    },
+    {
+      name: "EmptyMedia",
+      type: "EmptyMediaProps",
+      description: "Optional wrapper for icons, illustrations, or other media.",
+    },
+    {
+      name: "EmptyTitle",
+      type: "EmptyTitleProps",
+      description: "Title heading rendered as an h3.",
+    },
+    {
+      name: "EmptyDescription",
+      type: "EmptyDescriptionProps",
+      description: "Supporting paragraph rendered as a p element.",
+    },
+    {
+      name: "EmptyContent",
+      type: "EmptyContentProps",
+      description: "Optional region for custom text, form controls, or other content.",
+    },
+    {
+      name: "EmptyActions",
+      type: "EmptyActionsProps",
+      description: "Responsive, wrapping region for buttons and links.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Card](/docs/components/card) for container surfaces.
+- [Button](/docs/components/button) for empty-state actions.

@@ -5,6 +5,34 @@ export type {
   ButtonVariant,
 } from "./components/button/index.js";
 export {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "./components/hover-card/index.js";
+export type {
+  HoverCardContentProps,
+  HoverCardProps,
+  HoverCardTriggerProps,
+} from "./components/hover-card/index.js";
+export {
+  Empty,
+  EmptyActions,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "./components/empty/index.js";
+export type {
+  EmptyActionsProps,
+  EmptyContentProps,
+  EmptyDescriptionProps,
+  EmptyHeaderProps,
+  EmptyMediaProps,
+  EmptyProps,
+  EmptyTitleProps,
+} from "./components/empty/index.js";
+export {
   Pagination,
   PaginationContent,
   PaginationEllipsis,
