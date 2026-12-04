@@ -1,0 +1,132 @@
+---
+title: Avatar
+description: Display a person's image, initials fallback, and optional status badge.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Avatar
+</div>
+
+# Avatar
+
+Avatar displays an image when it loads and a composable fallback while the image is loading or unavailable. Use it for profiles, account controls, and collaborator groups.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="avatar-import.tsx"
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Compose an image and fallback initials. The fallback stays visible until the image loads and is shown again if loading fails.
+
+<ComponentPreview name="avatar-basic" />
+
+## Examples and variants
+
+### Fallback without an image
+
+Use initials or another short fallback when a profile image is unavailable or not needed.
+
+<ComponentPreview name="avatar-fallback" />
+
+### Badge
+
+`AvatarBadge` sits at the lower inline edge of the avatar. Mark a decorative badge hidden from assistive technology, or give meaningful status content a suitable role and label.
+
+<ComponentPreview name="avatar-badge" />
+
+### Avatar group and count
+
+`AvatarGroup` overlaps its children in reading order. `AvatarGroupCount` displays a count such as `+3`; provide the complete group context through an accessible label.
+
+<ComponentPreview name="avatar-group" />
+
+### Sizes
+
+Choose `sm`, `default`, or `lg`. Use the same size for every avatar and its group count.
+
+<ComponentPreview name="avatar-sizes" />
+
+### Account menu
+
+Place an Avatar inside a real Button when it triggers a menu. The button—not the decorative avatar—owns the accessible name and keyboard interaction.
+
+<ComponentPreview name="avatar-account-menu" />
+
+## Accessibility
+
+- `AvatarImage` requires `alt`. Use a person's name when the image conveys identity, or `alt=""` when nearby text already names them.
+- `AvatarFallback` is visible while the image is loading and when it fails. Ensure it contains useful fallback content; initials alone may not provide enough context.
+- Give a standalone group an accessible label and `role="group"`. Avatar groups do not add a role automatically.
+- Hide purely decorative badges with `aria-hidden="true"`. For meaningful status, use a suitable role and label or include visible status text nearby.
+- Avatar is not interactive by itself. Wrap it in a native Button or another accessible control when it acts as a trigger.
+
+## API reference
+
+All parts forward their corresponding native attributes, `className`, and refs. `AvatarImage` reports native load and error events and switches the root between loading, loaded, and error states.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Avatar",
+      type: "AvatarProps",
+      defaultValue: 'size="default"',
+      description:
+        "Root image/fallback composition. Exposes image status and size as data attributes.",
+    },
+    {
+      name: "AvatarImage",
+      type: "AvatarImageProps",
+      description:
+        "Image element with required src and alt. Native img attributes and load/error handlers are forwarded.",
+    },
+    {
+      name: "AvatarFallback",
+      type: "AvatarFallbackProps",
+      description:
+        "Fallback content shown until the image loads or whenever it fails.",
+    },
+    {
+      name: "AvatarBadge",
+      type: "AvatarBadgeProps",
+      description: "Positioned badge for status or decorative icon content.",
+    },
+    {
+      name: "AvatarGroup",
+      type: "AvatarGroupProps",
+      description:
+        "Overlapping group container. Add appropriate role and accessible naming when needed.",
+    },
+    {
+      name: "AvatarGroupCount",
+      type: "AvatarGroupCountProps",
+      defaultValue: 'size="default"',
+      description:
+        "Count item such as +3. Its size can be matched to the group's avatars.",
+    },
+    {
+      name: "size",
+      type: '"default" | "sm" | "lg"',
+      defaultValue: '"default"',
+      description: "Controls Avatar and AvatarGroupCount dimensions.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Dropdown Menu](/docs/components/dropdown-menu) for account menus triggered by an avatar button.
+- [Attachment](/docs/components/attachment) for file and image previews.

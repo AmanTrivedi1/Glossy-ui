@@ -1,6 +1,11 @@
 import { CollapsibleDemo } from "./collapsible-demo";
 import { AccordionDemo } from "./accordion-demo";
 import { AspectRatioDemo } from "./aspect-ratio-demo";
+import { BadgeDemo } from "./badge-demo";
+import { BreadcrumbDemo } from "./breadcrumb-demo";
+import { ButtonGroupDemo } from "./button-group-demo";
+import { AvatarDemo } from "./avatar-demo";
+import { AttachmentDemo } from "./attachment-demo";
 import { AlertDemo } from "./alert-demo";
 import { DialogDemo } from "./dialog-demo";
 import { EmptyDemo } from "./empty-demo";
@@ -35,6 +40,11 @@ export default function Home() {
         <AlertDemo />
         <AccordionDemo />
         <AspectRatioDemo />
+        <BadgeDemo />
+        <BreadcrumbDemo />
+        <ButtonGroupDemo />
+        <AttachmentDemo />
+        <AvatarDemo />
         <HoverCardDemo />
         <EmptyDemo />
         <PaginationDemo />

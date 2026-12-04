@@ -5,6 +5,37 @@ export type {
   ButtonVariant,
 } from "./components/button/index.js";
 export {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+} from "./components/button-group/index.js";
+export type {
+  ButtonGroupOrientation,
+  ButtonGroupProps,
+  ButtonGroupSeparatorProps,
+  ButtonGroupTextProps,
+} from "./components/button-group/index.js";
+export { Badge } from "./components/badge/index.js";
+export type { BadgeProps, BadgeVariant } from "./components/badge/index.js";
+export {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "./components/breadcrumb/index.js";
+export type {
+  BreadcrumbEllipsisProps,
+  BreadcrumbItemProps,
+  BreadcrumbLinkProps,
+  BreadcrumbListProps,
+  BreadcrumbPageProps,
+  BreadcrumbProps,
+  BreadcrumbSeparatorProps,
+} from "./components/breadcrumb/index.js";
+export {
   AspectRatio,
   type AspectRatioProps,
 } from "./components/aspect-ratio/index.js";
@@ -21,6 +52,49 @@ export type {
   AlertTitleProps,
   AlertVariant,
 } from "./components/alert/index.js";
+export {
+  Attachment,
+  AttachmentAction,
+  AttachmentActions,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentGroup,
+  AttachmentMedia,
+  AttachmentTitle,
+  AttachmentTrigger,
+} from "./components/attachment/index.js";
+export type {
+  AttachmentActionProps,
+  AttachmentActionsProps,
+  AttachmentContentProps,
+  AttachmentDescriptionProps,
+  AttachmentGroupProps,
+  AttachmentMediaProps,
+  AttachmentMediaVariant,
+  AttachmentOrientation,
+  AttachmentProps,
+  AttachmentSize,
+  AttachmentState,
+  AttachmentTitleProps,
+  AttachmentTriggerProps,
+} from "./components/attachment/index.js";
+export {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+} from "./components/avatar/index.js";
+export type {
+  AvatarBadgeProps,
+  AvatarFallbackProps,
+  AvatarGroupCountProps,
+  AvatarGroupProps,
+  AvatarImageProps,
+  AvatarProps,
+  AvatarSize,
+} from "./components/avatar/index.js";
 export {
   Accordion,
   AccordionContent,

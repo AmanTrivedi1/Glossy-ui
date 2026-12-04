@@ -1,0 +1,171 @@
+---
+title: Attachment
+description: Display file and image attachments with metadata, upload states, and actions.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Attachment
+</div>
+
+# Attachment
+
+Attachment is a composable presentation for files and images in upload lists, chat composers, and message threads. Its state describes the visual upload lifecycle; file selection, upload progress, and removal behavior remain owned by your application.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="attachment-import.tsx"
+import {
+  Attachment,
+  AttachmentAction,
+  AttachmentActions,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentGroup,
+  AttachmentMedia,
+  AttachmentTitle,
+  AttachmentTrigger,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Compose a media slot, file metadata, and optional actions. Use an accessible name for icon-only action buttons.
+
+<ComponentPreview name="attachment-basic" />
+
+## Examples and variants
+
+### Image previews
+
+Set `variant="image"` and provide an image with meaningful alternative text. Use vertical orientation when the preview should sit above the file details.
+
+<ComponentPreview name="attachment-images" />
+
+### Upload states
+
+Set `state` to `idle`, `uploading`, `processing`, `error`, or `done` to reflect your application's upload lifecycle. The component presents the selected state but does not manage uploads or announce progress itself.
+
+<ComponentPreview name="attachment-states" />
+
+### Sizes
+
+Choose `default`, `sm`, or `xs` to fit the surrounding interface.
+
+<ComponentPreview name="attachment-sizes" />
+
+### Groups
+
+`AttachmentGroup` creates a horizontally scrollable, snapping row. For a group of non-interactive attachments, make it keyboard-focusable and provide a role and accessible name.
+
+<ComponentPreview name="attachment-group" />
+
+### Full-card trigger
+
+`AttachmentTrigger` places a button or `asChild` link behind the attachment content. Its accessible name should describe the action; action buttons remain independently focusable and clickable.
+
+<ComponentPreview name="attachment-trigger" />
+
+## Accessibility
+
+- Give every icon-only `AttachmentAction` an `aria-label` that identifies its action and target file.
+- Give `AttachmentTrigger` an accessible name, such as `aria-label="Open report preview"`.
+- Keep upload status or failure details in `AttachmentDescription`; the state styling is not the only signal.
+- For a presentational `AttachmentGroup`, use `tabIndex={0}`, `role="group"`, and an `aria-label` so keyboard users can scroll it. Interactive children are individually reachable by keyboard.
+- The component is presentational: it does not select files, upload them, implement removal, or announce changing upload progress.
+
+## API reference
+
+All div and paragraph parts forward native attributes, `className`, and refs. `AttachmentAction` renders the library `Button`; `AttachmentTrigger` renders a button by default and supports `asChild` for a link or other single child element.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Attachment",
+      type: "AttachmentProps",
+      defaultValue: 'state="done", size="default", orientation="horizontal"',
+      description:
+        "Root file card. State, size, and orientation are exposed as data attributes.",
+    },
+    {
+      name: "AttachmentMedia",
+      type: "AttachmentMediaProps",
+      defaultValue: 'variant="icon"',
+      description:
+        "Media area for an icon or image. Image variant sizes a child img with object-fit cover.",
+    },
+    {
+      name: "AttachmentContent",
+      type: "AttachmentContentProps",
+      description: "Flexible content wrapper for title and description.",
+    },
+    {
+      name: "AttachmentTitle",
+      type: "AttachmentTitleProps",
+      description: "Truncated file name rendered as a paragraph.",
+    },
+    {
+      name: "AttachmentDescription",
+      type: "AttachmentDescriptionProps",
+      description: "Truncated metadata or status rendered as a paragraph.",
+    },
+    {
+      name: "AttachmentActions",
+      type: "AttachmentActionsProps",
+      description: "Container for one or more actions aligned at the card end.",
+    },
+    {
+      name: "AttachmentAction",
+      type: "AttachmentActionProps",
+      defaultValue: 'size="sm", variant="glass"',
+      description:
+        "Glossy UI Button with its standard button props. Label icon-only actions.",
+    },
+    {
+      name: "AttachmentTrigger",
+      type: "AttachmentTriggerProps",
+      defaultValue: 'asChild=false, type="button"',
+      description:
+        "Full-card overlay trigger. Supports native button props and asChild for a single link or element.",
+    },
+    {
+      name: "AttachmentGroup",
+      type: "AttachmentGroupProps",
+      description:
+        "Horizontally scrollable, snapping container; native div attributes control its accessible semantics.",
+    },
+    {
+      name: "state",
+      type: '"idle" | "uploading" | "processing" | "error" | "done"',
+      defaultValue: '"done"',
+      description:
+        "Reflects the application-owned upload state and styles the card.",
+    },
+    {
+      name: "size",
+      type: '"default" | "sm" | "xs"',
+      defaultValue: '"default"',
+      description: "Controls the card density.",
+    },
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      defaultValue: '"horizontal"',
+      description: "Places media beside content or above it.",
+    },
+    {
+      name: "AttachmentMedia.variant",
+      type: '"icon" | "image"',
+      defaultValue: '"icon"',
+      description: "Selects icon or image-preview media styling.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Button](/docs/components/button) for actions inside attachment cards.
+- [Aspect Ratio](/docs/components/aspect-ratio) for media frames with a chosen ratio.

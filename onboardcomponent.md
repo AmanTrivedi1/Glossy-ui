@@ -49,6 +49,7 @@ Read only the relevant neighboring files; do not broaden the task into an archit
 - Keep the public API focused: preserve native HTML/ARIA attributes, refs, `className`, and standard composition behavior according to neighboring component conventions. Avoid convenience APIs that do not solve a demonstrated requirement.
 - Implement state and event behavior at the correct abstraction layer. Prefer controlled/uncontrolled conventions already used in the repository.
 - Style using existing semantic tokens, shared glass materials, and CSS conventions. Do not invent a separate token system, hardcode arbitrary colors, or add excessive blur/shadow/gradients.
+- Prefer Tailwind utilities and data/state variants for component styling. Do not add a per-component stylesheet when the styling can be expressed clearly with existing utilities or reasonable arbitrary variants. Add CSS to `packages/styles` only for behavior or visuals that Tailwind cannot express cleanly; keep it in the shared styles entry point and document the styles-package requirement.
 - Keep Empty/state-only composition APIs lightweight. For interactive components, rely on an established primitive for keyboard/focus, dismissal, and positioning where practical.
 
 ### Production-quality bar
@@ -57,7 +58,7 @@ Read only the relevant neighboring files; do not broaden the task into an archit
 - Solve the behavior at its source with the smallest complete change. Keep the public API intentional and typed, reuse shared helpers/primitives, and avoid duplicated logic, unnecessary abstractions, speculative configurability, or unrelated cleanup.
 - Forward refs and supported native/ARIA attributes correctly. Avoid unsafe casts, ignored type errors, swallowed errors, silent defaults that hide invalid input, and placeholder or fake functionality.
 - Keep state, effects, and event handlers correct under controlled/uncontrolled use, repeated interactions, unmounting, and relevant edge cases. Add focused regression tests for new behavior.
-- Ensure styles use existing tokens, work with the supported themes/directions, respect reduced motion when applicable, and do not break responsive layouts or surrounding composition.
+- Prefer Tailwind utilities and existing semantic tokens over component-specific CSS. Ensure styles work with the supported themes/directions, respect reduced motion when applicable, and do not break responsive layouts or surrounding composition.
 - Keep documentation, API tables, and examples truthful and runnable. Examples may be creatively designed, but must use real exports and only demonstrate implemented behavior.
 - Before completion, review the changed files for correctness and consistency, run the relevant checks, fix issues caused by the task, and report any remaining failure accurately. Do not trade correctness or maintainability for speed or a superficially passing check.
 
@@ -68,7 +69,7 @@ Usually expected locations (confirm exact paths in the current repository):
 - `packages/react/src/components/<component>/<component>.tsx`
 - `packages/react/src/components/<component>/index.ts`
 - `packages/react/src/index.ts`
-- `packages/styles/src/components/<component>.css`
+- `packages/styles/src/components/<component>.css` only when the component needs styling that Tailwind cannot express cleanly
 - `packages/styles/src/index.css`
 - `packages/react/test/<component>.test.mjs`
 - `apps/docs/content/docs/components/<component>.mdx`
@@ -78,7 +79,7 @@ Usually expected locations (confirm exact paths in the current repository):
 - `examples/next-app/app/` for the consumer verification
 - `packages/react/package.json` and `pnpm-lock.yaml` only when a dependency is required
 
-Use existing folder/file naming, export ordering, import extensions, class conventions, and documentation components. Export intended runtime values and public prop types from both the component barrel and package root. Import component CSS through the existing styles entry point.
+Use existing folder/file naming, export ordering, import extensions, class conventions, and documentation components. Export intended runtime values and public prop types from both the component barrel and package root. Prefer Tailwind classes; when component CSS is genuinely needed, import it through the shared styles entry point.
 
 Keep the component composable with existing components (such as Field, Label, Card, Button, or Tooltip) when appropriate. Do not introduce fake components, duplicate preview implementations, or temporary showcase routes.
 

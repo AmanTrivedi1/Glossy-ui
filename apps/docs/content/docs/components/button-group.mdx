@@ -1,0 +1,98 @@
+---
+title: Button Group
+description: Arrange related controls into a connected, accessible group.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Button Group
+</div>
+
+# Button Group
+
+Button Group visually connects related controls while keeping each child a normal, independently focusable control. It does not add selection state or roving keyboard behavior.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="button-group-import.tsx"
+import {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Place related Button components inside a labelled Button Group. Use an accessible name when the group needs context beyond its individual button labels.
+
+<ComponentPreview name="button-group-basic" />
+
+## Examples and variants
+
+### Vertical orientation
+
+Set `orientation="vertical"` to stack controls. Set `ButtonGroupSeparator` to `orientation="horizontal"` when dividing a vertical group; its default orientation is vertical.
+
+<ComponentPreview name="button-group-vertical" />
+
+### Text and separator
+
+Use `ButtonGroupText` for a short label or value, and `ButtonGroupSeparator` to visually divide actions.
+
+<ComponentPreview name="button-group-separator" />
+
+### Inputs
+
+Button Group can compose other controls, such as an Input and a Button. Give each control its own accessible name.
+
+<ComponentPreview name="button-group-input" />
+
+### Nested groups
+
+Nest labelled groups to communicate related control sets. Keep labels and nesting shallow so the hierarchy remains easy to understand.
+
+<ComponentPreview name="button-group-nested" />
+
+## Accessibility
+
+Button Group renders a `role="group"` container and defaults `aria-orientation` to its layout orientation. Name each meaningful group with `aria-label` or `aria-labelledby`. Child controls retain their normal Tab order; this is not a toggle group and does not implement roving focus. Use [Toggle Group](/docs/components/toggle) when controls represent selectable state.
+
+## API reference
+
+All parts forward refs, `className`, and native attributes to their rendered element.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "ButtonGroup",
+      type: "ButtonGroupProps",
+      defaultValue: 'orientation="horizontal", role="group"',
+      description:
+        'Layout and semantic group for related controls. Supports "horizontal" and "vertical" orientation.',
+    },
+    {
+      name: "ButtonGroupSeparator",
+      type: "ButtonGroupSeparatorProps",
+      defaultValue: '"vertical"',
+      description:
+        "Semantic divider with vertical or horizontal orientation.",
+    },
+    {
+      name: "ButtonGroupText",
+      type: "ButtonGroupTextProps",
+      defaultValue: "asChild=false",
+      description:
+        "Text or label region. Supports asChild to compose with a native label or another single element.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Button](/docs/components/button) for individual actions.
+- [Input Group](/docs/components/input-group) for controls that share an input surface.
+- [Toggle Group](/docs/components/toggle) for buttons that represent a selected state.

@@ -1258,5 +1258,194 @@
     "exportName": "AspectRatioComparison",
     "title": "Landscape Ratio Comparison",
     "language": "tsx"
+  },
+  {
+    "id": "attachment-basic",
+    "sourceFile": "examples/attachment/attachment-basic.tsx",
+    "exportName": "AttachmentBasic",
+    "title": "Basic Attachment",
+    "language": "tsx"
+  },
+  {
+    "id": "attachment-images",
+    "sourceFile": "examples/attachment/attachment-images.tsx",
+    "exportName": "AttachmentImages",
+    "title": "Image Attachments",
+    "language": "tsx"
+  },
+  {
+    "id": "attachment-states",
+    "sourceFile": "examples/attachment/attachment-states.tsx",
+    "exportName": "AttachmentStates",
+    "title": "Upload States",
+    "language": "tsx"
+  },
+  {
+    "id": "attachment-sizes",
+    "sourceFile": "examples/attachment/attachment-sizes.tsx",
+    "exportName": "AttachmentSizes",
+    "title": "Attachment Sizes",
+    "language": "tsx"
+  },
+  {
+    "id": "attachment-group",
+    "sourceFile": "examples/attachment/attachment-group.tsx",
+    "exportName": "AttachmentGroupExample",
+    "title": "Scrollable Attachment Group",
+    "language": "tsx"
+  },
+  {
+    "id": "attachment-trigger",
+    "sourceFile": "examples/attachment/attachment-trigger.tsx",
+    "exportName": "AttachmentTriggerExample",
+    "title": "Attachment with a Link Trigger",
+    "language": "tsx"
+  },
+  {
+    "id": "avatar-basic",
+    "sourceFile": "examples/avatar/avatar-basic.tsx",
+    "exportName": "AvatarBasic",
+    "title": "Profile Avatar",
+    "language": "tsx"
+  },
+  {
+    "id": "avatar-fallback",
+    "sourceFile": "examples/avatar/avatar-fallback.tsx",
+    "exportName": "AvatarFallbackExample",
+    "title": "Fallback Initials",
+    "language": "tsx"
+  },
+  {
+    "id": "avatar-badge",
+    "sourceFile": "examples/avatar/avatar-badge.tsx",
+    "exportName": "AvatarBadgeExample",
+    "title": "Avatar with Badge",
+    "language": "tsx"
+  },
+  {
+    "id": "avatar-group",
+    "sourceFile": "examples/avatar/avatar-group.tsx",
+    "exportName": "AvatarGroupExample",
+    "title": "Overlapping Team Group",
+    "language": "tsx"
+  },
+  {
+    "id": "avatar-sizes",
+    "sourceFile": "examples/avatar/avatar-sizes.tsx",
+    "exportName": "AvatarSizes",
+    "title": "Avatar Sizes",
+    "language": "tsx"
+  },
+  {
+    "id": "avatar-account-menu",
+    "sourceFile": "examples/avatar/avatar-account-menu.tsx",
+    "exportName": "AvatarAccountMenu",
+    "title": "Avatar Account Menu",
+    "language": "tsx"
+  },
+  {
+    "id": "badge-basic",
+    "sourceFile": "examples/badge/badge-basic.tsx",
+    "exportName": "BadgeBasic",
+    "title": "Basic Badge",
+    "language": "tsx"
+  },
+  {
+    "id": "badge-variants",
+    "sourceFile": "examples/badge/badge-variants.tsx",
+    "exportName": "BadgeVariants",
+    "title": "Badge Variants",
+    "language": "tsx"
+  },
+  {
+    "id": "badge-with-icon",
+    "sourceFile": "examples/badge/badge-with-icon.tsx",
+    "exportName": "BadgeWithIcon",
+    "title": "Badges with Icons",
+    "language": "tsx"
+  },
+  {
+    "id": "badge-link",
+    "sourceFile": "examples/badge/badge-link.tsx",
+    "exportName": "BadgeLink",
+    "title": "Link Badge",
+    "language": "tsx"
+  },
+  {
+    "id": "badge-custom-colors",
+    "sourceFile": "examples/badge/badge-custom-colors.tsx",
+    "exportName": "BadgeCustomColors",
+    "title": "Custom Badge Colors",
+    "language": "tsx"
+  },
+  {
+    "id": "breadcrumb-basic",
+    "sourceFile": "examples/breadcrumb/breadcrumb-basic.tsx",
+    "exportName": "BreadcrumbBasic",
+    "title": "Basic Breadcrumb",
+    "language": "tsx"
+  },
+  {
+    "id": "breadcrumb-custom-separator",
+    "sourceFile": "examples/breadcrumb/breadcrumb-custom-separator.tsx",
+    "exportName": "BreadcrumbCustomSeparator",
+    "title": "Custom Separator",
+    "language": "tsx"
+  },
+  {
+    "id": "breadcrumb-collapsed",
+    "sourceFile": "examples/breadcrumb/breadcrumb-collapsed.tsx",
+    "exportName": "BreadcrumbCollapsed",
+    "title": "Collapsed Breadcrumb",
+    "language": "tsx"
+  },
+  {
+    "id": "breadcrumb-custom-link",
+    "sourceFile": "examples/breadcrumb/breadcrumb-custom-link.tsx",
+    "exportName": "BreadcrumbCustomLink",
+    "title": "Custom Link Component",
+    "language": "tsx"
+  },
+  {
+    "id": "breadcrumb-rtl",
+    "sourceFile": "examples/breadcrumb/breadcrumb-rtl.tsx",
+    "exportName": "BreadcrumbRtl",
+    "title": "Right-to-Left Breadcrumb",
+    "language": "tsx"
+  },
+  {
+    "id": "button-group-basic",
+    "sourceFile": "examples/button-group/button-group-basic.tsx",
+    "exportName": "ButtonGroupBasic",
+    "title": "Basic Button Group",
+    "language": "tsx"
+  },
+  {
+    "id": "button-group-vertical",
+    "sourceFile": "examples/button-group/button-group-vertical.tsx",
+    "exportName": "ButtonGroupVertical",
+    "title": "Vertical Button Group",
+    "language": "tsx"
+  },
+  {
+    "id": "button-group-separator",
+    "sourceFile": "examples/button-group/button-group-separator.tsx",
+    "exportName": "ButtonGroupSeparatorExample",
+    "title": "Button Group with Text and Separator",
+    "language": "tsx"
+  },
+  {
+    "id": "button-group-input",
+    "sourceFile": "examples/button-group/button-group-input.tsx",
+    "exportName": "ButtonGroupInput",
+    "title": "Button Group with Input",
+    "language": "tsx"
+  },
+  {
+    "id": "button-group-nested",
+    "sourceFile": "examples/button-group/button-group-nested.tsx",
+    "exportName": "ButtonGroupNested",
+    "title": "Nested Button Groups",
+    "language": "tsx"
   }
 ]

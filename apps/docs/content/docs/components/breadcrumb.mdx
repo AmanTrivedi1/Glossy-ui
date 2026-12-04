@@ -1,0 +1,122 @@
+---
+title: Breadcrumb
+description: Hierarchical navigation that shows the current page's location.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Breadcrumb
+</div>
+
+# Breadcrumb
+
+Breadcrumb provides a compact navigation trail from a section or page back to its parent locations. Compose the parts in order and mark the current location with `BreadcrumbPage`.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="breadcrumb-import.tsx"
+import {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Wrap the trail in `Breadcrumb`, place its ordered items in `BreadcrumbList`, and use `BreadcrumbPage` for the current location.
+
+<ComponentPreview name="breadcrumb-basic" />
+
+## Examples and variants
+
+### Custom separator
+
+Pass custom content to `BreadcrumbSeparator` to use an icon or another decorative mark.
+
+<ComponentPreview name="breadcrumb-custom-separator" />
+
+### Collapsed trail
+
+Use `BreadcrumbEllipsis` for a visual indication that intermediate locations have been omitted. The component includes a screen-reader label; decide which links to omit based on the current page and responsive needs.
+
+<ComponentPreview name="breadcrumb-collapsed" />
+
+### Custom link component
+
+Use `asChild` to compose `BreadcrumbLink` with a routing-library link, without coupling the component package to a router.
+
+<ComponentPreview name="breadcrumb-custom-link" />
+
+### Right-to-left
+
+The default separator flips direction in RTL layouts, and the navigation inherits the surrounding text direction.
+
+<ComponentPreview name="breadcrumb-rtl" />
+
+## Accessibility
+
+`Breadcrumb` renders a navigation landmark with the default accessible name “breadcrumb”; set `aria-label` when a page has more than one navigation landmark. The ordered list communicates hierarchy. The current item uses `aria-current="page"`, while separators are hidden from assistive technology. Keep link labels concise and ensure each link points to a meaningful parent location.
+
+## API reference
+
+All parts forward refs, `className`, and native attributes to their rendered elements. `BreadcrumbLink` supports `asChild` for a single custom link element.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Breadcrumb",
+      type: "BreadcrumbProps",
+      defaultValue: 'aria-label="breadcrumb"',
+      description: "Navigation landmark; forwards native nav attributes.",
+    },
+    {
+      name: "BreadcrumbList",
+      type: "BreadcrumbListProps",
+      description: "Ordered list containing breadcrumb items and separators.",
+    },
+    {
+      name: "BreadcrumbItem",
+      type: "BreadcrumbItemProps",
+      description: "List item wrapper for a link, current page, or ellipsis.",
+    },
+    {
+      name: "BreadcrumbLink",
+      type: "BreadcrumbLinkProps",
+      defaultValue: "asChild=false",
+      description:
+        "Native anchor link. Set asChild to compose routing-library links.",
+    },
+    {
+      name: "BreadcrumbPage",
+      type: "BreadcrumbPageProps",
+      defaultValue: 'aria-current="page"',
+      description: "Non-interactive current location label.",
+    },
+    {
+      name: "BreadcrumbSeparator",
+      type: "BreadcrumbSeparatorProps",
+      defaultValue: "Chevron separator",
+      description:
+        "Decorative list item between locations. Pass children to replace its default icon.",
+    },
+    {
+      name: "BreadcrumbEllipsis",
+      type: "BreadcrumbEllipsisProps",
+      description:
+        'Visual "..." marker with a screen-reader-only "More pages" label.',
+    },
+  ]}
+/>
+
+## Related components
+
+- [Pagination](/docs/components/pagination) for page-by-page navigation.
+- [Sidebar](/docs/components/sidebar) for persistent section navigation.

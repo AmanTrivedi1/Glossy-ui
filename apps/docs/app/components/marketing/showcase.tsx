@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import {
+  Badge,
   Button,
   Card,
   CardContent,
@@ -63,13 +64,13 @@ export function Showcase() {
         >
           <CardHeader className="gap-glossy-4">
             <div className="flex flex-wrap items-center justify-between gap-glossy-3">
-              <span className="inline-flex items-center gap-glossy-2 rounded-glossy-full border border-glossy-glass-border bg-glossy-surface/50 px-glossy-3 py-glossy-1 text-glossy-xs font-medium text-glossy-foreground/80">
+              <Badge variant="secondary">
                 <span
                   aria-hidden="true"
                   className="size-2 rounded-glossy-full bg-glossy-primary"
                 />
                 Card / Glass
-              </span>
+              </Badge>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button size="sm" type="button" variant="glass">

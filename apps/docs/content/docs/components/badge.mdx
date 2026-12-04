@@ -1,0 +1,79 @@
+---
+title: Badge
+description: A compact label for status, category, or short supporting metadata.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Badge
+</div>
+
+# Badge
+
+Badge displays a short piece of metadata or status in a compact, pill-shaped label. Use it to help scan content, not as a substitute for a heading or a full status message.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="badge-import.tsx"
+import { Badge } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Use the default variant for a short label that should stand out without interrupting surrounding content.
+
+<ComponentPreview name="badge-basic" />
+
+## Examples and variants
+
+### Variants
+
+Choose a variant to adjust emphasis while retaining the same compact layout.
+
+<ComponentPreview name="badge-variants" />
+
+### With icons
+
+Compose decorative icons with the badge content. Keep the text label so the meaning is not conveyed by icon alone.
+
+<ComponentPreview name="badge-with-icon" />
+
+### Link
+
+Set `asChild` to render the badge styling on a native link. The child supplies the link's destination and accessible name.
+
+<ComponentPreview name="badge-link" />
+
+### Custom colors
+
+Use existing semantic utilities to tailor a badge to its context while keeping the component's structure.
+
+<ComponentPreview name="badge-custom-colors" />
+
+## Accessibility
+
+Badge is a non-interactive inline label by default and does not add a role. Keep its text concise and meaningful. For decorative icons, use `aria-hidden="true"`. When rendering a link with `asChild`, provide a descriptive link name and a valid destination.
+
+## API reference
+
+Badge forwards native span attributes, ARIA/data attributes, `className`, and a ref. With `asChild`, those attributes and styles are composed onto the single child element.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Badge",
+      type: "BadgeProps",
+      defaultValue: 'variant="default", asChild=false',
+      description:
+        'Compact label with "default", "secondary", "destructive", "outline", "ghost", and "link" variants. Supports native span attributes and optional single-child composition.',
+    },
+  ]}
+/>
+
+## Related components
+
+- [Avatar](/docs/components/avatar) for identity and profile imagery.
+- [Alert](/docs/components/alert) for a longer message that needs contextual emphasis.
