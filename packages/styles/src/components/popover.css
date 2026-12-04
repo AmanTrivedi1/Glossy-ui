@@ -1,0 +1,39 @@
+@keyframes glossy-popover-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes glossy-popover-out {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+.glossy-popover-content[data-state="open"] {
+  animation: glossy-popover-in var(--glossy-motion-duration-fast, 140ms)
+    var(--glossy-motion-easing-standard, ease-out) both;
+}
+
+.glossy-popover-content[data-state="closed"] {
+  animation: glossy-popover-out var(--glossy-motion-duration-fast, 140ms)
+    var(--glossy-motion-easing-standard, ease-in) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glossy-popover-content {
+    animation: none !important;
+  }
+}

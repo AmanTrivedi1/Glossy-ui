@@ -887,5 +887,187 @@
     "exportName": "DialogRtl",
     "title": "Right-to-left Dialog",
     "language": "tsx"
+  },
+  {
+    "id": "pagination-basic",
+    "sourceFile": "examples/pagination/pagination-basic.tsx",
+    "exportName": "PaginationBasic",
+    "title": "Basic Pagination",
+    "language": "tsx"
+  },
+  {
+    "id": "pagination-many-pages",
+    "sourceFile": "examples/pagination/pagination-many-pages.tsx",
+    "exportName": "PaginationManyPages",
+    "title": "Many pages",
+    "language": "tsx"
+  },
+  {
+    "id": "pagination-ellipsis",
+    "sourceFile": "examples/pagination/pagination-ellipsis.tsx",
+    "exportName": "PaginationEllipsisExample",
+    "title": "Ellipsis",
+    "language": "tsx"
+  },
+  {
+    "id": "pagination-first-last",
+    "sourceFile": "examples/pagination/pagination-first-last.tsx",
+    "exportName": "PaginationFirstLastExample",
+    "title": "First and last navigation",
+    "language": "tsx"
+  },
+  {
+    "id": "pagination-previous-next",
+    "sourceFile": "examples/pagination/pagination-previous-next.tsx",
+    "exportName": "PaginationPreviousNext",
+    "title": "Previous and next only",
+    "language": "tsx"
+  },
+  {
+    "id": "pagination-compact",
+    "sourceFile": "examples/pagination/pagination-compact.tsx",
+    "exportName": "PaginationCompact",
+    "title": "Compact Pagination",
+    "language": "tsx"
+  },
+  {
+    "id": "pagination-controlled",
+    "sourceFile": "examples/pagination/pagination-controlled.tsx",
+    "exportName": "PaginationControlled",
+    "title": "Controlled Pagination",
+    "language": "tsx"
+  },
+  {
+    "id": "pagination-sibling-count",
+    "sourceFile": "examples/pagination/pagination-sibling-count.tsx",
+    "exportName": "PaginationSiblingCount",
+    "title": "Custom sibling count",
+    "language": "tsx"
+  },
+  {
+    "id": "pagination-disabled",
+    "sourceFile": "examples/pagination/pagination-disabled.tsx",
+    "exportName": "PaginationDisabled",
+    "title": "Disabled navigation",
+    "language": "tsx"
+  },
+  {
+    "id": "pagination-page-info",
+    "sourceFile": "examples/pagination/pagination-page-info.tsx",
+    "exportName": "PaginationPageInfo",
+    "title": "Page information",
+    "language": "tsx"
+  },
+  {
+    "id": "pagination-responsive",
+    "sourceFile": "examples/pagination/pagination-responsive.tsx",
+    "exportName": "PaginationResponsive",
+    "title": "Responsive Pagination",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-basic",
+    "sourceFile": "examples/popover/popover-basic.tsx",
+    "exportName": "PopoverBasic",
+    "title": "Basic Popover",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-top",
+    "sourceFile": "examples/popover/popover-top.tsx",
+    "exportName": "PopoverTop",
+    "title": "Top placement",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-bottom",
+    "sourceFile": "examples/popover/popover-bottom.tsx",
+    "exportName": "PopoverBottom",
+    "title": "Bottom placement",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-left",
+    "sourceFile": "examples/popover/popover-left.tsx",
+    "exportName": "PopoverLeft",
+    "title": "Left placement",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-right",
+    "sourceFile": "examples/popover/popover-right.tsx",
+    "exportName": "PopoverRight",
+    "title": "Right placement",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-alignments",
+    "sourceFile": "examples/popover/popover-alignments.tsx",
+    "exportName": "PopoverAlignments",
+    "title": "Content alignment",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-custom-anchor",
+    "sourceFile": "examples/popover/popover-custom-anchor.tsx",
+    "exportName": "PopoverCustomAnchor",
+    "title": "Custom anchor",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-form",
+    "sourceFile": "examples/popover/popover-form.tsx",
+    "exportName": "PopoverForm",
+    "title": "Popover with a form",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-field-input",
+    "sourceFile": "examples/popover/popover-field-input.tsx",
+    "exportName": "PopoverFieldInput",
+    "title": "Field and Input composition",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-actions",
+    "sourceFile": "examples/popover/popover-actions.tsx",
+    "exportName": "PopoverActions",
+    "title": "Popover with actions",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-controlled",
+    "sourceFile": "examples/popover/popover-controlled.tsx",
+    "exportName": "PopoverControlled",
+    "title": "Controlled Popover",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-uncontrolled",
+    "sourceFile": "examples/popover/popover-uncontrolled.tsx",
+    "exportName": "PopoverUncontrolled",
+    "title": "Uncontrolled Popover",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-width",
+    "sourceFile": "examples/popover/popover-width.tsx",
+    "exportName": "PopoverWidth",
+    "title": "Custom content width",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-scrollable",
+    "sourceFile": "examples/popover/popover-scrollable.tsx",
+    "exportName": "PopoverScrollable",
+    "title": "Scrollable content",
+    "language": "tsx"
+  },
+  {
+    "id": "popover-rtl",
+    "sourceFile": "examples/popover/popover-rtl.tsx",
+    "exportName": "PopoverRtl",
+    "title": "Right-to-left Popover",
+    "language": "tsx"
   }
 ]

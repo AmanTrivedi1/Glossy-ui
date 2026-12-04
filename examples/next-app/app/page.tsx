@@ -3,6 +3,8 @@ import { DialogDemo } from "./dialog-demo";
 import { DropdownMenuDemo } from "./dropdown-menu-demo";
 import { InputGroupDemo } from "./input-group-demo";
 import { InputOTPDemo } from "./input-otp-demo";
+import { PaginationDemo } from "./pagination-demo";
+import { PopoverDemo } from "./popover-demo";
 import { SidebarDemo } from "./sidebar-demo";
 import { SliderDemo } from "./slider-demo";
 import { SwitchDemo } from "./switch-demo";
@@ -25,6 +27,8 @@ export default function Home() {
           </p>
         </header>
         <DialogDemo />
+        <PaginationDemo />
+        <PopoverDemo />
         <InputGroupDemo />
         <InputOTPDemo />
         <DropdownMenuDemo />

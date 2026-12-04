@@ -1,0 +1,134 @@
+---
+title: Popover
+description: An accessible, collision-aware floating surface for contextual content.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Popover
+</div>
+
+# Popover
+
+Popover presents consumer-defined content near a trigger or anchor. It supports controlled state, placement, alignment, dismissal, and non-modal focus behavior without imposing a fixed content structure.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. For local development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="popover-import.tsx"
+import {
+  Popover,
+  PopoverAnchor,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Compose a trigger and content. `PopoverContent` is portalled and automatically repositions to avoid viewport edges.
+
+<ComponentPreview name="popover-basic" />
+
+## Examples and variants
+
+### Placement and alignment
+
+The default placement is below and centered on the trigger. Set `side` to `top`, `bottom`, `left`, or `right`; `align` accepts `start`, `center`, or `end`. Radix collision handling can flip or shift the surface when space is constrained.
+
+<ComponentPreview name="popover-top" />
+
+<ComponentPreview name="popover-bottom" />
+
+<ComponentPreview name="popover-left" />
+
+<ComponentPreview name="popover-right" />
+
+<ComponentPreview name="popover-alignments" />
+
+### Anchors, forms, and actions
+
+`PopoverAnchor` positions content independently from the trigger. Content is unrestricted React composition and works with forms, Fields, Inputs, and Buttons.
+
+<ComponentPreview name="popover-custom-anchor" />
+
+<ComponentPreview name="popover-form" />
+
+<ComponentPreview name="popover-field-input" />
+
+<ComponentPreview name="popover-actions" />
+
+### State and sizing
+
+Use `open` with `onOpenChange` when the parent controls visibility. Otherwise, Popover maintains its own state. Set content width through `className`; apply a maximum height and overflow behavior when content needs to scroll.
+
+<ComponentPreview name="popover-controlled" />
+
+<ComponentPreview name="popover-uncontrolled" />
+
+<ComponentPreview name="popover-width" />
+
+<ComponentPreview name="popover-scrollable" />
+
+### Right-to-left
+
+Pass `dir="rtl"` to the root to apply direction-aware placement and alignment.
+
+<ComponentPreview name="popover-rtl" />
+
+## Accessibility
+
+Popover uses Radix UI’s accessible Popover primitive. The trigger exposes expanded state and a relationship to the dialog-like content. Opening moves focus into the content; Escape closes it and restores trigger focus. The default is non-modal: Tab follows normal page navigation and focus is not trapped. Set `modal` on the root to trap focus and expose modal dialog semantics. Outside pointer interaction dismisses the popover. Use a meaningful label or heading for content and keep the trigger’s accessible name clear.
+
+Keyboard:
+
+- `Enter` or `Space` opens the popover from its trigger.
+- `Tab` and `Shift+Tab` move through interactive content using normal page order.
+- `Escape` closes the popover and returns focus to the trigger.
+
+## API reference
+
+Props extend the corresponding Radix primitive props, including standard ARIA attributes, event handlers, refs, and `className`.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Popover",
+      type: "PopoverProps",
+      defaultValue: 'modal={false}',
+      description:
+        "Root state provider. Supports open, defaultOpen, onOpenChange, dir, and modal.",
+    },
+    {
+      name: "PopoverTrigger",
+      type: "PopoverTriggerProps",
+      description: "Trigger button; supports asChild composition.",
+    },
+    {
+      name: "PopoverAnchor",
+      type: "PopoverAnchorProps",
+      description: "Optional element used as the positioning anchor.",
+    },
+    {
+      name: "PopoverContent",
+      type: "PopoverContentProps",
+      defaultValue: 'side="bottom", align="center", sideOffset={8}',
+      description:
+        "Portalled floating surface. Supports side, align, sideOffset, alignOffset, collisionPadding, avoidCollisions, forceMount, and custom classes.",
+    },
+    {
+      name: "PopoverClose",
+      type: "PopoverCloseProps",
+      description: "Control that closes the popover; supports asChild composition.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Dropdown Menu](/docs/components/dropdown-menu) for keyboard-navigable action menus.
+- [Tooltip](/docs/components/tooltip) for short, non-interactive descriptions.
+- [Dialog](/docs/components/dialog) for modal workflows that require focus trapping.

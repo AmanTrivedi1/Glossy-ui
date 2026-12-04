@@ -18,6 +18,7 @@ export function InputGroupField() {
             <InputGroupText>@</InputGroupText>
           </InputGroupAddon>
           <InputGroupInput
+            className="ml-2"
             autoComplete="username"
             id="account-handle"
             name="handle"

@@ -5,6 +5,43 @@ export type {
   ButtonVariant,
 } from "./components/button/index.js";
 export {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationFirst,
+  PaginationItem,
+  PaginationLast,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "./components/pagination/index.js";
+export type {
+  PaginationContentProps,
+  PaginationEllipsisProps,
+  PaginationFirstProps,
+  PaginationItemProps,
+  PaginationLastProps,
+  PaginationLinkProps,
+  PaginationNextProps,
+  PaginationPreviousProps,
+  PaginationProps,
+} from "./components/pagination/index.js";
+export {
+  Popover,
+  PopoverAnchor,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
+} from "./components/popover/index.js";
+export type {
+  PopoverAnchorProps,
+  PopoverCloseProps,
+  PopoverContentProps,
+  PopoverDirection,
+  PopoverProps,
+  PopoverTriggerProps,
+} from "./components/popover/index.js";
+export {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,

@@ -14,6 +14,7 @@ export function InputGroupSizes() {
             <InputGroupText>kg</InputGroupText>
           </InputGroupAddon>
           <InputGroupInput
+            className="ml-2"
             aria-label={`${size} weight`}
             defaultValue="12"
             inputMode="decimal"

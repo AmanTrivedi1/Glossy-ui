@@ -1,0 +1,127 @@
+---
+title: Pagination
+description: Composable, accessible page navigation with controlled state and bounded page ranges.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Pagination
+</div>
+
+# Pagination
+
+Pagination provides page navigation for a known number of pages. It supports controlled or internal state, compact ranges with ellipses, and composable navigation parts. It does not depend on a table, router, or data-fetching library.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. For local development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="pagination-import.tsx"
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationFirst,
+  PaginationItem,
+  PaginationLast,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Provide the total number of pages. Pagination manages its own current page by default and renders a bounded page range.
+
+<ComponentPreview name="pagination-basic" />
+
+## Examples and variants
+
+### Large page ranges and ellipses
+
+Page buttons stay bounded as the number of pages grows. First and last pages remain reachable, and sibling pages follow the current page.
+
+<ComponentPreview name="pagination-many-pages" />
+
+<ComponentPreview name="pagination-ellipsis" />
+
+### Navigation controls
+
+Enable first/last controls with `showFirstLast`. For custom layouts, compose the exported parts inside `PaginationContent`.
+
+<ComponentPreview name="pagination-first-last" />
+
+<ComponentPreview name="pagination-previous-next" />
+
+### Controlled state and range configuration
+
+Pass `page` and `onPageChange` when the parent owns page state. `siblingCount` configures how many adjacent pages appear on either side of the current page.
+
+<ComponentPreview name="pagination-controlled" />
+
+<ComponentPreview name="pagination-sibling-count" />
+
+<ComponentPreview name="pagination-compact" />
+
+### Disabled and responsive layouts
+
+Use `disabled` to disable every navigation control. The page list wraps when necessary; keep the surrounding container fluid to suit narrow layouts.
+
+<ComponentPreview name="pagination-disabled" />
+
+<ComponentPreview name="pagination-page-info" />
+
+<ComponentPreview name="pagination-responsive" />
+
+## Accessibility
+
+Pagination renders a labeled navigation landmark and native buttons. The current page uses `aria-current="page"`, unavailable boundary controls are natively disabled, and ellipses have an accessible “More pages” label. Controls can be activated with standard button keyboard behavior. Supply a distinct `aria-label` when a page contains multiple pagination landmarks.
+
+## API reference
+
+All parts accept their corresponding native attributes and `className`. `PaginationLink` and navigation controls are native buttons; use their click handlers for additional behavior.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Pagination",
+      type: "PaginationProps",
+      description:
+        "Navigation root. totalPages is required; page/defaultPage control the current page, onPageChange reports changes, siblingCount controls the visible range, showFirstLast adds boundary buttons, and disabled disables navigation.",
+    },
+    {
+      name: "PaginationContent / PaginationItem",
+      type: "PaginationContentProps / PaginationItemProps",
+      description: "Composable list and list-item wrappers for navigation controls.",
+    },
+    {
+      name: "PaginationLink",
+      type: "PaginationLinkProps",
+      description:
+        "A page button. Provide its required page number; the current page is announced with aria-current.",
+    },
+    {
+      name: "PaginationPrevious / PaginationNext",
+      type: "PaginationPreviousProps / PaginationNextProps",
+      description:
+        "Navigate one page backward or forward and disable themselves at boundaries.",
+    },
+    {
+      name: "PaginationFirst / PaginationLast",
+      type: "PaginationFirstProps / PaginationLastProps",
+      description: "Navigate directly to the first or final page.",
+    },
+    {
+      name: "PaginationEllipsis",
+      type: "PaginationEllipsisProps",
+      description: "Accessible visual marker for an omitted page range.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Button](/docs/components/button) for standalone actions.
+- [Input](/docs/components/input) for page-number entry when a direct jump field is needed.

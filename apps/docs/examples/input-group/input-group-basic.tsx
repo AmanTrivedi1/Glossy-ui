@@ -11,7 +11,7 @@ export function InputGroupBasic() {
       <InputGroupAddon position="inline-start">
         <InputGroupText>https://</InputGroupText>
       </InputGroupAddon>
-      <InputGroupInput aria-label="Domain" placeholder="example.com" />
+      <InputGroupInput className="ml-2" aria-label="Domain" placeholder="example.com" />
     </InputGroup>
   );
 }

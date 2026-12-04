@@ -7,6 +7,8 @@
 @import "./themes/light.css";
 @import "./themes/dark.css";
 @import "./materials/glass.css";
+@import "./components/pagination.css";
+@import "./components/popover.css";
 @import "./motion.css";
 
 @custom-variant dark (&:where(.dark, .dark *));

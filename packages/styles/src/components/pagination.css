@@ -1,0 +1,33 @@
+.glossy-pagination-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--glossy-space-1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.glossy-pagination-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glossy-pagination-ellipsis {
+  display: inline-flex;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  color: color-mix(in srgb, var(--glossy-foreground) 65%, transparent);
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glossy-pagination-page,
+  .glossy-pagination-control {
+    transition: none;
+  }
+}

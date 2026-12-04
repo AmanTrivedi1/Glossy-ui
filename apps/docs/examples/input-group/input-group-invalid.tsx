@@ -18,6 +18,7 @@ export function InputGroupInvalid() {
             <InputGroupText>$</InputGroupText>
           </InputGroupAddon>
           <InputGroupInput
+            className="ml-2"
             aria-describedby="payment-amount-error"
             aria-invalid="true"
             id="payment-amount"
