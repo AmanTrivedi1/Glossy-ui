@@ -196,6 +196,139 @@
     "language": "tsx"
   },
   {
+    "id": "input-group-basic",
+    "sourceFile": "examples/input-group/input-group-basic.tsx",
+    "exportName": "InputGroupBasic",
+    "title": "Input with a prefix",
+    "language": "tsx"
+  },
+  {
+    "id": "input-group-action",
+    "sourceFile": "examples/input-group/input-group-action.tsx",
+    "exportName": "InputGroupAction",
+    "title": "Input with an action",
+    "language": "tsx"
+  },
+  {
+    "id": "input-group-textarea",
+    "sourceFile": "examples/input-group/input-group-textarea.tsx",
+    "exportName": "InputGroupTextareaExample",
+    "title": "Input Group with textarea",
+    "language": "tsx"
+  },
+  {
+    "id": "input-group-field",
+    "sourceFile": "examples/input-group/input-group-field.tsx",
+    "exportName": "InputGroupField",
+    "title": "Input Group with Field",
+    "language": "tsx"
+  },
+  {
+    "id": "input-group-invalid",
+    "sourceFile": "examples/input-group/input-group-invalid.tsx",
+    "exportName": "InputGroupInvalid",
+    "title": "Invalid Input Group",
+    "language": "tsx"
+  },
+  {
+    "id": "input-group-sizes",
+    "sourceFile": "examples/input-group/input-group-sizes.tsx",
+    "exportName": "InputGroupSizes",
+    "title": "Input Group sizes",
+    "language": "tsx"
+  },
+  {
+    "id": "input-otp-basic",
+    "sourceFile": "examples/input-otp/input-otp-basic.tsx",
+    "exportName": "InputOTPBasic",
+    "title": "Basic one-time code",
+    "language": "tsx"
+  },
+  {
+    "id": "input-otp-length",
+    "sourceFile": "examples/input-otp/input-otp-length.tsx",
+    "exportName": "InputOTPLength",
+    "title": "Custom code length",
+    "language": "tsx"
+  },
+  {
+    "id": "input-otp-numeric",
+    "sourceFile": "examples/input-otp/input-otp-numeric.tsx",
+    "exportName": "InputOTPNumeric",
+    "title": "Numeric code",
+    "language": "tsx"
+  },
+  {
+    "id": "input-otp-alphanumeric",
+    "sourceFile": "examples/input-otp/input-otp-alphanumeric.tsx",
+    "exportName": "InputOTPAlphanumeric",
+    "title": "Alphanumeric code",
+    "language": "tsx"
+  },
+  {
+    "id": "input-otp-default-value",
+    "sourceFile": "examples/input-otp/input-otp-default-value.tsx",
+    "exportName": "InputOTPDefaultValue",
+    "title": "Code with initial value",
+    "language": "tsx"
+  },
+  {
+    "id": "input-otp-grouped",
+    "sourceFile": "examples/input-otp/input-otp-grouped.tsx",
+    "exportName": "InputOTPGrouped",
+    "title": "Grouped code",
+    "language": "tsx"
+  },
+  {
+    "id": "input-otp-masked",
+    "sourceFile": "examples/input-otp/input-otp-masked.tsx",
+    "exportName": "InputOTPMasked",
+    "title": "Masked code",
+    "language": "tsx"
+  },
+  {
+    "id": "input-otp-controlled",
+    "sourceFile": "examples/input-otp/input-otp-controlled.tsx",
+    "exportName": "InputOTPControlled",
+    "title": "Controlled code",
+    "language": "tsx"
+  },
+  {
+    "id": "input-otp-disabled",
+    "sourceFile": "examples/input-otp/input-otp-disabled.tsx",
+    "exportName": "InputOTPDisabled",
+    "title": "Disabled code",
+    "language": "tsx"
+  },
+  {
+    "id": "input-otp-field",
+    "sourceFile": "examples/input-otp/input-otp-field.tsx",
+    "exportName": "InputOTPField",
+    "title": "Input OTP with Field",
+    "language": "tsx"
+  },
+  {
+    "id": "input-otp-autocomplete",
+    "sourceFile": "examples/input-otp/input-otp-autocomplete.tsx",
+    "exportName": "InputOTPAutocomplete",
+    "title": "One-time code autocomplete",
+    "language": "tsx"
+  },
+  {
+    "id": "input-otp-form",
+    "sourceFile": "examples/input-otp/input-otp-form.tsx",
+    "exportName": "InputOTPForm",
+    "title": "Native form submission",
+    "language": "tsx"
+  },
+  {
+    "id": "input-otp-rtl",
+    "sourceFile": "examples/input-otp/input-otp-rtl.tsx",
+    "exportName": "InputOTPRtl",
+    "title": "Right-to-left code",
+    "language": "tsx"
+  },
+  {
     "id": "field-basic",
     "sourceFile": "examples/field/field-basic.tsx",
     "exportName": "FieldBasic",
@@ -501,6 +634,258 @@
     "sourceFile": "examples/sidebar/sidebar-rtl.tsx",
     "exportName": "SidebarRtl",
     "title": "Right-to-left layout",
+    "language": "tsx"
+  },
+  {
+    "id": "slider-basic",
+    "sourceFile": "examples/slider/slider-basic.tsx",
+    "exportName": "SliderBasic",
+    "title": "Basic Slider",
+    "language": "tsx"
+  },
+  {
+    "id": "slider-custom-range",
+    "sourceFile": "examples/slider/slider-custom-range.tsx",
+    "exportName": "SliderCustomRange",
+    "title": "Custom range and step",
+    "language": "tsx"
+  },
+  {
+    "id": "slider-range",
+    "sourceFile": "examples/slider/slider-range.tsx",
+    "exportName": "SliderRange",
+    "title": "Range Slider",
+    "language": "tsx"
+  },
+  {
+    "id": "slider-multiple",
+    "sourceFile": "examples/slider/slider-multiple.tsx",
+    "exportName": "SliderMultiple",
+    "title": "Multiple thumbs",
+    "language": "tsx"
+  },
+  {
+    "id": "slider-vertical",
+    "sourceFile": "examples/slider/slider-vertical.tsx",
+    "exportName": "SliderVertical",
+    "title": "Vertical Slider",
+    "language": "tsx"
+  },
+  {
+    "id": "slider-controlled",
+    "sourceFile": "examples/slider/slider-controlled.tsx",
+    "exportName": "SliderControlled",
+    "title": "Controlled range",
+    "language": "tsx"
+  },
+  {
+    "id": "slider-disabled",
+    "sourceFile": "examples/slider/slider-disabled.tsx",
+    "exportName": "SliderDisabled",
+    "title": "Disabled Slider",
+    "language": "tsx"
+  },
+  {
+    "id": "slider-rtl",
+    "sourceFile": "examples/slider/slider-rtl.tsx",
+    "exportName": "SliderRtl",
+    "title": "Right-to-left Slider",
+    "language": "tsx"
+  },
+  {
+    "id": "slider-value",
+    "sourceFile": "examples/slider/slider-value.tsx",
+    "exportName": "SliderValue",
+    "title": "Slider with current value",
+    "language": "tsx"
+  },
+  {
+    "id": "slider-field",
+    "sourceFile": "examples/slider/slider-field.tsx",
+    "exportName": "SliderField",
+    "title": "Slider with Field",
+    "language": "tsx"
+  },
+  {
+    "id": "switch-basic",
+    "sourceFile": "examples/switch/switch-basic.tsx",
+    "exportName": "SwitchBasic",
+    "title": "Basic Switch",
+    "language": "tsx"
+  },
+  {
+    "id": "switch-checked",
+    "sourceFile": "examples/switch/switch-checked.tsx",
+    "exportName": "SwitchChecked",
+    "title": "Default checked",
+    "language": "tsx"
+  },
+  {
+    "id": "switch-label",
+    "sourceFile": "examples/switch/switch-label.tsx",
+    "exportName": "SwitchLabel",
+    "title": "Switch with label",
+    "language": "tsx"
+  },
+  {
+    "id": "switch-field",
+    "sourceFile": "examples/switch/switch-field.tsx",
+    "exportName": "SwitchField",
+    "title": "Switch with Field",
+    "language": "tsx"
+  },
+  {
+    "id": "switch-description",
+    "sourceFile": "examples/switch/switch-description.tsx",
+    "exportName": "SwitchDescription",
+    "title": "Switch with description",
+    "language": "tsx"
+  },
+  {
+    "id": "switch-card-choice",
+    "sourceFile": "examples/switch/switch-card-choice.tsx",
+    "exportName": "SwitchCardChoice",
+    "title": "Switch inside a Card",
+    "language": "tsx"
+  },
+  {
+    "id": "switch-disabled",
+    "sourceFile": "examples/switch/switch-disabled.tsx",
+    "exportName": "SwitchDisabled",
+    "title": "Disabled Switch",
+    "language": "tsx"
+  },
+  {
+    "id": "switch-invalid",
+    "sourceFile": "examples/switch/switch-invalid.tsx",
+    "exportName": "SwitchInvalid",
+    "title": "Invalid Switch",
+    "language": "tsx"
+  },
+  {
+    "id": "switch-sizes",
+    "sourceFile": "examples/switch/switch-sizes.tsx",
+    "exportName": "SwitchSizes",
+    "title": "Switch sizes",
+    "language": "tsx"
+  },
+  {
+    "id": "switch-rtl",
+    "sourceFile": "examples/switch/switch-rtl.tsx",
+    "exportName": "SwitchRtl",
+    "title": "Right-to-left Switch",
+    "language": "tsx"
+  },
+  {
+    "id": "switch-controlled",
+    "sourceFile": "examples/switch/switch-controlled.tsx",
+    "exportName": "SwitchControlled",
+    "title": "Controlled Switch",
+    "language": "tsx"
+  },
+  {
+    "id": "switch-uncontrolled",
+    "sourceFile": "examples/switch/switch-uncontrolled.tsx",
+    "exportName": "SwitchUncontrolled",
+    "title": "Uncontrolled Switch",
+    "language": "tsx"
+  },
+  {
+    "id": "dialog-basic",
+    "sourceFile": "examples/dialog/dialog-basic.tsx",
+    "exportName": "DialogBasic",
+    "title": "Basic Dialog",
+    "language": "tsx"
+  },
+  {
+    "id": "dialog-title-description",
+    "sourceFile": "examples/dialog/dialog-title-description.tsx",
+    "exportName": "DialogTitleDescription",
+    "title": "Dialog title and description",
+    "language": "tsx"
+  },
+  {
+    "id": "dialog-custom-close",
+    "sourceFile": "examples/dialog/dialog-custom-close.tsx",
+    "exportName": "DialogCustomClose",
+    "title": "Custom close button",
+    "language": "tsx"
+  },
+  {
+    "id": "dialog-no-close-button",
+    "sourceFile": "examples/dialog/dialog-no-close-button.tsx",
+    "exportName": "DialogWithoutCloseButton",
+    "title": "Dialog without close button",
+    "language": "tsx"
+  },
+  {
+    "id": "dialog-form",
+    "sourceFile": "examples/dialog/dialog-form.tsx",
+    "exportName": "DialogForm",
+    "title": "Dialog with form",
+    "language": "tsx"
+  },
+  {
+    "id": "dialog-footer-actions",
+    "sourceFile": "examples/dialog/dialog-footer-actions.tsx",
+    "exportName": "DialogFooterActions",
+    "title": "Dialog footer actions",
+    "language": "tsx"
+  },
+  {
+    "id": "dialog-sticky-footer",
+    "sourceFile": "examples/dialog/dialog-sticky-footer.tsx",
+    "exportName": "DialogStickyFooter",
+    "title": "Dialog with sticky footer",
+    "language": "tsx"
+  },
+  {
+    "id": "dialog-scrollable",
+    "sourceFile": "examples/dialog/dialog-scrollable.tsx",
+    "exportName": "DialogScrollable",
+    "title": "Scrollable dialog content",
+    "language": "tsx"
+  },
+  {
+    "id": "dialog-controlled",
+    "sourceFile": "examples/dialog/dialog-controlled.tsx",
+    "exportName": "DialogControlled",
+    "title": "Controlled Dialog",
+    "language": "tsx"
+  },
+  {
+    "id": "dialog-uncontrolled",
+    "sourceFile": "examples/dialog/dialog-uncontrolled.tsx",
+    "exportName": "DialogUncontrolled",
+    "title": "Uncontrolled Dialog",
+    "language": "tsx"
+  },
+  {
+    "id": "dialog-nested",
+    "sourceFile": "examples/dialog/dialog-nested.tsx",
+    "exportName": "DialogNested",
+    "title": "Nested Dialog",
+    "language": "tsx"
+  },
+  {
+    "id": "dialog-sizes",
+    "sourceFile": "examples/dialog/dialog-sizes.tsx",
+    "exportName": "DialogSizes",
+    "title": "Dialog sizes",
+    "language": "tsx"
+  },
+  {
+    "id": "dialog-responsive",
+    "sourceFile": "examples/dialog/dialog-responsive.tsx",
+    "exportName": "DialogResponsive",
+    "title": "Responsive Dialog",
+    "language": "tsx"
+  },
+  {
+    "id": "dialog-rtl",
+    "sourceFile": "examples/dialog/dialog-rtl.tsx",
+    "exportName": "DialogRtl",
+    "title": "Right-to-left Dialog",
     "language": "tsx"
   }
 ]

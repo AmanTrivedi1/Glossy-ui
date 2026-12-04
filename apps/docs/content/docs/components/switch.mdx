@@ -1,0 +1,149 @@
+---
+title: Switch
+description: Toggle a setting between enabled and disabled states.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Switch
+</div>
+
+# Switch
+
+Switch is a binary control for settings that take effect immediately. It uses a native checkbox input with switch semantics, so form submission, labels, and keyboard interaction remain familiar to the browser and assistive technologies.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+## Import
+
+```tsx title="switch-import.tsx"
+import { Switch } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+An unconfigured Switch starts unchecked. Give it an accessible name with a visible associated label or `aria-label`.
+
+<ComponentPreview name="switch-basic" />
+
+<ComponentPreview name="switch-checked" />
+
+## Examples and variants
+
+### Labels and Field composition
+
+`FieldLabel` associates with the Switch through `htmlFor` and the Switch's `id`. `FieldDescription` and `FieldError` content should be connected with `aria-describedby`.
+
+<ComponentPreview name="switch-label" />
+
+<ComponentPreview name="switch-field" />
+
+<ComponentPreview name="switch-description" />
+
+### Card choice
+
+Compose Switch with `Card` to make a settings choice visually distinct while keeping the control independently labeled.
+
+<ComponentPreview name="switch-card-choice" />
+
+### States and sizes
+
+Use the native `disabled` attribute to prevent interaction. Set `aria-invalid="true"` for invalid state styling and assistive technology; validation behavior remains the responsibility of your form.
+
+<ComponentPreview name="switch-disabled" />
+
+<ComponentPreview name="switch-invalid" />
+
+The small size is intended for compact layouts. The default size is used when `size` is omitted.
+
+<ComponentPreview name="switch-sizes" />
+
+### Right-to-left
+
+Switch follows the nearest `dir` attribute. Its checked thumb moves toward the inline end, including in right-to-left layouts.
+
+<ComponentPreview name="switch-rtl" />
+
+### Controlled and uncontrolled state
+
+Use `checked` with `onCheckedChange` when the parent owns the state. Use `defaultChecked` for native uncontrolled behavior.
+
+<ComponentPreview name="switch-controlled" />
+
+<ComponentPreview name="switch-uncontrolled" />
+
+## Accessibility
+
+- The native checkbox is exposed with the `switch` role and checked state.
+- Use a visible `<label>` associated by `htmlFor` and `id`, nest the Switch inside a label, or provide `aria-label`.
+- Space toggles a focused Switch. Disabled controls cannot be focused or activated.
+- Connect explanatory or error text using `aria-describedby`.
+- `aria-invalid="true"` exposes invalid state; `Field` styling alone does not provide validation semantics.
+- `name` and `value` use native checkbox form behavior: only a checked Switch contributes its value to form submission.
+
+## API reference
+
+`Switch` forwards native input attributes and its ref to the underlying checkbox. `className` customizes the visual wrapper.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "checked",
+      type: "boolean",
+      description: "Controlled checked state.",
+    },
+    {
+      name: "defaultChecked",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Initial state when used uncontrolled.",
+    },
+    {
+      name: "onCheckedChange",
+      type: "(checked: boolean) => void",
+      description: "Called with the new checked state after user interaction.",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md"',
+      defaultValue: '"md"',
+      description: "Selects the small or default visual dimensions.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Disables interaction and native form participation.",
+    },
+    {
+      name: "aria-invalid",
+      type: "boolean | \"true\" | \"false\"",
+      description: "Communicates invalid state and applies danger styling.",
+    },
+    {
+      name: "name / value / required",
+      type: "native input attributes",
+      description: "Preserves native checkbox form and constraint-validation behavior.",
+    },
+    {
+      name: "id / aria-label / aria-labelledby / aria-describedby",
+      type: "native input attributes",
+      description: "Supports explicit labels, names, and descriptions.",
+    },
+    {
+      name: "dir",
+      type: '"ltr" | "rtl"',
+      description: "Sets the layout direction for track and thumb movement.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Adds classes to the visual wrapper.",
+    },
+  ]}
+/>
+
+## Related components
+
+Compose Switch with [Field](/components/field), or group setting choices with [Card](/components/card).

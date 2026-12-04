@@ -1,4 +1,4 @@
 {
   "title": "Components",
-  "pages": ["button", "card", "separator", "input", "field", "sheet", "dropdown-menu", "collapsible", "tooltip", "sidebar"]
+  "pages": ["button", "card", "separator", "input", "input-group", "input-otp", "field", "slider", "switch", "dialog", "sheet", "dropdown-menu", "collapsible", "tooltip", "sidebar"]
 }

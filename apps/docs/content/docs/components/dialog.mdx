@@ -1,0 +1,174 @@
+---
+title: Dialog
+description: A modal surface for focused tasks and decisions.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Dialog
+</div>
+
+# Dialog
+
+Dialog presents a focused task or decision above the current page. It supports controlled or uncontrolled state, modal focus management, nesting, and composable content.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+## Import
+
+```tsx title="dialog-import.tsx"
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Compose a trigger with a portal, overlay, and content. `DialogContent` includes an accessible close button by default.
+
+<ComponentPreview name="dialog-basic" />
+
+## Examples and variants
+
+### Title and description
+
+Use `DialogTitle` and optionally `DialogDescription` to give the dialog an accessible name and context.
+
+<ComponentPreview name="dialog-title-description" />
+
+### Close controls
+
+Use `DialogClose` with a custom button. Set `showCloseButton={false}` to remove the built-in close control; provide another way to dismiss the dialog, such as Escape.
+
+<ComponentPreview name="dialog-custom-close" />
+
+<ComponentPreview name="dialog-no-close-button" />
+
+### Forms and actions
+
+Dialog does not manage form state. Compose it with `Field`, `Input`, and your form's submit handling.
+
+<ComponentPreview name="dialog-form" />
+
+<ComponentPreview name="dialog-footer-actions" />
+
+### Scrollable content and sticky footer
+
+Content is constrained to the viewport and scrolls internally. `DialogHeader` remains visible while scrolling, and `DialogFooter` stays available at the bottom.
+
+<ComponentPreview name="dialog-sticky-footer" />
+
+<ComponentPreview name="dialog-scrollable" />
+
+### Controlled and uncontrolled state
+
+Use `open` with `onOpenChange` when the parent owns state. Omit `open` to use the Dialog's internal state; `defaultOpen` may set its initial value.
+
+<ComponentPreview name="dialog-controlled" />
+
+<ComponentPreview name="dialog-uncontrolled" />
+
+### Nested dialogs
+
+Radix manages modal stacking and focus scopes so closing the top dialog returns interaction to its parent.
+
+<ComponentPreview name="dialog-nested" />
+
+### Sizes and responsive layout
+
+Choose `sm`, `md`, `lg`, `xl`, or `full`. Non-full sizes respect viewport margins and height constraints; `full` fills the viewport.
+
+<ComponentPreview name="dialog-sizes" />
+
+<ComponentPreview name="dialog-responsive" />
+
+### Right-to-left
+
+Set `dir="rtl"` on the dialog content or an ancestor. Logical positioning keeps the close control aligned to the inline end.
+
+<ComponentPreview name="dialog-rtl" />
+
+## Accessibility
+
+- Dialog uses Radix Dialog for modal semantics, focus containment and restoration, Escape handling, outside-interaction dismissal, nested modal stacking, and background scroll locking.
+- Include a `DialogTitle` for every dialog. When a visible title is not appropriate, visually hide it with `className="sr-only"`; alternatively provide an accessible name with `aria-label` or `aria-labelledby`.
+- `DialogDescription` is optional. When it is omitted, set `aria-describedby={undefined}` on `DialogContent`.
+- `DialogTrigger` and `DialogClose` support `asChild` for composition with Glossy UI `Button`.
+- Prevent dismissal for a specific interaction with the corresponding Radix event handler, such as `onEscapeKeyDown` or `onInteractOutside`, and call `preventDefault()`.
+- Animations respect `prefers-reduced-motion`.
+
+## API reference
+
+Root, trigger, portal, overlay, and close components forward their Radix props. Header, title, description, and footer forward native element props.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Dialog",
+      type: "DialogProps",
+      description:
+        "Modal root state provider. Supports open, defaultOpen, onOpenChange, and children.",
+    },
+    {
+      name: "DialogTrigger / DialogClose",
+      type: "Radix Dialog trigger/close props",
+      description: "Native button behavior with optional asChild composition.",
+    },
+    {
+      name: "DialogPortal",
+      type: "Radix Portal props",
+      description: "Portals the overlay and content outside the application tree.",
+    },
+    {
+      name: "DialogOverlay",
+      type: "Radix Overlay props",
+      description: "Modal backdrop; click or pointer interaction outside closes by default.",
+    },
+    {
+      name: "DialogContent.size",
+      type: '"sm" | "md" | "lg" | "xl" | "full"',
+      defaultValue: '"md"',
+      description: "Sets the maximum width or full-viewport size.",
+    },
+    {
+      name: "DialogContent.showCloseButton",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Shows the built-in accessible close control.",
+    },
+    {
+      name: "DialogContent.onEscapeKeyDown / onInteractOutside",
+      type: "Radix Dialog event handlers",
+      description: "Call preventDefault() to prevent dismissal for that interaction.",
+    },
+    {
+      name: "DialogHeader / DialogFooter",
+      type: 'ComponentPropsWithoutRef<"div">',
+      description: "Composable sticky layout regions.",
+    },
+    {
+      name: "DialogTitle / DialogDescription",
+      type: "Radix Dialog title/description props",
+      description: "Accessible title and optional description.",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      description: "Customize component surfaces; style may override --glossy-dialog-size.",
+    },
+  ]}
+/>
+
+## Related components
+
+Use [Sheet](/components/sheet) for edge-attached panels. Compose Dialog forms with [Field](/components/field), [Input](/components/input), and [Button](/components/button).

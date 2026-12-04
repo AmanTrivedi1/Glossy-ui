@@ -15,6 +15,31 @@ export type {
   CollapsibleTriggerProps,
 } from "./components/collapsible/index.js";
 export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
+} from "./components/dialog/index.js";
+export type {
+  DialogCloseProps,
+  DialogContentProps,
+  DialogDescriptionProps,
+  DialogFooterProps,
+  DialogHeaderProps,
+  DialogOverlayProps,
+  DialogPortalProps,
+  DialogProps,
+  DialogSize,
+  DialogTitleProps,
+  DialogTriggerProps,
+} from "./components/dialog/index.js";
+export {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
@@ -89,6 +114,26 @@ export type {
   InputSize,
   InputVariant,
 } from "./components/input/index.js";
+export {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+} from "./components/input-group/index.js";
+export type {
+  InputGroupAddonPosition,
+  InputGroupAddonProps,
+  InputGroupButtonProps,
+  InputGroupInputProps,
+  InputGroupProps,
+  InputGroupSize,
+  InputGroupTextProps,
+  InputGroupTextareaProps,
+} from "./components/input-group/index.js";
+export { InputOTP } from "./components/input-otp/index.js";
+export type { InputOTPProps } from "./components/input-otp/index.js";
 export { Separator } from "./components/separator/index.js";
 export type {
   SeparatorOrientation,
@@ -116,6 +161,10 @@ export type {
   SheetTitleProps,
   SheetTriggerProps,
 } from "./components/sheet/index.js";
+export { Slider } from "./components/slider/index.js";
+export type { SliderProps } from "./components/slider/index.js";
+export { Switch } from "./components/switch/index.js";
+export type { SwitchProps, SwitchSize } from "./components/switch/index.js";
 export {
   Sidebar,
   SidebarContent,

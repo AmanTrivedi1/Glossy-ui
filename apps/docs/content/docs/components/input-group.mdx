@@ -1,0 +1,125 @@
+---
+title: Input Group
+description: Compose inputs with text, actions, and related controls.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Input Group
+</div>
+
+# Input Group
+
+Input Group composes the existing Glossy UI `Input` with inline or block addons, text, buttons, and a native textarea adapter. It provides one shared surface and focus treatment without owning form state.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+## Import
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Use an `InputGroupAddon` for content that belongs beside or above/below the field. Give the input an accessible label even when the addon provides a visual cue.
+
+<ComponentPreview name="input-group-basic" />
+
+## Examples and variants
+
+### Actions
+
+Buttons inside an addon remain actual Glossy UI buttons. Use a button type appropriate to the containing form.
+
+<ComponentPreview name="input-group-action" />
+
+### Textarea
+
+`InputGroupTextarea` forwards native textarea attributes and shares the group surface. A standalone Glossy UI Textarea component is not part of this package.
+
+<ComponentPreview name="input-group-textarea" />
+
+### Field composition
+
+Compose Input Group with `Field`, `FieldLabel`, and `FieldDescription`. Associate the visible label with the input through `htmlFor` and `id`.
+
+<ComponentPreview name="input-group-field" />
+
+### Invalid state
+
+Set `aria-invalid="true"` on the invalid control and associate the message using `aria-describedby`. `Field` and Input Group provide styling, not validation state management.
+
+<ComponentPreview name="input-group-invalid" />
+
+### Sizes
+
+The group supports `sm`, `md`, and `lg` sizing. The grouped input remains a native Input; use `size` on the group to set the shared container dimensions.
+
+<ComponentPreview name="input-group-sizes" />
+
+## Accessibility
+
+- Provide a visible label with `FieldLabel` or a native `<label>`, or an accessible name such as `aria-label`.
+- Addons are presentational and do not replace the input's accessible name.
+- `InputGroupInput` preserves native input, validation, keyboard, and form semantics.
+- `InputGroupTextarea` is one native textarea and supports its native label and form attributes.
+- Use `aria-invalid` and `aria-describedby` to expose validation state and messages.
+- Group focus styling follows the active descendant, including keyboard focus.
+
+## API reference
+
+Each component forwards the native attributes of its rendered element unless noted.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "InputGroup.size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "Sets the shared control height.",
+    },
+    {
+      name: "InputGroupAddon.position",
+      type: '"inline-start" | "inline-end" | "block-start" | "block-end"',
+      defaultValue: '"inline-start"',
+      description:
+        "Places the addon at a logical inline or block edge of the group.",
+    },
+    {
+      name: "InputGroupInput",
+      type: "InputProps without variant",
+      description:
+        "Renders the existing Glossy UI Input with a transparent grouped surface.",
+    },
+    {
+      name: "InputGroupTextarea",
+      type: 'ComponentPropsWithoutRef<"textarea">',
+      description:
+        "Renders a native textarea styled as part of the shared group.",
+    },
+    {
+      name: "InputGroupButton",
+      type: "ButtonProps",
+      defaultValue: 'size="sm", variant="glass"',
+      description: "Renders a Glossy UI Button suitable for an addon.",
+    },
+    {
+      name: "InputGroupText",
+      type: 'ComponentPropsWithoutRef<"span">',
+      description: "Renders inline addon text or decorative content.",
+    },
+  ]}
+/>
+
+## Related components
+
+Available: [Input](/components/input), [Field](/components/field), [Button](/components/button), and [Input OTP](/components/input-otp).

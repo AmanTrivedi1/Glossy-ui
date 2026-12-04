@@ -1,0 +1,198 @@
+---
+title: Input OTP
+description: Collect a one-time code with one accessible input and visual slots.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Input OTP
+</div>
+
+# Input OTP
+
+Input OTP presents a one-time code as individual visual slots while keeping one native text input underneath. This preserves a single accessible field, normal keyboard editing, paste behavior, browser autocomplete, and native form submission.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+## Import
+
+```tsx
+import { InputOTP } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+The default control has six slots, numeric input mode, and the `one-time-code` autocomplete hint. Provide an accessible name or associate it with a visible label.
+
+<ComponentPreview name="input-otp-basic" />
+
+## Examples and variants
+
+### Length and accepted characters
+
+Set `length` to the required code length. `allowedPattern` accepts a regular-expression source string and filters input against the whole candidate value; use a pattern that accepts valid prefixes, such as `"[0-9]*"` for digits.
+
+<ComponentPreview name="input-otp-length" />
+
+<ComponentPreview name="input-otp-numeric" />
+
+<ComponentPreview name="input-otp-alphanumeric" />
+
+### Initial value and visual grouping
+
+Use `defaultValue` for an uncontrolled initial value. `groupSize` inserts a visual separator after each group; it does not change the submitted value.
+
+<ComponentPreview name="input-otp-default-value" />
+
+<ComponentPreview name="input-otp-grouped" />
+
+### Masked values
+
+`mask` replaces the visual slot characters with bullets. The single native input retains the real value for assistive technology and form submission, so do not use masking as a substitute for secure handling.
+
+<ComponentPreview name="input-otp-masked" />
+
+### Controlled value and completion
+
+Use `value` with `onValueChange` when the parent owns the current code. `onComplete` runs when an interaction changes the code to its configured length.
+
+<ComponentPreview name="input-otp-controlled" />
+
+### Disabled
+
+The native disabled attribute prevents focus and user editing.
+
+<ComponentPreview name="input-otp-disabled" />
+
+### Field composition and validation
+
+Compose Input OTP with `Field`, `FieldLabel`, `FieldDescription`, and `FieldError`. Associate the label and descriptions explicitly. Validation state remains application-owned.
+
+<ComponentPreview name="input-otp-field" />
+
+### Autocomplete
+
+The default `autoComplete="one-time-code"` can be overridden. Pair it with `inputMode="numeric"` for mobile numeric keyboards.
+
+<ComponentPreview name="input-otp-autocomplete" />
+
+### Form submission
+
+Set `name` to submit the full code through normal browser form data. The value is not split into one field per slot.
+
+<ComponentPreview name="input-otp-form" />
+
+### Right-to-left
+
+Set `dir="rtl"` on the component or its ancestor. The input and visual slots follow the writing direction, and pointer-to-slot mapping accounts for RTL.
+
+<ComponentPreview name="input-otp-rtl" />
+
+## Accessibility
+
+- The component renders one native text input; visual slots are hidden from the accessibility tree.
+- Give the input an accessible name using `FieldLabel`, `aria-label`, or `aria-labelledby`.
+- Use `aria-describedby` to associate descriptions and errors.
+- Keyboard editing, selection, and paste work through the native input.
+- The default one-time-code autocomplete supports browser and platform code suggestions.
+- `disabled`, `readOnly`, `required`, `name`, and other native input attributes retain their standard behavior.
+- `aria-invalid` communicates validation state; the component does not decide whether a code is valid.
+
+## API reference
+
+`InputOTP` forwards native input props and its ref to the underlying `HTMLInputElement`. It uses one text input and renders the visual slots internally.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "length",
+      type: "number",
+      defaultValue: "6",
+      description: "Positive number of visual slots and maximum code length.",
+    },
+    {
+      name: "value",
+      type: "string",
+      description:
+        "Controlled code value. Pair with onValueChange to keep it controlled.",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      description: "Initial value for uncontrolled usage.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "Called when the user changes the code.",
+    },
+    {
+      name: "onComplete",
+      type: "(value: string) => void",
+      description:
+        "Called when a user interaction changes the code to the configured length.",
+    },
+    {
+      name: "allowedPattern",
+      type: "string (regular-expression source)",
+      description:
+        "Filters input against each candidate value; use a pattern that accepts valid prefixes, such as [0-9]* for digits.",
+    },
+    {
+      name: "groupSize",
+      type: "number",
+      description:
+        "Adds a visual separator after each positive-size group; does not alter the value.",
+    },
+    {
+      name: "separator",
+      type: "ReactNode",
+      defaultValue: '"-"',
+      description: "Visual separator used when groupSize is set.",
+    },
+    {
+      name: "mask",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Displays a bullet instead of each entered character.",
+    },
+    {
+      name: "inputMode",
+      type: 'ComponentPropsWithoutRef<"input">["inputMode"]',
+      defaultValue: '"numeric"',
+      description: "Selects the virtual keyboard hint.",
+    },
+    {
+      name: "autoComplete",
+      type: 'ComponentPropsWithoutRef<"input">["autoComplete"]',
+      defaultValue: '"one-time-code"',
+      description: "Hints that the field accepts a one-time code.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Adds classes to the visual root.",
+    },
+    {
+      name: "inputClassName",
+      type: "string",
+      description: "Adds classes to the underlying native input.",
+    },
+    {
+      name: "Other input props",
+      type: 'Omit<ComponentPropsWithoutRef<"input">, "defaultValue" | "maxLength" | "size" | "type" | "value">',
+      description:
+        "Native input props, form attributes, events, and ARIA attributes are forwarded. Use length instead of maxLength.",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLInputElement>",
+      description: "Receives a ref to the underlying native input.",
+    },
+  ]}
+/>
+
+## Related components
+
+Available: [Input](/components/input), [Input Group](/components/input-group), [Field](/components/field), and [Button](/components/button).

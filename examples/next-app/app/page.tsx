@@ -1,6 +1,11 @@
 import { CollapsibleDemo } from "./collapsible-demo";
+import { DialogDemo } from "./dialog-demo";
 import { DropdownMenuDemo } from "./dropdown-menu-demo";
+import { InputGroupDemo } from "./input-group-demo";
+import { InputOTPDemo } from "./input-otp-demo";
 import { SidebarDemo } from "./sidebar-demo";
+import { SliderDemo } from "./slider-demo";
+import { SwitchDemo } from "./switch-demo";
 import { TooltipDemo } from "./tooltip-demo";
 
 export default function Home() {
@@ -19,9 +24,14 @@ export default function Home() {
             public package entry point.
           </p>
         </header>
+        <DialogDemo />
+        <InputGroupDemo />
+        <InputOTPDemo />
         <DropdownMenuDemo />
         <CollapsibleDemo />
         <TooltipDemo />
+        <SliderDemo />
+        <SwitchDemo />
         <SidebarDemo />
       </section>
     </main>

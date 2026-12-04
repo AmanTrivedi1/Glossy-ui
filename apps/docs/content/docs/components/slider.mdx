@@ -1,0 +1,184 @@
+---
+title: Slider
+description: Select one or more numeric values with an accessible, keyboard-friendly slider.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Slider
+</div>
+
+# Slider
+
+Slider provides a polished control for choosing one value, a bounded range, or multiple ordered values. It supports pointer and touch input, keyboard navigation, vertical orientation, right-to-left layouts, controlled state, and native form submission.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+## Import
+
+```tsx title="slider-import.tsx"
+import { Slider } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Values use a number array so the same component supports single, range, and multi-thumb sliders. Provide an accessible label for the interactive thumb.
+
+
+<ComponentPreview name="slider-basic" />
+
+## Examples and variants
+
+### Custom minimum, maximum, and step
+
+`min`, `max`, and `step` define the value scale and keyboard increments.
+
+<ComponentPreview name="slider-custom-range" />
+
+### Range and multiple thumbs
+
+Provide two values for a range or more values for multiple thumbs. Values should be ordered from lowest to highest. `minStepsBetweenThumbs` sets the minimum gap in step units; thumbs preserve their order by default.
+
+<ComponentPreview name="slider-range" />
+
+<ComponentPreview name="slider-multiple" />
+
+### Vertical
+
+Set `orientation="vertical"` to use a vertical track. Up and Down keys increase and decrease values respectively.
+
+<ComponentPreview name="slider-vertical" />
+
+### Controlled
+
+Use `value` with `onValueChange` when the parent owns the current state. `onValueCommit` is available for reacting to a completed pointer interaction or a Home/End key action.
+
+<ComponentPreview name="slider-controlled" />
+
+### Disabled
+
+Set the native `disabled` prop to prevent pointer, touch, and keyboard interaction.
+
+<ComponentPreview name="slider-disabled" />
+
+### Right-to-left
+
+Set `dir="rtl"` on the Slider or inherit it from an ancestor. Pointer position and horizontal arrow-key behavior follow the direction.
+
+<ComponentPreview name="slider-rtl" />
+
+### Displaying the current value
+
+Pair `onValueChange` with an output to display the value as it changes.
+
+<ComponentPreview name="slider-value" />
+
+### Composing with Field
+
+Use `FieldLabel` and connect it to the thumb with `aria-labelledby`; `FieldDescription` can be linked with `aria-describedby`.
+
+<ComponentPreview name="slider-field" />
+
+## Accessibility
+
+- Each thumb uses the slider role and announces its minimum, maximum, current value, and orientation.
+- A single thumb uses the Slider's `aria-label` or `aria-labelledby`. For ranges with two thumbs, default labels are Minimum and Maximum; provide `thumbLabels` to customize names.
+- Arrow keys adjust by `step`; Home and End move to the configured minimum and maximum. Page Up and Page Down make larger adjustments.
+- Disabled thumbs are removed from sequential keyboard focus.
+- Use `FieldLabel` IDs with `aria-labelledby`, and associate descriptions through `aria-describedby`.
+- The Slider respects the document's direction or its explicit `dir` prop.
+
+## API reference
+
+`Slider` forwards standard attributes to its root element and accepts the following control props.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "value",
+      type: "number[]",
+      description: "Controlled values, ordered from lowest to highest.",
+    },
+    {
+      name: "defaultValue",
+      type: "number[]",
+      description: "Initial uncontrolled values; defaults to [min].",
+    },
+    {
+      name: "onValueChange",
+      type: "(values: number[]) => void",
+      description: "Called as the user changes one or more values.",
+    },
+    {
+      name: "onValueCommit",
+      type: "(values: number[]) => void",
+      description: "Called when a pointer interaction or Home/End key action commits values.",
+    },
+    {
+      name: "min / max",
+      type: "number",
+      defaultValue: "0 / 100",
+      description: "Inclusive bounds for all thumbs.",
+    },
+    {
+      name: "step",
+      type: "number",
+      defaultValue: "1",
+      description: "The value increment used by pointer and keyboard input.",
+    },
+    {
+      name: "minStepsBetweenThumbs",
+      type: "number",
+      defaultValue: "0",
+      description: "Minimum distance between adjacent thumbs in step units.",
+    },
+    {
+      name: "preserveThumbOrder",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Prevents thumbs from crossing while dragging or using keys.",
+    },
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      defaultValue: '"horizontal"',
+      description: "Controls track direction and keyboard semantics.",
+    },
+    {
+      name: "dir",
+      type: '"ltr" | "rtl"',
+      description: "Sets directional pointer and keyboard behavior.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Disables every thumb and track interaction.",
+    },
+    {
+      name: "thumbLabels",
+      type: "readonly string[]",
+      description: "Optional accessible name for each thumb, in value order.",
+    },
+    {
+      name: "name / form",
+      type: "string",
+      description: "Uses the primitive's native form-value integration.",
+    },
+    {
+      name: "aria-label / aria-labelledby / aria-describedby",
+      type: "string",
+      description: "Applied to each interactive thumb for accessible naming and description.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Adds classes to the Slider root element.",
+    },
+  ]}
+/>
+
+## Related components
+
+Compose Slider with [Field](/components/field), or use [Input](/components/input) when users need to enter an exact numeric value.

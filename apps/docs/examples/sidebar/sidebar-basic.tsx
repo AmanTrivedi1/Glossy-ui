@@ -40,7 +40,6 @@ export function SidebarBasic() {
         <SidebarHeader>
           <div className="flex items-center gap-glossy-2 px-glossy-2 py-glossy-1">
             <Command aria-hidden="true" className="size-5 text-glossy-primary" />
-            <span className="font-semibold">Northstar</span>
           </div>
         </SidebarHeader>
         <SidebarContent>
