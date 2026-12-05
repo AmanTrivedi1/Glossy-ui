@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Toaster } from "@glossy-ui/react";
 import "./globals.css";
 import "@glossy-ui/styles/styles.css";
 import "@glossy-ui/react";
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Toaster />
+      </body>
     </html>
   );
 }

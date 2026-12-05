@@ -1,0 +1,85 @@
+---
+title: Toggle
+description: A button that switches between pressed and unpressed states.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Toggle
+</div>
+
+# Toggle
+
+Toggle is a compact, accessible button for switching an option on or off, such as a formatting control or a saved state.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="toggle-import.tsx"
+import { Toggle } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Use a descriptive label for each toggle. Icon-only controls should include an accessible name.
+
+<ComponentPreview name="toggle-basic" />
+
+## Examples and variants
+
+### Outline
+
+Use the outline variant when the control needs a more distinct boundary.
+
+<ComponentPreview name="toggle-outline" />
+
+### With text
+
+Combine an icon and text label when the action benefits from an additional visual cue.
+
+<ComponentPreview name="toggle-with-text" />
+
+### Sizes
+
+Choose a size that fits the surrounding controls.
+
+<ComponentPreview name="toggle-size" />
+
+### Disabled
+
+Disabled toggles remain visible but cannot be changed.
+
+<ComponentPreview name="toggle-disabled" />
+
+### Right-to-left
+
+Toggle uses native button semantics and remains usable in right-to-left layouts.
+
+<ComponentPreview name="toggle-rtl" />
+
+## Accessibility
+
+Toggle exposes its state through `aria-pressed` and supports native button attributes and keyboard activation. Provide a visible label or an `aria-label` for icon-only controls.
+
+## API reference
+
+`Toggle` forwards a ref to its button and accepts the Radix Toggle props, native button attributes, and `className`.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Toggle",
+      type: "ToggleProps",
+      defaultValue: 'variant="default", size="md", pressed=false',
+      description:
+        'Switchable button. Supports "default" and "outline" variants and "sm", "md", and "lg" sizes.',
+    },
+  ]}
+/>
+
+## Related components
+
+- [Toggle Group](/docs/components/toggle-group) for a set of related selectable controls.
+- [Button](/docs/components/button) for actions that do not represent persistent state.

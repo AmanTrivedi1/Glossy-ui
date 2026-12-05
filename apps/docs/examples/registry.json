@@ -2420,5 +2420,131 @@
     "exportName": "TextareaRtl",
     "title": "Right-to-left Textarea",
     "language": "tsx"
+  },
+  {
+    "id": "toggle-basic",
+    "sourceFile": "examples/toggle/toggle-basic.tsx",
+    "exportName": "ToggleBasic",
+    "title": "Basic Toggle",
+    "language": "tsx"
+  },
+  {
+    "id": "toggle-outline",
+    "sourceFile": "examples/toggle/toggle-outline.tsx",
+    "exportName": "ToggleOutline",
+    "title": "Outline Toggle",
+    "language": "tsx"
+  },
+  {
+    "id": "toggle-with-text",
+    "sourceFile": "examples/toggle/toggle-with-text.tsx",
+    "exportName": "ToggleWithText",
+    "title": "Toggle with text",
+    "language": "tsx"
+  },
+  {
+    "id": "toggle-size",
+    "sourceFile": "examples/toggle/toggle-size.tsx",
+    "exportName": "ToggleSizeExample",
+    "title": "Toggle sizes",
+    "language": "tsx"
+  },
+  {
+    "id": "toggle-disabled",
+    "sourceFile": "examples/toggle/toggle-disabled.tsx",
+    "exportName": "ToggleDisabled",
+    "title": "Disabled Toggle",
+    "language": "tsx"
+  },
+  {
+    "id": "toggle-rtl",
+    "sourceFile": "examples/toggle/toggle-rtl.tsx",
+    "exportName": "ToggleRtl",
+    "title": "Right-to-left Toggle",
+    "language": "tsx"
+  },
+  {
+    "id": "toggle-group-basic",
+    "sourceFile": "examples/toggle-group/toggle-group-basic.tsx",
+    "exportName": "ToggleGroupBasic",
+    "title": "Basic Toggle Group",
+    "language": "tsx"
+  },
+  {
+    "id": "toggle-group-outline",
+    "sourceFile": "examples/toggle-group/toggle-group-outline.tsx",
+    "exportName": "ToggleGroupOutline",
+    "title": "Outline Toggle Group",
+    "language": "tsx"
+  },
+  {
+    "id": "toggle-group-size",
+    "sourceFile": "examples/toggle-group/toggle-group-size.tsx",
+    "exportName": "ToggleGroupSize",
+    "title": "Toggle Group sizes",
+    "language": "tsx"
+  },
+  {
+    "id": "toggle-group-spacing",
+    "sourceFile": "examples/toggle-group/toggle-group-spacing.tsx",
+    "exportName": "ToggleGroupSpacing",
+    "title": "Toggle Group spacing",
+    "language": "tsx"
+  },
+  {
+    "id": "toggle-group-vertical",
+    "sourceFile": "examples/toggle-group/toggle-group-vertical.tsx",
+    "exportName": "ToggleGroupVertical",
+    "title": "Vertical Toggle Group",
+    "language": "tsx"
+  },
+  {
+    "id": "toggle-group-disabled",
+    "sourceFile": "examples/toggle-group/toggle-group-disabled.tsx",
+    "exportName": "ToggleGroupDisabled",
+    "title": "Disabled Toggle Group",
+    "language": "tsx"
+  },
+  {
+    "id": "toggle-group-custom",
+    "sourceFile": "examples/toggle-group/toggle-group-custom.tsx",
+    "exportName": "ToggleGroupCustom",
+    "title": "Custom Toggle Group",
+    "language": "tsx"
+  },
+  {
+    "id": "toggle-group-rtl",
+    "sourceFile": "examples/toggle-group/toggle-group-rtl.tsx",
+    "exportName": "ToggleGroupRtl",
+    "title": "Right-to-left Toggle Group",
+    "language": "tsx"
+  },
+  {
+    "id": "toast-basic",
+    "sourceFile": "examples/toast/toast-basic.tsx",
+    "exportName": "ToastBasic",
+    "title": "Basic Toast",
+    "language": "tsx"
+  },
+  {
+    "id": "toast-types",
+    "sourceFile": "examples/toast/toast-types.tsx",
+    "exportName": "ToastTypes",
+    "title": "Toast status types",
+    "language": "tsx"
+  },
+  {
+    "id": "toast-action",
+    "sourceFile": "examples/toast/toast-action.tsx",
+    "exportName": "ToastActionExample",
+    "title": "Toast with action",
+    "language": "tsx"
+  },
+  {
+    "id": "toast-promise",
+    "sourceFile": "examples/toast/toast-promise.tsx",
+    "exportName": "ToastPromiseExample",
+    "title": "Promise Toast",
+    "language": "tsx"
   }
 ]

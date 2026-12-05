@@ -589,6 +589,26 @@ export type {
 } from "./components/progress/index.js";
 export { Switch } from "./components/switch/index.js";
 export type { SwitchProps, SwitchSize } from "./components/switch/index.js";
+export { Toggle } from "./components/toggle/index.js";
+export type {
+  ToggleProps,
+  ToggleSize,
+  ToggleVariant,
+} from "./components/toggle/index.js";
+export { ToggleGroup, ToggleGroupItem } from "./components/toggle-group/index.js";
+export type {
+  ToggleGroupItemProps,
+  ToggleGroupProps,
+  ToggleGroupSpacing,
+} from "./components/toggle-group/index.js";
+export { toast, Toaster } from "./components/toast/index.js";
+export type {
+  ToasterProps,
+  ToastOptions,
+  ToastPromiseOptions,
+  ToastType,
+  ToastUpdateOptions,
+} from "./components/toast/index.js";
 export {
   Sidebar,
   SidebarContent,

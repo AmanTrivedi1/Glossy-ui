@@ -35,6 +35,8 @@ import { SidebarDemo } from "./sidebar-demo";
 import { SliderDemo } from "./slider-demo";
 import { SwitchDemo } from "./switch-demo";
 import { TabsTextareaDemo } from "./tabs-textarea-demo";
+import { ToggleDemo } from "./toggle-demo";
+import { ToastDemo } from "./toast-demo";
 import { TooltipDemo } from "./tooltip-demo";
 
 export default function Home() {
@@ -75,6 +77,8 @@ export default function Home() {
         <SelectDemo />
         <LoadingDemo />
         <TabsTextareaDemo />
+        <ToggleDemo />
+        <ToastDemo />
         <InputGroupDemo />
         <InputOTPDemo />
         <ItemDemo />

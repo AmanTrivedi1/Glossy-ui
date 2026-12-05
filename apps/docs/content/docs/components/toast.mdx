@@ -1,0 +1,96 @@
+---
+title: Toast
+description: Display concise notifications with status, action, and promise support.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Toast
+</div>
+
+# Toast
+
+Toast displays a temporary notification for an event or the result of an action. Mount one `Toaster` in the application layout, then use the `toast` manager from client-side code.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="toast-import.tsx"
+import { toast, Toaster } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Place `<Toaster />` once in the application layout. Call `toast.add` from a client component to display a notification.
+
+<ComponentPreview name="toast-basic" />
+
+## Examples
+
+### Status types
+
+Set `type` to `success`, `info`, `warning`, `error`, or `loading` to display an appropriate icon and status styling.
+
+<ComponentPreview name="toast-types" />
+
+### Action
+
+Pass native button props in `actionProps` to provide an inline action. Use the toast ID and `toast.close(id)` when the action should also dismiss its notification.
+
+<ComponentPreview name="toast-action" />
+
+### Promise
+
+Use `toast.promise` to update one notification as an asynchronous operation moves through loading, success, and error states. It returns the original promise, so callers should still handle rejection when needed.
+
+<ComponentPreview name="toast-promise" />
+
+## Accessibility
+
+Base UI provides the live notification region, keyboard navigation into and out of the viewport, dismissal controls, and swipe dismissal. Give each notification a concise title or description, use `priority="high"` only for urgent announcements, and keep interactive actions clearly labelled.
+
+## API reference
+
+`Toaster` should be mounted once per application. `toast` is a client-side manager that can be used outside the React tree.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Toaster",
+      type: "ToasterProps",
+      defaultValue: "limit=3, timeout=5000",
+      description:
+        "Application-level notification viewport. Supports className, a visible-toast limit, and the default auto-dismiss timeout.",
+    },
+    {
+      name: "toast.add",
+      type: "(options: ToastOptions) => string",
+      description:
+        "Adds a notification and returns its ID. Supports title, description, status type, priority, timeout, actionProps, and custom data.",
+    },
+    {
+      name: "toast.close",
+      type: "(id?: string) => void",
+      description:
+        "Dismisses the notification with the given ID, or all notifications when no ID is supplied.",
+    },
+    {
+      name: "toast.update",
+      type: "(id: string, updates: ToastUpdateOptions) => void",
+      description: "Updates an existing notification by ID.",
+    },
+    {
+      name: "toast.promise",
+      type: "(promise, options) => Promise",
+      description:
+        "Shows loading, success, and error notifications for a promise and returns that same promise.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Alert](/docs/components/alert) for persistent, in-context information.
+- [Progress](/docs/components/progress) for ongoing work that needs a visible completion state.

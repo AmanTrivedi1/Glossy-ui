@@ -1,0 +1,104 @@
+---
+title: Toggle Group
+description: A keyboard-navigable set of buttons with selectable states.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Toggle Group
+</div>
+
+# Toggle Group
+
+Toggle Group combines related toggles with roving keyboard focus. Choose single selection for one active option or multiple selection when options can be combined.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="toggle-group-import.tsx"
+import { ToggleGroup, ToggleGroupItem } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Name each group and give every item a unique value.
+
+<ComponentPreview name="toggle-group-basic" />
+
+## Examples and variants
+
+### Outline
+
+Use the outline variant to distinguish group items from their surroundings.
+
+<ComponentPreview name="toggle-group-outline" />
+
+### Sizes
+
+Set the group size once to apply consistent sizing to its items.
+
+<ComponentPreview name="toggle-group-size" />
+
+### Spacing
+
+Adjust the gap between items with the `spacing` prop. Use `spacing={0}` for adjacent controls.
+
+<ComponentPreview name="toggle-group-spacing" />
+
+### Vertical
+
+Set `orientation="vertical"` to stack items and update arrow-key navigation.
+
+<ComponentPreview name="toggle-group-vertical" />
+
+### Disabled
+
+Disable the whole group or individual items when they cannot be changed.
+
+<ComponentPreview name="toggle-group-disabled" />
+
+### Custom
+
+Customize item content and styling with normal React children and `className`.
+
+<ComponentPreview name="toggle-group-custom" />
+
+### Right-to-left
+
+Set `dir="rtl"` to support right-to-left reading and keyboard direction.
+
+<ComponentPreview name="toggle-group-rtl" />
+
+## Accessibility
+
+Toggle Group provides selection semantics and roving keyboard focus through Radix. A single-selection group uses radio-group and radio semantics; a multiple-selection group uses group and toggle-button semantics. Label each group with `aria-label` or `aria-labelledby`. Arrow keys move focus between enabled items; direction is honored for RTL layouts.
+
+## API reference
+
+`ToggleGroup` forwards a ref to its group element and accepts the Radix root props, including required `type="single"` or `type="multiple"`. Items forward refs and native button attributes.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "ToggleGroup",
+      type: "ToggleGroupProps",
+      defaultValue: 'orientation="horizontal", variant="default", size="md", spacing=2',
+      description:
+        'Root group. Supports Radix single or multiple selection, orientation, direction, disabled state, and the shared Toggle variants and sizes.',
+    },
+    {
+      name: "ToggleGroupItem",
+      type: "ToggleGroupItemProps",
+      defaultValue: "value is required",
+      description:
+        "Selectable button. Inherits variant and size from its group and accepts native button and ARIA attributes.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Toggle](/docs/components/toggle) for an independent on/off control.
+- [Button Group](/docs/components/button-group) for visually grouped controls without selection state.
