@@ -483,6 +483,55 @@
     "language": "tsx"
   },
   {
+    "id": "select-basic",
+    "sourceFile": "examples/select/select-basic.tsx",
+    "exportName": "SelectBasic",
+    "title": "Basic Select",
+    "language": "tsx"
+  },
+  {
+    "id": "select-alignment",
+    "sourceFile": "examples/select/select-alignment.tsx",
+    "exportName": "SelectAlignment",
+    "title": "Align selected item with trigger",
+    "language": "tsx"
+  },
+  {
+    "id": "select-groups",
+    "sourceFile": "examples/select/select-groups.tsx",
+    "exportName": "SelectGroups",
+    "title": "Grouped options",
+    "language": "tsx"
+  },
+  {
+    "id": "select-scrollable",
+    "sourceFile": "examples/select/select-scrollable.tsx",
+    "exportName": "SelectScrollable",
+    "title": "Scrollable options",
+    "language": "tsx"
+  },
+  {
+    "id": "select-disabled",
+    "sourceFile": "examples/select/select-disabled.tsx",
+    "exportName": "SelectDisabled",
+    "title": "Disabled Select",
+    "language": "tsx"
+  },
+  {
+    "id": "select-invalid",
+    "sourceFile": "examples/select/select-invalid.tsx",
+    "exportName": "SelectInvalid",
+    "title": "Invalid Select",
+    "language": "tsx"
+  },
+  {
+    "id": "select-rtl",
+    "sourceFile": "examples/select/select-rtl.tsx",
+    "exportName": "SelectRtl",
+    "title": "Right-to-left Select",
+    "language": "tsx"
+  },
+  {
     "id": "context-menu-basic",
     "sourceFile": "examples/context-menu/context-menu-basic.tsx",
     "exportName": "ContextMenuBasic",
@@ -2188,6 +2237,104 @@
     "sourceFile": "examples/progress/progress-rtl.tsx",
     "exportName": "ProgressRtl",
     "title": "Right-to-left Progress",
+    "language": "tsx"
+  },
+  {
+    "id": "skeleton-basic",
+    "sourceFile": "examples/skeleton/skeleton-basic.tsx",
+    "exportName": "SkeletonBasic",
+    "title": "Basic Skeleton",
+    "language": "tsx"
+  },
+  {
+    "id": "skeleton-avatar",
+    "sourceFile": "examples/skeleton/skeleton-avatar.tsx",
+    "exportName": "SkeletonAvatar",
+    "title": "Avatar",
+    "language": "tsx"
+  },
+  {
+    "id": "skeleton-card",
+    "sourceFile": "examples/skeleton/skeleton-card.tsx",
+    "exportName": "SkeletonCard",
+    "title": "Card",
+    "language": "tsx"
+  },
+  {
+    "id": "skeleton-text",
+    "sourceFile": "examples/skeleton/skeleton-text.tsx",
+    "exportName": "SkeletonText",
+    "title": "Text",
+    "language": "tsx"
+  },
+  {
+    "id": "skeleton-form",
+    "sourceFile": "examples/skeleton/skeleton-form.tsx",
+    "exportName": "SkeletonForm",
+    "title": "Form",
+    "language": "tsx"
+  },
+  {
+    "id": "skeleton-table",
+    "sourceFile": "examples/skeleton/skeleton-table.tsx",
+    "exportName": "SkeletonTable",
+    "title": "Table",
+    "language": "tsx"
+  },
+  {
+    "id": "skeleton-rtl",
+    "sourceFile": "examples/skeleton/skeleton-rtl.tsx",
+    "exportName": "SkeletonRtl",
+    "title": "Right-to-left Skeleton",
+    "language": "tsx"
+  },
+  {
+    "id": "spinner-basic",
+    "sourceFile": "examples/spinner/spinner-basic.tsx",
+    "exportName": "SpinnerBasic",
+    "title": "Basic Spinner",
+    "language": "tsx"
+  },
+  {
+    "id": "spinner-sizes",
+    "sourceFile": "examples/spinner/spinner-sizes.tsx",
+    "exportName": "SpinnerSizes",
+    "title": "Spinner sizes",
+    "language": "tsx"
+  },
+  {
+    "id": "spinner-button",
+    "sourceFile": "examples/spinner/spinner-button.tsx",
+    "exportName": "SpinnerButton",
+    "title": "Button",
+    "language": "tsx"
+  },
+  {
+    "id": "spinner-badge",
+    "sourceFile": "examples/spinner/spinner-badge.tsx",
+    "exportName": "SpinnerBadge",
+    "title": "Badge",
+    "language": "tsx"
+  },
+  {
+    "id": "spinner-input-group",
+    "sourceFile": "examples/spinner/spinner-input-group.tsx",
+    "exportName": "SpinnerInputGroup",
+    "title": "Input Group",
+    "language": "tsx"
+  },
+  {
+    "id": "spinner-empty",
+    "sourceFile": "examples/spinner/spinner-empty.tsx",
+    "exportName": "SpinnerEmpty",
+    "title": "Empty state",
+    "language": "tsx"
+  },
+  {
+    "id": "spinner-rtl",
+    "sourceFile": "examples/spinner/spinner-rtl.tsx",
+    "exportName": "SpinnerRtl",
+    "title": "Right-to-left Spinner",
     "language": "tsx"
   }
 ]

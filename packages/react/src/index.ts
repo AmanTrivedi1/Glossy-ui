@@ -516,6 +516,30 @@ export type {
   ScrollBarProps,
 } from "./components/scroll-area/index.js";
 export {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "./components/select/index.js";
+export type {
+  SelectContentProps,
+  SelectGroupProps,
+  SelectItemProps,
+  SelectLabelProps,
+  SelectProps,
+  SelectSeparatorProps,
+  SelectTriggerProps,
+  SelectValueProps,
+} from "./components/select/index.js";
+export { Skeleton } from "./components/skeleton/index.js";
+export type { SkeletonProps } from "./components/skeleton/index.js";
+export { Spinner } from "./components/spinner/index.js";
+export type { SpinnerProps } from "./components/spinner/index.js";
+export {
   Sheet,
   SheetClose,
   SheetContent,

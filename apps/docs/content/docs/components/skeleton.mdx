@@ -1,0 +1,95 @@
+---
+title: Skeleton
+description: A lightweight placeholder for content that is still loading.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Skeleton
+</div>
+
+# Skeleton
+
+Skeleton renders a quiet placeholder that approximates the size and shape of content while it loads. Set its dimensions with `className` and compose multiple placeholders to match the layout that will replace them.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+For local development in this monorepo, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="skeleton-import.tsx"
+import { Skeleton } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Use width and height utilities to represent the approximate content shape. Skeleton is decorative and hidden from assistive technology by default.
+
+<ComponentPreview name="skeleton-basic" />
+
+## Examples
+
+### Avatar
+
+Pair a circular placeholder with text lines to represent a profile row.
+
+<ComponentPreview name="skeleton-avatar" />
+
+### Card
+
+Build a card-shaped loading state by composing Skeleton with Card.
+
+<ComponentPreview name="skeleton-card" />
+
+### Text
+
+Vary line widths to suggest where a paragraph will wrap.
+
+<ComponentPreview name="skeleton-text" />
+
+### Form
+
+Represent labels, fields, and an action while a form is being prepared.
+
+<ComponentPreview name="skeleton-form" />
+
+### Table
+
+Use a repeated row layout to preserve the shape of a loading table.
+
+<ComponentPreview name="skeleton-table" />
+
+### Right-to-left
+
+Skeleton follows its surrounding layout direction when composed with directional content.
+
+<ComponentPreview name="skeleton-rtl" />
+
+## Accessibility
+
+- Skeleton is `aria-hidden="true"` by default so its placeholder blocks are not announced as real content. You can override this with the native `aria-hidden` prop.
+- Put a meaningful loading announcement on the surrounding region, such as `role="status"` and `aria-label`, and set `aria-busy="true"` while the region is updating.
+- The pulse animation is disabled when the user requests reduced motion.
+
+## API reference
+
+Skeleton forwards native `div` attributes, event handlers, and refs.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Skeleton",
+      type: "SkeletonProps",
+      defaultValue: "aria-hidden=true",
+      description:
+        "Decorative div placeholder. Use className to set its dimensions and shape; native div and ARIA attributes are forwarded.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Avatar](/components/avatar) for profile images and fallbacks.
+- [Card](/components/card) for content containers that can be represented with skeleton layouts.

@@ -1,0 +1,154 @@
+---
+title: Select
+description: Choose a value from a compact, keyboard-accessible option list.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Select
+</div>
+
+# Select
+
+Select presents a button-like trigger that opens a searchable-by-keyboard list of options. Use it when a user must choose one value from a known set without taking up the space of a permanently visible list.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+For local development in this monorepo, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="select-import.tsx"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Use `Select` as the value and form-state root. Connect a visible label to `SelectTrigger` and provide options inside `SelectContent`.
+
+<ComponentPreview name="select-basic" />
+
+## Examples and variants
+
+### Trigger alignment
+
+`SelectContent` forwards Radix positioning props. Use `position="item-aligned"` to align the selected item with the trigger, or `position="popper"` to align the popup to the trigger edge.
+
+<ComponentPreview name="select-alignment" />
+
+### Groups
+
+Use `SelectGroup`, `SelectLabel`, and `SelectSeparator` to organize related options.
+
+<ComponentPreview name="select-groups" />
+
+### Scrollable options
+
+Long option lists are scrollable. The content includes scroll controls when needed.
+
+<ComponentPreview name="select-scrollable" />
+
+### Disabled
+
+Disable the entire control with `disabled` on `Select`, or disable an individual `SelectItem`.
+
+<ComponentPreview name="select-disabled" />
+
+### Invalid
+
+Pair `Select` with `Field` and `FieldError`. Mark the field with `data-invalid`, set `aria-invalid` on the trigger, and associate the message with `aria-describedby`.
+
+<ComponentPreview name="select-invalid" />
+
+### Right-to-left
+
+Set `dir="rtl"` on `Select` to provide direction-aware popup and option behavior.
+
+<ComponentPreview name="select-rtl" />
+
+## Composition
+
+- `Select` owns the selected value and open state. It supports controlled and uncontrolled values.
+- `SelectTrigger` opens the option list; `SelectValue` renders the selection or its placeholder.
+- `SelectContent` portals the list and manages positioning, focus, and scrolling.
+- `SelectGroup`, `SelectLabel`, `SelectItem`, and `SelectSeparator` organize the options.
+
+## Accessibility
+
+- The trigger exposes combobox semantics and the open state; the popup and options expose listbox semantics.
+- Keyboard users can open the list, move through options, use typeahead, select, and dismiss with Escape. Disabled options are skipped and cannot be selected.
+- Connect a visible label with `htmlFor` and the trigger `id`, or provide an accessible name with `aria-label`.
+- Connect validation descriptions and errors to the trigger with `aria-describedby`; set `aria-invalid` when the selected value is invalid.
+- `Select` preserves form integration through its `name`, `required`, `disabled`, and `form` props.
+
+## API reference
+
+The root, trigger, value, and content forward their supported Radix primitive props, including refs, ARIA attributes, event handlers, and `className`.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Select",
+      type: "SelectProps",
+      description: "Root state provider; supports value, defaultValue, onValueChange, name, required, disabled, form, dir, and open state.",
+    },
+    {
+      name: "SelectTrigger",
+      type: "SelectTriggerProps",
+      description: "Button-like combobox trigger with asChild composition support.",
+    },
+    {
+      name: "SelectValue",
+      type: "SelectValueProps",
+      description: "Displays the selected item text or a placeholder.",
+    },
+    {
+      name: "SelectContent",
+      type: "SelectContentProps",
+      defaultValue: 'position="popper", align="start", sideOffset={4}',
+      description: "Portalled option list with collision-aware positioning and scroll controls.",
+    },
+    {
+      name: "SelectContent.position",
+      type: '"item-aligned" | "popper"',
+      defaultValue: '"popper"',
+      description: "Aligns the popup to the selected item or trigger edge.",
+    },
+    {
+      name: "SelectGroup",
+      type: "SelectGroupProps",
+      description: "Groups related options.",
+    },
+    {
+      name: "SelectLabel",
+      type: "SelectLabelProps",
+      description: "Visible heading for an option group.",
+    },
+    {
+      name: "SelectItem",
+      type: "SelectItemProps",
+      description: "Selectable option; supports disabled and textValue.",
+    },
+    {
+      name: "SelectSeparator",
+      type: "SelectSeparatorProps",
+      description: "Divider between option groups.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Field](/components/field) for labels, descriptions, and validation messages.
+- [Radio Group](/components/radio-group) when all choices should remain visible.
+- [Dropdown Menu](/components/dropdown-menu) for actions rather than a form value.

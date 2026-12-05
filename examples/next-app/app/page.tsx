@@ -20,6 +20,7 @@ import { InputOTPDemo } from "./input-otp-demo";
 import { ItemDemo } from "./item-demo";
 import { KbdDemo } from "./kbd-demo";
 import { LabelDemo } from "./label-demo";
+import { LoadingDemo } from "./loading-demo";
 import { MarkerDemo } from "./marker-demo";
 import { MenubarDemo } from "./menubar-demo";
 import { MessageDemo } from "./message-demo";
@@ -29,6 +30,7 @@ import { PopoverDemo } from "./popover-demo";
 import { ProgressDemo } from "./progress-demo";
 import { RadioGroupDemo } from "./radio-group-demo";
 import { ScrollAreaDemo } from "./scroll-area-demo";
+import { SelectDemo } from "./select-demo";
 import { SidebarDemo } from "./sidebar-demo";
 import { SliderDemo } from "./slider-demo";
 import { SwitchDemo } from "./switch-demo";
@@ -69,6 +71,8 @@ export default function Home() {
         <ProgressDemo />
         <RadioGroupDemo />
         <ScrollAreaDemo />
+        <SelectDemo />
+        <LoadingDemo />
         <InputGroupDemo />
         <InputOTPDemo />
         <ItemDemo />

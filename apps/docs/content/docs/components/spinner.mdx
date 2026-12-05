@@ -1,0 +1,95 @@
+---
+title: Spinner
+description: A compact loading indicator for in-progress work.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Spinner
+</div>
+
+# Spinner
+
+Spinner shows that an operation is in progress. Use it alone for an unlabeled loading affordance, or pair it with visible text in controls and status areas.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+For local development in this monorepo, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="spinner-import.tsx"
+import { Spinner } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Spinner renders an SVG with status semantics, the accessible name “Loading”, and a default size of 1rem.
+
+<ComponentPreview name="spinner-basic" />
+
+## Examples
+
+### Size
+
+Use standard size utilities to fit the indicator into different contexts. Its color follows `currentColor`.
+
+<ComponentPreview name="spinner-sizes" />
+
+### Button
+
+Pair the indicator with a concise label and mark the in-progress button busy. Disable the button when the action cannot be repeated.
+
+<ComponentPreview name="spinner-button" />
+
+### Badge
+
+Use a decorative spinner alongside a visible status label.
+
+<ComponentPreview name="spinner-badge" />
+
+### Input Group
+
+Show a validation or lookup operation beside the related input.
+
+<ComponentPreview name="spinner-input-group" />
+
+### Empty state
+
+Use Spinner in a larger status composition when the page is waiting for data.
+
+<ComponentPreview name="spinner-empty" />
+
+### Right-to-left
+
+Spinner remains direction-neutral and composes with RTL status text.
+
+<ComponentPreview name="spinner-rtl" />
+
+## Accessibility
+
+- The SVG uses `role="status"` and `aria-label="Loading"` by default. Override the label when the operation is more specific.
+- When adjacent text already communicates the loading state, use `aria-hidden="true"` on Spinner to avoid announcing the same information twice.
+- The rotating animation is disabled when the user requests reduced motion.
+
+## API reference
+
+Spinner forwards native SVG attributes, event handlers, and refs.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Spinner",
+      type: "SpinnerProps",
+      defaultValue: "size-4, role=status, aria-label=Loading",
+      description:
+        "Accessible SVG loading indicator. Native SVG attributes and className are forwarded; size and color can be customized with CSS classes.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Button](/components/button) for indicating an action is in progress.
+- [Progress](/components/progress) for communicating measurable completion.
