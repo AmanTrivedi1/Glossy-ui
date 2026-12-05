@@ -483,6 +483,76 @@
     "language": "tsx"
   },
   {
+    "id": "context-menu-basic",
+    "sourceFile": "examples/context-menu/context-menu-basic.tsx",
+    "exportName": "ContextMenuBasic",
+    "title": "Basic context menu",
+    "language": "tsx"
+  },
+  {
+    "id": "context-menu-submenu",
+    "sourceFile": "examples/context-menu/context-menu-submenu.tsx",
+    "exportName": "ContextMenuSubmenu",
+    "title": "Nested actions",
+    "language": "tsx"
+  },
+  {
+    "id": "context-menu-shortcuts",
+    "sourceFile": "examples/context-menu/context-menu-shortcuts.tsx",
+    "exportName": "ContextMenuShortcuts",
+    "title": "Keyboard hints",
+    "language": "tsx"
+  },
+  {
+    "id": "context-menu-groups",
+    "sourceFile": "examples/context-menu/context-menu-groups.tsx",
+    "exportName": "ContextMenuGroups",
+    "title": "Grouped actions",
+    "language": "tsx"
+  },
+  {
+    "id": "context-menu-icons",
+    "sourceFile": "examples/context-menu/context-menu-icons.tsx",
+    "exportName": "ContextMenuIcons",
+    "title": "Actions with icons",
+    "language": "tsx"
+  },
+  {
+    "id": "context-menu-checkboxes",
+    "sourceFile": "examples/context-menu/context-menu-checkboxes.tsx",
+    "exportName": "ContextMenuCheckboxes",
+    "title": "Checkbox items",
+    "language": "tsx"
+  },
+  {
+    "id": "context-menu-radio",
+    "sourceFile": "examples/context-menu/context-menu-radio.tsx",
+    "exportName": "ContextMenuRadio",
+    "title": "Radio selection",
+    "language": "tsx"
+  },
+  {
+    "id": "context-menu-destructive",
+    "sourceFile": "examples/context-menu/context-menu-destructive.tsx",
+    "exportName": "ContextMenuDestructive",
+    "title": "Destructive action",
+    "language": "tsx"
+  },
+  {
+    "id": "context-menu-sides",
+    "sourceFile": "examples/context-menu/context-menu-sides.tsx",
+    "exportName": "ContextMenuSides",
+    "title": "Submenu placement",
+    "language": "tsx"
+  },
+  {
+    "id": "context-menu-rtl",
+    "sourceFile": "examples/context-menu/context-menu-rtl.tsx",
+    "exportName": "ContextMenuRtl",
+    "title": "Right-to-left menu",
+    "language": "tsx"
+  },
+  {
     "id": "collapsible-basic",
     "sourceFile": "examples/collapsible/collapsible-basic.tsx",
     "exportName": "CollapsibleBasic",

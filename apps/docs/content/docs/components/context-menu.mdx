@@ -1,0 +1,168 @@
+---
+title: Context Menu
+description: A keyboard-accessible menu of actions for a target, opened by right-click or long-press.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Context Menu
+</div>
+
+# Context Menu
+
+Context Menu presents actions for a specific target when a user right-clicks, long-presses, or invokes the context-menu keyboard command on its trigger. Use it for contextual operations on files, images, canvas elements, and similar objects.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+For local development in this monorepo, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="context-menu-import.tsx"
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Compose a trigger with a menu. Right-click or long-press the trigger to open its actions.
+
+<ComponentPreview name="context-menu-basic" />
+
+## Examples and variants
+
+The examples follow the ten distinct demo scenarios on the reference page. Keyboard shortcuts displayed by `ContextMenuShortcut` are hints only; bind the corresponding commands in your application.
+
+### Submenu
+
+Use the submenu parts to group secondary actions. The primitive handles pointer and keyboard navigation between the parent and submenu.
+
+<ComponentPreview name="context-menu-submenu" />
+
+### Shortcuts
+
+Show familiar shortcut labels beside menu actions. These labels do not register keyboard shortcuts.
+
+<ComponentPreview name="context-menu-shortcuts" />
+
+### Groups
+
+Group related actions with labels and separators.
+
+<ComponentPreview name="context-menu-groups" />
+
+### Icons
+
+Icons are ordinary children, so the component does not depend on an icon library.
+
+<ComponentPreview name="context-menu-icons" />
+
+### Checkboxes
+
+Checkbox items support controlled or uncontrolled checked state and keep the menu open after toggling.
+
+<ComponentPreview name="context-menu-checkboxes" />
+
+### Radio items
+
+Use a radio group when only one option can be active at a time.
+
+<ComponentPreview name="context-menu-radio" />
+
+### Destructive actions
+
+Set `variant="destructive"` on an item to indicate an action with significant consequences.
+
+<ComponentPreview name="context-menu-destructive" />
+
+### Sides
+
+Menu content accepts the primitive's `side` and `align` positioning props. The examples demonstrate each physical side relative to the pointer location.
+
+<ComponentPreview name="context-menu-sides" />
+
+### Right-to-left
+
+Set `dir="rtl"` on the root to configure menu navigation and submenu direction.
+
+<ComponentPreview name="context-menu-rtl" />
+
+## Accessibility
+
+Context Menu uses Radix UI Context Menu for menu semantics, keyboard interaction, focus management, typeahead, dismissal, pointer positioning, and long-press behavior. The trigger supports `asChild`; use a focusable target with a useful accessible name. The browser's native context menu is suppressed on the active trigger while the custom menu is used.
+
+When focus is on the trigger, the Context Menu key or `Shift+F10` opens its menu. Arrow keys move through items, `Enter` or `Space` activates the focused item, and `Escape` dismisses the menu and restores focus. Checkbox and radio items expose their checked state to assistive technology. Disabled items cannot be activated. Provide clear text for actions; treat decorative icons as hidden from assistive technology.
+
+## API reference
+
+All parts forward their primitive attributes, `className`, ARIA props, event handlers, and refs. Root state can be uncontrolled with `defaultOpen` or controlled with `open` and `onOpenChange`.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "ContextMenu",
+      type: "ContextMenuProps",
+      description:
+        "Root state provider. Accepts open, defaultOpen, onOpenChange, dir, modal, and children.",
+    },
+    {
+      name: "ContextMenuTrigger",
+      type: "ContextMenuTriggerProps",
+      description:
+        "Target that opens the menu on context-menu interaction; supports asChild composition.",
+    },
+    {
+      name: "ContextMenuContent",
+      type: "ContextMenuContentProps",
+      description:
+        "Portalled menu content with pointer positioning, collision handling, and side/align placement props.",
+    },
+    {
+      name: "ContextMenuGroup / ContextMenuLabel",
+      type: "ContextMenuGroupProps / ContextMenuLabelProps",
+      description: "Groups related items and provides a non-interactive label.",
+    },
+    {
+      name: "ContextMenuItem",
+      type: "ContextMenuItemProps",
+      defaultValue: 'variant="default"',
+      description:
+        'Action item. Set variant="destructive" for a destructive action; supports disabled and onSelect.',
+    },
+    {
+      name: "ContextMenuCheckboxItem",
+      type: "ContextMenuCheckboxItemProps",
+      description:
+        "Toggle item with checked/defaultChecked and onCheckedChange. The menu remains open after toggling.",
+    },
+    {
+      name: "ContextMenuRadioGroup / ContextMenuRadioItem",
+      type: "ContextMenuRadioGroupProps / ContextMenuRadioItemProps",
+      description: "Single-selection group and its value-bearing items.",
+    },
+    {
+      name: "ContextMenuSeparator",
+      type: "ContextMenuSeparatorProps",
+      description: "Visual and semantic divider between groups of actions.",
+    },
+    {
+      name: "ContextMenuShortcut",
+      type: 'ComponentPropsWithoutRef<"span">',
+      description: "Trailing shortcut hint; display only, not a key binding.",
+    },
+    {
+      name: "ContextMenuSub / ContextMenuSubTrigger / ContextMenuSubContent",
+      type: "ContextMenuSubProps / ContextMenuSubTriggerProps / ContextMenuSubContentProps",
+      description: "Nested menu parts for secondary actions.",
+    },
+  ]}
+/>
+
+## Related components
+
+Use [Dropdown Menu](/components/dropdown-menu) when the menu is opened from an explicit button click. Use [Popover](/components/popover) for custom interactive content that is not a menu of actions.

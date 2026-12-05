@@ -1,4 +1,4 @@
 {
   "title": "Components",
-  "pages": ["button", "button-group", "card", "carousel", "checkbox", "code-block", "separator", "input", "input-group", "input-otp", "field", "slider", "switch", "dialog", "sheet", "dropdown-menu", "collapsible", "tooltip", "sidebar", "pagination", "popover", "hover-card", "empty", "accordion", "alert", "aspect-ratio", "attachment", "avatar", "badge", "breadcrumb"]
+  "pages": ["button", "button-group", "card", "carousel", "checkbox", "code-block", "separator", "input", "input-group", "input-otp", "field", "slider", "switch", "dialog", "sheet", "dropdown-menu", "context-menu", "collapsible", "tooltip", "sidebar", "pagination", "popover", "hover-card", "empty", "accordion", "alert", "aspect-ratio", "attachment", "avatar", "badge", "breadcrumb"]
 }

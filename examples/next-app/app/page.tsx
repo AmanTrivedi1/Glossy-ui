@@ -14,6 +14,7 @@ import { DialogDemo } from "./dialog-demo";
 import { EmptyDemo } from "./empty-demo";
 import { HoverCardDemo } from "./hover-card-demo";
 import { DropdownMenuDemo } from "./dropdown-menu-demo";
+import { ContextMenuDemo } from "./context-menu-demo";
 import { InputGroupDemo } from "./input-group-demo";
 import { InputOTPDemo } from "./input-otp-demo";
 import { PaginationDemo } from "./pagination-demo";
@@ -58,6 +59,7 @@ export default function Home() {
         <InputGroupDemo />
         <InputOTPDemo />
         <DropdownMenuDemo />
+        <ContextMenuDemo />
         <CollapsibleDemo />
         <TooltipDemo />
         <SliderDemo />
