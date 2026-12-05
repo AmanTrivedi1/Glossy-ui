@@ -1,0 +1,115 @@
+---
+title: Progress
+description: An accessible indicator showing how much of a task is complete.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Progress
+</div>
+
+# Progress
+
+Progress shows the completion state of an operation such as an upload, deployment, or setup task. It supports determinate values, indeterminate loading, optional labels, and controlled updates.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+For local development in this monorepo, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="progress-import.tsx"
+import {
+  Progress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValue,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Set `value` between zero and `max` (100 by default). When children are omitted, Progress renders its track and indicator automatically.
+
+<ComponentPreview name="progress-basic" />
+
+## Composition
+
+### With label and value
+
+Compose a visible label and percentage with the track. Give the progress bar an accessible name with `aria-label` or reference a visible label using `aria-labelledby`.
+
+<ComponentPreview name="progress-composition" />
+
+### Label
+
+Use `ProgressLabel` to show the task name without adding a separate percentage display.
+
+<ComponentPreview name="progress-label" />
+
+## Controlled
+
+Progress is controlled by its `value` prop. Pair it with a control such as Slider when users should adjust or preview the progress value.
+
+<ComponentPreview name="progress-controlled" />
+
+## Right-to-left
+
+Progress follows the nearest `dir` attribute. The indicator fills from the inline start, including from right to left in RTL layouts.
+
+<ComponentPreview name="progress-rtl" />
+
+## Accessibility
+
+Progress uses Radix UI Progress for `progressbar` semantics, range attributes, indeterminate state, and value text.
+
+- Provide an accessible name with `aria-label` or `aria-labelledby`.
+- `value` is between zero and `max`; the default maximum is 100. Use `value={null}` or omit `value` for indeterminate progress.
+- Indeterminate progress exposes no numeric `aria-valuenow`. Keep surrounding status text available when the operation needs an explanation.
+- `getValueLabel` can customize the spoken `aria-valuetext`; `ProgressValue` displays a visual percentage by default.
+- Reduced-motion preferences disable the indicator's transform transition.
+
+## API reference
+
+All parts forward their native or Radix attributes, event handlers, and refs. `Progress` renders a track and indicator by default; supply children to compose them with labels and values.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Progress",
+      type: "ProgressProps",
+      defaultValue: "value=null, max=100",
+      description:
+        "Accessible progressbar root; supports controlled value, max, getValueLabel, ARIA attributes, and native div props.",
+    },
+    {
+      name: "ProgressTrack",
+      type: "ProgressTrackProps",
+      description: "Visual track that contains the indicator.",
+    },
+    {
+      name: "ProgressIndicator",
+      type: "ProgressIndicatorProps",
+      description:
+        "Fills in proportion to the root value, or shows an indeterminate segment.",
+    },
+    {
+      name: "ProgressLabel",
+      type: "ProgressLabelProps",
+      description: "Visual label for the task; associate it with the root using aria-labelledby when needed.",
+    },
+    {
+      name: "ProgressValue",
+      type: "ProgressValueProps",
+      description:
+        "Displays the current percentage by default; custom children may provide another visual format.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Slider](/components/slider) for adjustable numeric input.
+- [Field](/components/field) for grouping a control with a label and description.

@@ -25,6 +25,8 @@ import { MenubarDemo } from "./menubar-demo";
 import { NavigationMenuDemo } from "./navigation-menu-demo";
 import { PaginationDemo } from "./pagination-demo";
 import { PopoverDemo } from "./popover-demo";
+import { ProgressDemo } from "./progress-demo";
+import { RadioGroupDemo } from "./radio-group-demo";
 import { SidebarDemo } from "./sidebar-demo";
 import { SliderDemo } from "./slider-demo";
 import { SwitchDemo } from "./switch-demo";
@@ -62,6 +64,8 @@ export default function Home() {
         <EmptyDemo />
         <PaginationDemo />
         <PopoverDemo />
+        <ProgressDemo />
+        <RadioGroupDemo />
         <InputGroupDemo />
         <InputOTPDemo />
         <ItemDemo />

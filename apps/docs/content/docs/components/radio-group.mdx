@@ -1,0 +1,136 @@
+---
+title: Radio Group
+description: Choose one option from a set of mutually exclusive choices.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Radio Group
+</div>
+
+# Radio Group
+
+Radio Group is a form control for choosing one option from a related set. It wraps Radix UI's accessible radio-group primitive and supports controlled or uncontrolled selection, keyboard navigation, disabled states, and native form submission.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+## Import
+
+```tsx title="radio-group-import.tsx"
+import { RadioGroup, RadioGroupItem } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Use one `RadioGroupItem` for each option. Give every item a unique value and associate it with a visible `FieldLabel`. Provide an accessible name for the group using `aria-labelledby` or `aria-label`.
+
+<ComponentPreview name="radio-group-basic" />
+
+## Examples and variants
+
+### Options with descriptions
+
+Use `aria-describedby` on an item to associate its supporting description. A description for the whole group can also be connected to the group root.
+
+<ComponentPreview name="radio-group-description" />
+
+### Choice cards
+
+Radio items can be composed with labels and surrounding containers to create larger selectable cards.
+
+<ComponentPreview name="radio-group-cards" />
+
+### Fieldset
+
+Use `FieldSet`, `FieldLegend`, and a group description to give related options a native group label.
+
+<ComponentPreview name="radio-group-fieldset" />
+
+### Disabled
+
+Set `disabled` on the group to prevent interaction with every option, or on an individual item to disable only that choice.
+
+<ComponentPreview name="radio-group-disabled" />
+
+### Invalid state
+
+Set `aria-invalid="true"` and connect the error message with `aria-describedby`. Validation and error messaging remain the responsibility of the form.
+
+<ComponentPreview name="radio-group-invalid" />
+
+### Right-to-left
+
+Set `dir="rtl"` on the group to support right-to-left layouts and keyboard direction.
+
+<ComponentPreview name="radio-group-rtl" />
+
+## Accessibility
+
+- The group exposes radiogroup semantics and its items expose radio semantics through Radix UI.
+- Label the group with `aria-label` or `aria-labelledby`; label every item with a visible associated label or an accessible name.
+- Arrow keys move between enabled options and update the selection. Tab moves focus into and out of the group.
+- Use `aria-describedby` to associate descriptions or errors, and `aria-invalid="true"` to expose invalid state.
+- `name`, `value`, `required`, and `form` support native form participation. A disabled group or item cannot be selected or submitted.
+- Use `fieldset` and `legend` when the surrounding form needs a native group label.
+
+## API reference
+
+`RadioGroup` forwards its ref to the radiogroup element and accepts the radio-group primitive's selection, orientation, form, native, and ARIA props. `RadioGroupItem` forwards its ref to the radio button.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "value",
+      type: "string",
+      description: "Controlled selected item value.",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      description: "Initial selected value when used uncontrolled.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "Called when the selected item changes.",
+    },
+    {
+      name: "disabled / required",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Disables the group or participates in required-field validation.",
+    },
+    {
+      name: "name / form",
+      type: "native form attributes",
+      description: "Associates the selected value with form submission.",
+    },
+    {
+      name: "orientation / dir / loop",
+      type: "\"horizontal\" | \"vertical\" / \"ltr\" | \"rtl\" / boolean",
+      defaultValue: "\"vertical\" / \"ltr\" / true",
+      description: "Controls layout direction and arrow-key navigation.",
+    },
+    {
+      name: "RadioGroupItem.value",
+      type: "string",
+      description: "Unique value submitted when this item is selected.",
+    },
+    {
+      name: "RadioGroupItem.disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Prevents this item from being selected.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Adds classes to the group or the individual item.",
+    },
+  ]}
+/>
+
+## Related components
+
+Compose Radio Group with [Field](/components/field), or use [Checkbox](/components/checkbox) when choices are independent and multiple options can be selected.

@@ -1193,8 +1193,12 @@
       calc(-1 * var(--glossy-space-6));
     padding: var(--glossy-space-4) var(--glossy-space-6)
       var(--glossy-space-6);
-    border-top: 1px solid var(--glossy-border);
+    border-top: 0;
     background: var(--glossy-glass-surface);
+  }
+
+  .glossy-dialog-content > .glossy-dialog-header + .glossy-dialog-footer {
+    margin-top: calc(-1 * var(--glossy-space-4));
   }
 
   .glossy-dialog-close-button {

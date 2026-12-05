@@ -1,4 +1,4 @@
-:root {
+/* :root {
   --glossy-neutral-0: oklch(1 0 0);
   --glossy-neutral-50: oklch(0.985 0.003 260);
   --glossy-neutral-100: oklch(0.96 0.004 260);
@@ -13,4 +13,22 @@
   --glossy-neutral-950: oklch(0.14 0.014 260);
   --glossy-blue-300: oklch(0.77 0.12 260);
   --glossy-blue-700: oklch(0.46 0.18 260);
+} */
+
+
+:root {
+  --glossy-neutral-0: oklch(0.995 0.003 95);
+  --glossy-neutral-50: oklch(0.975 0.006 95);
+  --glossy-neutral-100: oklch(0.955 0.008 95);
+  --glossy-neutral-200: oklch(0.91 0.01 95);
+  --glossy-neutral-300: oklch(0.83 0.011 90);
+  --glossy-neutral-400: oklch(0.68 0.012 85);
+  --glossy-neutral-500: oklch(0.54 0.012 80);
+  --glossy-neutral-600: oklch(0.43 0.011 80);
+  --glossy-neutral-700: oklch(0.34 0.009 85);
+  --glossy-neutral-800: oklch(0.27 0.006 90);
+  --glossy-neutral-900: oklch(0.22 0.004 95);
+  --glossy-neutral-950: oklch(0.17 0.003 95);
+  --glossy-blue-300: oklch(0.80 0.09 45);
+  --glossy-blue-700: oklch(0.56 0.15 40);
 }

@@ -2035,5 +2035,89 @@
     "exportName": "CheckboxStates",
     "title": "Disabled and invalid states",
     "language": "tsx"
+  },
+  {
+    "id": "radio-group-basic",
+    "sourceFile": "examples/radio-group/radio-group-basic.tsx",
+    "exportName": "RadioGroupBasic",
+    "title": "Basic Radio Group",
+    "language": "tsx"
+  },
+  {
+    "id": "radio-group-description",
+    "sourceFile": "examples/radio-group/radio-group-description.tsx",
+    "exportName": "RadioGroupDescription",
+    "title": "Radio Group with descriptions",
+    "language": "tsx"
+  },
+  {
+    "id": "radio-group-cards",
+    "sourceFile": "examples/radio-group/radio-group-cards.tsx",
+    "exportName": "RadioGroupCards",
+    "title": "Radio Group choice cards",
+    "language": "tsx"
+  },
+  {
+    "id": "radio-group-disabled",
+    "sourceFile": "examples/radio-group/radio-group-disabled.tsx",
+    "exportName": "RadioGroupDisabled",
+    "title": "Disabled Radio Group",
+    "language": "tsx"
+  },
+  {
+    "id": "radio-group-fieldset",
+    "sourceFile": "examples/radio-group/radio-group-fieldset.tsx",
+    "exportName": "RadioGroupFieldset",
+    "title": "Radio Group with fieldset",
+    "language": "tsx"
+  },
+  {
+    "id": "radio-group-invalid",
+    "sourceFile": "examples/radio-group/radio-group-invalid.tsx",
+    "exportName": "RadioGroupInvalid",
+    "title": "Invalid Radio Group",
+    "language": "tsx"
+  },
+  {
+    "id": "radio-group-rtl",
+    "sourceFile": "examples/radio-group/radio-group-rtl.tsx",
+    "exportName": "RadioGroupRtl",
+    "title": "Right-to-left Radio Group",
+    "language": "tsx"
+  },
+  {
+    "id": "progress-basic",
+    "sourceFile": "examples/progress/progress-basic.tsx",
+    "exportName": "ProgressBasic",
+    "title": "Basic Progress",
+    "language": "tsx"
+  },
+  {
+    "id": "progress-composition",
+    "sourceFile": "examples/progress/progress-composition.tsx",
+    "exportName": "ProgressComposition",
+    "title": "Progress with label and value",
+    "language": "tsx"
+  },
+  {
+    "id": "progress-label",
+    "sourceFile": "examples/progress/progress-label.tsx",
+    "exportName": "ProgressLabelExample",
+    "title": "Progress with a label",
+    "language": "tsx"
+  },
+  {
+    "id": "progress-controlled",
+    "sourceFile": "examples/progress/progress-controlled.tsx",
+    "exportName": "ProgressControlled",
+    "title": "Controlled Progress",
+    "language": "tsx"
+  },
+  {
+    "id": "progress-rtl",
+    "sourceFile": "examples/progress/progress-rtl.tsx",
+    "exportName": "ProgressRtl",
+    "title": "Right-to-left Progress",
+    "language": "tsx"
   }
 ]

@@ -176,6 +176,12 @@ export type {
 export { Checkbox } from "./components/checkbox/index.js";
 export type { CheckboxProps } from "./components/checkbox/index.js";
 export {
+  RadioGroup,
+  RadioGroupItem,
+  type RadioGroupItemProps,
+  type RadioGroupProps,
+} from "./components/radio-group/index.js";
+export {
   AspectRatio,
   type AspectRatioProps,
 } from "./components/aspect-ratio/index.js";
@@ -505,6 +511,20 @@ export type {
 } from "./components/sheet/index.js";
 export { Slider } from "./components/slider/index.js";
 export type { SliderProps } from "./components/slider/index.js";
+export {
+  Progress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValue,
+} from "./components/progress/index.js";
+export type {
+  ProgressIndicatorProps,
+  ProgressLabelProps,
+  ProgressProps,
+  ProgressTrackProps,
+  ProgressValueProps,
+} from "./components/progress/index.js";
 export { Switch } from "./components/switch/index.js";
 export type { SwitchProps, SwitchSize } from "./components/switch/index.js";
 export {
