@@ -1,0 +1,139 @@
+---
+title: Message
+description: Compose conversation rows with alignment, avatars, metadata, and actions.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Message
+</div>
+
+# Message
+
+Message provides the layout for a single row in a conversation. Compose its avatar, content, header, and footer parts around your own message surface. It is presentational and does not provide a chat bubble style or a scrolling conversation container.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+## Import
+
+```tsx title="message-import.tsx"
+import {
+  Message,
+  MessageAvatar,
+  MessageContent,
+  MessageFooter,
+  MessageGroup,
+  MessageHeader,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Use `Message` for each row and choose `align="start"` or `align="end"`. Put the visible message surface inside `MessageContent`; add `MessageGroup` when you need consistent spacing between rows.
+
+<ComponentPreview name="message-basic" />
+
+## Examples and variants
+
+### Avatars and alignment
+
+Compose `MessageAvatar` with the existing Avatar component. The avatar slot follows the message row's alignment.
+
+<ComponentPreview name="message-avatar" />
+
+### Grouped messages
+
+Use `MessageGroup` to stack related rows. An empty `MessageAvatar` can reserve the avatar column for consecutive messages from the same sender.
+
+<ComponentPreview name="message-group" />
+
+### Header and footer
+
+Use `MessageHeader` for sender details and `MessageFooter` for timestamps or delivery status.
+
+<ComponentPreview name="message-header-footer" />
+
+### Actions
+
+Place message-level links or controls in `MessageFooter`. Give icon-only buttons an accessible name.
+
+<ComponentPreview name="message-actions" />
+
+### Attachments
+
+Compose existing components such as Attachment inside the message surface.
+
+<ComponentPreview name="message-attachment" />
+
+### Status updates
+
+Use a status region for transient updates such as an assistant typing indicator.
+
+<ComponentPreview name="message-status" />
+
+## Composition
+
+- `Message` lays out one conversation row. Its `align` prop places the row and avatar at the start or end.
+- `MessageAvatar` reserves a slot for an avatar or another sender indicator and shifts above a footer to align with the message surface.
+- `MessageContent` wraps the header, message surface, and footer.
+- `MessageHeader` stays aligned to the content start; `MessageFooter` follows the message alignment.
+- `MessageGroup` adds vertical spacing but does not impose list semantics.
+
+## Accessibility
+
+- Message parts are presentational and do not assign conversation or list roles. Add native list markup or `role="list"` and `role="listitem"` when appropriate.
+- Mark decorative avatars as hidden from assistive technology when sender identity is already announced in the header.
+- Provide accessible names for interactive actions, especially icon-only controls.
+- Use `role="status"` for in-progress updates that should be announced. Keep status text meaningful without relying on animation or icons alone.
+
+## API reference
+
+Each part forwards the supported native `div` attributes, `className`, and ref for its rendered element.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Message.align",
+      type: '"start" | "end"',
+      defaultValue: '"start"',
+      description: "Aligns the message row and its avatar in the conversation.",
+    },
+    {
+      name: "MessageGroup",
+      type: "MessageGroupProps",
+      description: "A vertical layout wrapper for related message rows.",
+    },
+    {
+      name: "MessageAvatar",
+      type: "MessageAvatarProps",
+      description: "A fixed-width slot for the sender avatar or indicator.",
+    },
+    {
+      name: "MessageContent",
+      type: "MessageContentProps",
+      description: "A flexible wrapper for message header, surface, and footer.",
+    },
+    {
+      name: "MessageHeader",
+      type: "MessageHeaderProps",
+      description: "A region for sender names or other message metadata.",
+    },
+    {
+      name: "MessageFooter",
+      type: "MessageFooterProps",
+      description: "A region for timestamps, status, or message actions.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Adds classes to the selected message part.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Avatar](/components/avatar) for sender imagery and fallback initials.
+- [Attachment](/components/attachment) for files embedded in a message.
+- [Marker](/components/marker) for status and supplemental message indicators.

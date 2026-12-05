@@ -138,6 +138,23 @@ export type {
   MenubarTriggerProps,
 } from "./components/menubar/index.js";
 export {
+  Message,
+  MessageAvatar,
+  MessageContent,
+  MessageFooter,
+  MessageGroup,
+  MessageHeader,
+} from "./components/message/index.js";
+export type {
+  MessageAlign,
+  MessageAvatarProps,
+  MessageContentProps,
+  MessageFooterProps,
+  MessageGroupProps,
+  MessageHeaderProps,
+  MessageProps,
+} from "./components/message/index.js";
+export {
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuIndicator,
@@ -487,6 +504,17 @@ export type {
   SeparatorOrientation,
   SeparatorProps,
 } from "./components/separator/index.js";
+export {
+  ScrollArea,
+  ScrollAreaViewport,
+  ScrollBar,
+} from "./components/scroll-area/index.js";
+export type {
+  ScrollAreaProps,
+  ScrollAreaViewportProps,
+  ScrollBarOrientation,
+  ScrollBarProps,
+} from "./components/scroll-area/index.js";
 export {
   Sheet,
   SheetClose,

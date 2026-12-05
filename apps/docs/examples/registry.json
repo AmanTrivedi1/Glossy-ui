@@ -1421,6 +1421,55 @@
     "language": "tsx"
   },
   {
+    "id": "message-basic",
+    "sourceFile": "examples/message/message-basic.tsx",
+    "exportName": "MessageBasic",
+    "title": "Basic conversation",
+    "language": "tsx"
+  },
+  {
+    "id": "message-avatar",
+    "sourceFile": "examples/message/message-avatar.tsx",
+    "exportName": "MessageAvatars",
+    "title": "Messages with avatars and alignment",
+    "language": "tsx"
+  },
+  {
+    "id": "message-group",
+    "sourceFile": "examples/message/message-group.tsx",
+    "exportName": "MessageGroupExample",
+    "title": "Grouped messages",
+    "language": "tsx"
+  },
+  {
+    "id": "message-header-footer",
+    "sourceFile": "examples/message/message-header-footer.tsx",
+    "exportName": "MessageHeaderFooter",
+    "title": "Message header and footer",
+    "language": "tsx"
+  },
+  {
+    "id": "message-actions",
+    "sourceFile": "examples/message/message-actions.tsx",
+    "exportName": "MessageActions",
+    "title": "Message actions",
+    "language": "tsx"
+  },
+  {
+    "id": "message-attachment",
+    "sourceFile": "examples/message/message-attachment.tsx",
+    "exportName": "MessageAttachment",
+    "title": "Message attachment",
+    "language": "tsx"
+  },
+  {
+    "id": "message-status",
+    "sourceFile": "examples/message/message-status.tsx",
+    "exportName": "MessageStatus",
+    "title": "Message status",
+    "language": "tsx"
+  },
+  {
     "id": "navigation-menu-basic",
     "sourceFile": "examples/navigation-menu/navigation-menu-basic.tsx",
     "exportName": "NavigationMenuBasic",
@@ -2083,6 +2132,27 @@
     "sourceFile": "examples/radio-group/radio-group-rtl.tsx",
     "exportName": "RadioGroupRtl",
     "title": "Right-to-left Radio Group",
+    "language": "tsx"
+  },
+  {
+    "id": "scroll-area-basic",
+    "sourceFile": "examples/scroll-area/scroll-area-basic.tsx",
+    "exportName": "ScrollAreaBasic",
+    "title": "Basic scroll area",
+    "language": "tsx"
+  },
+  {
+    "id": "scroll-area-horizontal",
+    "sourceFile": "examples/scroll-area/scroll-area-horizontal.tsx",
+    "exportName": "ScrollAreaHorizontal",
+    "title": "Horizontal scrolling",
+    "language": "tsx"
+  },
+  {
+    "id": "scroll-area-rtl",
+    "sourceFile": "examples/scroll-area/scroll-area-rtl.tsx",
+    "exportName": "ScrollAreaRtl",
+    "title": "Right-to-left scrolling",
     "language": "tsx"
   },
   {

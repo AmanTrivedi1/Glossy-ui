@@ -1,0 +1,100 @@
+---
+title: Scroll Area
+description: Augment native scrolling with a styled, cross-browser scrollbar.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Scroll Area
+</div>
+
+# Scroll Area
+
+Scroll Area enhances a native scrollable viewport with customizable scrollbars. Compose the root, viewport, and scrollbar to control sizing, content, and scroll direction.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+## Import
+
+```tsx title="scroll-area-import.tsx"
+import {
+  ScrollArea,
+  ScrollAreaViewport,
+  ScrollBar,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Give the root a constrained size so its viewport can scroll. Add a viewport for the content and a scrollbar for each scrolling axis you want to display.
+
+<ComponentPreview name="scroll-area-basic" />
+
+## Examples and variants
+
+### Horizontal scrolling
+
+Use `orientation="horizontal"` when the content is wider than its viewport.
+
+<ComponentPreview name="scroll-area-horizontal" />
+
+### Right-to-left
+
+Set `dir="rtl"` on the root to align the content and scrollbar with a right-to-left reading direction.
+
+<ComponentPreview name="scroll-area-rtl" />
+
+## Composition
+
+- `ScrollArea` is the positioned root and provides the scroll context.
+- `ScrollAreaViewport` contains the content and retains native scrolling behavior.
+- `ScrollBar` renders a styled scrollbar. Set its orientation to `"horizontal"` or `"vertical"`.
+
+## Accessibility
+
+- The viewport is keyboard-focusable by default and retains native scrolling behavior. Provide a clear accessible name when the region needs one.
+- Scrollbar orientation is exposed as styling metadata; use the viewport for keyboard and assistive-technology access to the content.
+- Use `aria-label` or `aria-labelledby` on the viewport when the scrollable region needs a distinct accessible name.
+- Ensure the root has a constrained height or width when the content should scroll on that axis.
+
+## API reference
+
+Each component forwards the attributes and ref supported by its underlying Radix primitive.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "ScrollArea",
+      type: "ScrollAreaProps",
+      description: "Positioned root that provides context for the viewport and scrollbars.",
+    },
+    {
+      name: "ScrollArea.type",
+      type: '"auto" | "always" | "hover" | "scroll"',
+      defaultValue: '"auto"',
+      description: "Controls when scrollbars are shown.",
+    },
+    {
+      name: "ScrollAreaViewport",
+      type: "ScrollAreaViewportProps",
+      description: "Native scrollable region containing the content.",
+    },
+    {
+      name: "ScrollBar",
+      type: "ScrollBarProps",
+      description: "Styled scrollbar; orientation defaults to vertical.",
+    },
+    {
+      name: "ScrollBar.orientation",
+      type: '"horizontal" | "vertical"',
+      defaultValue: '"vertical"',
+      description: "Sets the axis controlled by the scrollbar.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Adds classes to the selected scroll area part.",
+    },
+  ]}
+/>
