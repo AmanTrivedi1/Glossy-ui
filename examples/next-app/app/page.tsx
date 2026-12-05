@@ -1,4 +1,5 @@
 import { CollapsibleDemo } from "./collapsible-demo";
+import { CodeBlockDemo } from "./code-block-demo";
 import { AccordionDemo } from "./accordion-demo";
 import { AspectRatioDemo } from "./aspect-ratio-demo";
 import { BadgeDemo } from "./badge-demo";
@@ -44,6 +45,7 @@ export default function Home() {
         <AspectRatioDemo />
         <BadgeDemo />
         <BreadcrumbDemo />
+        <CodeBlockDemo />
         <ButtonGroupDemo />
         <CarouselDemo />
         <CheckboxDemo />

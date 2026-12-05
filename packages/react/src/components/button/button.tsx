@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import type { ComponentPropsWithoutRef } from "react";
 
 export type ButtonVariant = "default" | "glass";
@@ -24,24 +25,27 @@ function joinClasses(...classNames: Array<string | undefined>): string {
   return classNames.filter(Boolean).join(" ");
 }
 
-export function Button({
-  variant = "default",
-  size = "md",
-  className,
-  ...props
-}: ButtonProps) {
-  return (
-    <button
-      className={joinClasses(
-        "inline-flex cursor-pointer select-none items-center justify-center gap-glossy-2 whitespace-nowrap rounded-glossy-full font-medium transition-[filter] hover:brightness-105 active:brightness-95 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glossy-focus motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50",
-        variantClasses[variant],
-        sizeClasses[size],
-        className,
-      )}
-      data-slot="button"
-      data-variant={variant}
-      data-size={size}
-      {...props}
-    />
-  );
-}
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+  function Button(
+    { variant = "default", size = "md", className, ...props },
+    ref,
+  ) {
+    return (
+      <button
+        ref={ref}
+        className={joinClasses(
+          "inline-flex cursor-pointer select-none items-center justify-center gap-glossy-2 whitespace-nowrap rounded-glossy-full font-medium transition-[filter] hover:brightness-105 active:brightness-95 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glossy-focus motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50",
+          variantClasses[variant],
+          sizeClasses[size],
+          className,
+        )}
+        data-slot="button"
+        data-variant={variant}
+        data-size={size}
+        {...props}
+      />
+    );
+  },
+);
+
+Button.displayName = "Button";

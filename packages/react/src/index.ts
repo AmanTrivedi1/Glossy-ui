@@ -5,6 +5,29 @@ export type {
   ButtonVariant,
 } from "./components/button/index.js";
 export {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockFooter,
+  CodeBlockHeader,
+  CodeBlockLine,
+  CodeBlockTitle,
+} from "./components/code-block/index.js";
+export type {
+  CodeBlockActionsProps,
+  CodeBlockContentProps,
+  CodeBlockCopyButtonProps,
+  CodeBlockFooterProps,
+  CodeBlockHeaderProps,
+  CodeBlockLineProps,
+  CodeBlockLineVariant,
+  CodeBlockProps,
+  CodeBlockSize,
+  CodeBlockTitleProps,
+  CodeBlockVariant,
+} from "./components/code-block/index.js";
+export {
   ButtonGroup,
   ButtonGroupSeparator,
   ButtonGroupText,

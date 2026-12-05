@@ -1414,6 +1414,181 @@
     "language": "tsx"
   },
   {
+    "id": "code-block-basic",
+    "sourceFile": "examples/code-block/code-block-basic.tsx",
+    "exportName": "CodeBlockBasic",
+    "title": "Code with line numbers",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-diff",
+    "sourceFile": "examples/code-block/code-block-diff.tsx",
+    "exportName": "CodeBlockDiff",
+    "title": "Diff lines",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-terminal",
+    "sourceFile": "examples/code-block/code-block-terminal.tsx",
+    "exportName": "CodeBlockTerminal",
+    "title": "Terminal output",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-error-output",
+    "sourceFile": "examples/code-block/code-block-error-output.tsx",
+    "exportName": "CodeBlockErrorOutput",
+    "title": "Error output",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-excerpt",
+    "sourceFile": "examples/code-block/code-block-excerpt.tsx",
+    "exportName": "CodeBlockExcerpt",
+    "title": "File excerpt",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-header",
+    "sourceFile": "examples/code-block/code-block-header.tsx",
+    "exportName": "CodeBlockHeaderExample",
+    "title": "Linked file header",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-actions",
+    "sourceFile": "examples/code-block/code-block-actions.tsx",
+    "exportName": "CodeBlockActionsExample",
+    "title": "Custom actions",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-floating-actions",
+    "sourceFile": "examples/code-block/code-block-floating-actions.tsx",
+    "exportName": "CodeBlockFloatingActions",
+    "title": "Floating actions",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-line-numbers",
+    "sourceFile": "examples/code-block/code-block-line-numbers.tsx",
+    "exportName": "CodeBlockLineNumbers",
+    "title": "Line numbers",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-wrap",
+    "sourceFile": "examples/code-block/code-block-wrap.tsx",
+    "exportName": "CodeBlockWrap",
+    "title": "Wrapped diagnostic",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-highlighted-lines",
+    "sourceFile": "examples/code-block/code-block-highlighted-lines.tsx",
+    "exportName": "CodeBlockHighlightedLines",
+    "title": "Highlighted setting",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-height",
+    "sourceFile": "examples/code-block/code-block-height.tsx",
+    "exportName": "CodeBlockHeight",
+    "title": "Scrollable build log",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-show-more",
+    "sourceFile": "examples/code-block/code-block-show-more.tsx",
+    "exportName": "CodeBlockShowMore",
+    "title": "Expandable migration output",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-max-height",
+    "sourceFile": "examples/code-block/code-block-max-height.tsx",
+    "exportName": "CodeBlockMaxHeight",
+    "title": "Capped API log",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-size",
+    "sourceFile": "examples/code-block/code-block-size.tsx",
+    "exportName": "CodeBlockSize",
+    "title": "Default and compact sizes",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-trace",
+    "sourceFile": "examples/code-block/code-block-trace.tsx",
+    "exportName": "CodeBlockTrace",
+    "title": "Tool trace",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-tabs",
+    "sourceFile": "examples/code-block/code-block-tabs.tsx",
+    "exportName": "CodeBlockTabs",
+    "title": "Switch between project files",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-message",
+    "sourceFile": "examples/code-block/code-block-message.tsx",
+    "exportName": "CodeBlockMessage",
+    "title": "Code in a message",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-typeset",
+    "sourceFile": "examples/code-block/code-block-typeset.tsx",
+    "exportName": "CodeBlockTypeset",
+    "title": "Inline in documentation",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-rtl",
+    "sourceFile": "examples/code-block/code-block-rtl.tsx",
+    "exportName": "CodeBlockRtl",
+    "title": "Code in an RTL layout",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-syntax-highlighting",
+    "sourceFile": "examples/code-block/code-block-syntax-highlighting.tsx",
+    "exportName": "CodeBlockSyntaxHighlighting",
+    "title": "Caller-provided token colors",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-languages",
+    "sourceFile": "examples/code-block/code-block-languages.tsx",
+    "exportName": "CodeBlockLanguages",
+    "title": "Different source languages",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-server-rendering",
+    "sourceFile": "examples/code-block/code-block-server-rendering.tsx",
+    "exportName": "CodeBlockServerRendering",
+    "title": "Static route snippet",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-streaming",
+    "sourceFile": "examples/code-block/code-block-streaming.tsx",
+    "exportName": "CodeBlockStreaming",
+    "title": "Incremental output",
+    "language": "tsx"
+  },
+  {
+    "id": "code-block-markdown",
+    "sourceFile": "examples/code-block/code-block-markdown.tsx",
+    "exportName": "CodeBlockMarkdown",
+    "title": "Code within Markdown guidance",
+    "language": "tsx"
+  },
+  {
     "id": "button-group-basic",
     "sourceFile": "examples/button-group/button-group-basic.tsx",
     "exportName": "ButtonGroupBasic",

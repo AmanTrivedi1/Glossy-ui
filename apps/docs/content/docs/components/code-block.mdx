@@ -1,0 +1,242 @@
+---
+title: Code Block
+description: Display and copy code, terminal output, and marked code changes.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Code Block
+</div>
+
+# Code Block
+
+Code Block presents source snippets, terminal output, and diffs in a scrollable, composable surface. It includes optional line numbers, wrapping, copy feedback, and line markers without requiring a syntax-highlighting dependency.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="code-block-import.tsx"
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockTitle,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Use `CodeBlockContent` for a focusable code area and provide the exact source to `CodeBlockCopyButton`.
+
+<ComponentPreview name="code-block-basic" />
+
+## Examples and variants
+
+The reference page contains 25 distinct Code Block examples. Glossy UI includes 25 registered previews as well. Integration scenarios such as messages, file switching, and incremental output are composed with existing React components; they are not built-in Code Block features.
+
+### 2. File header
+
+Add a linked filename and copy action to give a source excerpt context.
+
+<ComponentPreview name="code-block-header" />
+
+### 3. Custom actions
+
+Compose a wrap toggle with the copy action. `aria-pressed` communicates the toggle state.
+
+<ComponentPreview name="code-block-actions" />
+
+### 4. Floating actions
+
+Place actions directly over a code area when a full header is unnecessary.
+
+<ComponentPreview name="code-block-floating-actions" />
+
+### 5. Line numbers
+
+Line numbers are hidden from assistive technology while the code remains readable.
+
+<ComponentPreview name="code-block-line-numbers" />
+
+### 6. File excerpt
+
+Set `startLine` when showing a portion of a larger source file, and use the footer for context.
+
+<ComponentPreview name="code-block-excerpt" />
+
+### 7. Wrapping long lines
+
+Set `wrap` for long diagnostic messages that should not require horizontal scrolling.
+
+<ComponentPreview name="code-block-wrap" />
+
+### 8. Highlighted lines
+
+Use the highlighted line variant to draw attention to a setting or important statement.
+
+<ComponentPreview name="code-block-highlighted-lines" />
+
+### 9. Diff lines
+
+Mark added and removed lines; each has a visible marker as well as a color treatment.
+
+<ComponentPreview name="code-block-diff" />
+
+### 10. Capped build log
+
+Set a maximum content height so longer output scrolls within the code surface.
+
+<ComponentPreview name="code-block-height" />
+
+### 11. Show more
+
+Compose the content height and footer with a Button to reveal more output.
+
+<ComponentPreview name="code-block-show-more" />
+
+### 12. Scrollable API log
+
+Combine a height cap with vertical scrolling for frequently updated output.
+
+<ComponentPreview name="code-block-max-height" />
+
+### 13. Sizes
+
+Compare the default density with the compact `sm` size for secondary output.
+
+<ComponentPreview name="code-block-size" />
+
+### 14. Error output
+
+Use the destructive tone for failures. Wrapping keeps long stack traces readable in narrow layouts.
+
+<ComponentPreview name="code-block-error-output" />
+
+### 15. Tool trace composition
+
+Place a compact code block in a Card to present commands and output as a diagnostic trace.
+
+<ComponentPreview name="code-block-trace" />
+
+### 16. Switch between files
+
+Compose Buttons with Code Block to select which project file to display. The library does not include a Tabs component.
+
+<ComponentPreview name="code-block-tabs" />
+
+### 17. Code in a message
+
+Use a code block within a message surface to distinguish runnable code from surrounding explanation.
+
+<ComponentPreview name="code-block-message" />
+
+### 18. Documentation article
+
+Code Block can sit between paragraphs without inheriting their typography.
+
+<ComponentPreview name="code-block-typeset" />
+
+### 19. Right-to-left layout
+
+The surrounding layout can be RTL while `CodeBlockContent` keeps code left-to-right.
+
+<ComponentPreview name="code-block-rtl" />
+
+### 20. Caller-provided syntax tokens
+
+The component does not ship a syntax highlighter. Pass tokenized React nodes from your preferred highlighter.
+
+<ComponentPreview name="code-block-syntax-highlighting" />
+
+### 21. Multiple source languages
+
+The content is rendered as supplied; language labels and syntax processing belong to the application.
+
+<ComponentPreview name="code-block-languages" />
+
+### 22. Terminal output
+
+Use compact, wrapped output for terminal commands and their results.
+
+<ComponentPreview name="code-block-terminal" />
+
+### 23. Static route snippet
+
+The component can be included in a statically rendered route. The copy control itself uses browser clipboard access when activated.
+
+<ComponentPreview name="code-block-server-rendering" />
+
+### 24. Incremental output
+
+This example updates the content from application state. It demonstrates composition, not a built-in streaming or syntax-highlighting engine.
+
+<ComponentPreview name="code-block-streaming" />
+
+### 25. Markdown guidance
+
+Compose Code Block inside documentation-style content. Markdown parsing and fenced-code routing remain the application's responsibility.
+
+<ComponentPreview name="code-block-markdown" />
+
+## Accessibility
+
+- `CodeBlock` is a named group when given an `aria-label`.
+- `CodeBlockContent` is a left-to-right, keyboard-focusable `<pre>` by default. Override `tabIndex` if it should not be in the tab order.
+- Line numbers are hidden from assistive technology. Added and removed lines also announce their change, so the state is not conveyed by color alone.
+- The copy control announces success or failure in a polite live region. Clipboard access requires browser support and a secure context; provide a useful `onCopyError` response when your application needs custom fallback behavior.
+
+## API reference
+
+All parts forward their corresponding native element attributes, `className`, and refs. Syntax highlighting is intentionally not built in; pass highlighted React nodes as children or use a highlighting solution in the consuming application.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "CodeBlock",
+      type: "CodeBlockProps",
+      defaultValue: 'variant="default", size="default"',
+      description:
+        'The root group. Variants are "default" and "destructive"; sizes are "default" and "sm".',
+    },
+    {
+      name: "CodeBlockHeader / CodeBlockTitle / CodeBlockActions / CodeBlockFooter",
+      type: "CodeBlockHeaderProps / CodeBlockTitleProps / CodeBlockActionsProps / CodeBlockFooterProps",
+      description:
+        "Composable metadata, action, and footer layout slots.",
+    },
+    {
+      name: "CodeBlockContent",
+      type: "CodeBlockContentProps",
+      defaultValue: "lineNumbers=false, startLine=1, wrap=false, tabIndex=0",
+      description:
+        "A focusable, left-to-right preformatted area. Supports horizontal scrolling or wrapping and optional numbered lines.",
+    },
+    {
+      name: "CodeBlockLine",
+      type: "CodeBlockLineProps",
+      defaultValue: 'variant="default"',
+      description:
+        'One composable line. Variants are "default", "added", "removed", and "highlighted".',
+    },
+    {
+      name: "CodeBlockCopyButton",
+      type: "CodeBlockCopyButtonProps",
+      description:
+        "Copies its required value and announces the result. onCopy fires after success; onCopyError receives an Error when clipboard access is unavailable or fails. Button props and variants are forwarded.",
+    },
+    {
+      name: "className / children",
+      type: "string / ReactNode",
+      description:
+        "All layout parts accept children and className. Content can contain a plain string or composed React nodes such as CodeBlockLine.",
+    },
+  ]}
+/>
+
+## Related components
+
+Use [Button](/components/button) for custom code actions and [Card](/components/card) when code is part of a larger content surface.
