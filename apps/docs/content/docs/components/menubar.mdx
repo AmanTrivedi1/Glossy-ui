@@ -1,0 +1,156 @@
+---
+title: Menubar
+description: A keyboard-accessible desktop command bar with nested menus.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Menubar
+</div>
+
+# Menubar
+
+Menubar provides a persistent horizontal command bar for desktop-style application controls. It supports grouped commands, checkable and single-choice items, and nested submenus. For smaller contextual action lists, use [Dropdown Menu](/components/dropdown-menu) instead.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="menubar-import.tsx"
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarTrigger,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Give the menubar an accessible name, then compose each top-level menu from a trigger and its content.
+
+<ComponentPreview name="menubar-basic" />
+
+## Examples
+
+### Checkbox items
+
+Use controlled checkbox items for independent toggles. They remain open while the user changes settings.
+
+<ComponentPreview name="menubar-checkbox" />
+
+### Radio items
+
+Group radio items when one option must be selected at a time.
+
+<ComponentPreview name="menubar-radio" />
+
+### Submenu
+
+Use `MenubarSub`, `MenubarSubTrigger`, and `MenubarSubContent` for a nested command group.
+
+<ComponentPreview name="menubar-submenu" />
+
+### With icons
+
+Compose decorative icons as children; keep readable item text so commands remain understandable without the icons.
+
+<ComponentPreview name="menubar-with-icons" />
+
+### Right-to-left
+
+Set `dir="rtl"` on the root to enable right-to-left menu navigation and submenu direction.
+
+<ComponentPreview name="menubar-rtl" />
+
+## Accessibility
+
+Menubar uses Radix Menubar for menu roles, focus management, typeahead, and keyboard interaction.
+
+- Provide an accessible name with `aria-label` or `aria-labelledby`.
+- `Tab` moves focus into and out of the menubar. Arrow keys move among top-level triggers and menu items; `Enter`, `Space`, or `ArrowDown` opens a menu.
+- `Escape` closes the active menu and returns focus to its trigger. Submenus respond to direction-aware arrow keys.
+- Checkbox and radio items expose their checked state to assistive technology. Disabled items remain unavailable.
+- `MenubarShortcut` is a visual hint only; it does not register a keyboard shortcut.
+- Use a navigation landmark rather than Menubar for a website's primary navigation.
+
+## API reference
+
+`Menubar` is built on Radix Menubar. Components forward their primitive attributes, ARIA props, event handlers, and refs. Content is portalled automatically.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Menubar",
+      type: "MenubarProps",
+      description:
+        "Root horizontal menubar; supports controlled value, defaultValue, onValueChange, dir, loop, and native div attributes.",
+    },
+    {
+      name: "MenubarMenu",
+      type: "MenubarMenuProps",
+      description: "Top-level menu context with an optional stable value.",
+    },
+    {
+      name: "MenubarTrigger",
+      type: "MenubarTriggerProps",
+      description: "Button that opens its associated menu.",
+    },
+    {
+      name: "MenubarContent",
+      type: "MenubarContentProps",
+      defaultValue: 'side="bottom", align="start", sideOffset={4}',
+      description:
+        "Portalled menu content with collision handling and Radix positioning props.",
+    },
+    {
+      name: "MenubarGroup / MenubarLabel",
+      type: "MenubarGroupProps / MenubarLabelProps",
+      description: "Groups related menu items and labels a group.",
+    },
+    {
+      name: "MenubarItem",
+      type: "MenubarItemProps",
+      description: "Action item; supports disabled, textValue, and onSelect.",
+    },
+    {
+      name: "MenubarCheckboxItem",
+      type: "MenubarCheckboxItemProps",
+      description:
+        "Controlled or uncontrolled toggle item; remains open after selection.",
+    },
+    {
+      name: "MenubarRadioGroup / MenubarRadioItem",
+      type: "MenubarRadioGroupProps / MenubarRadioItemProps",
+      description: "Single-selection group and its value-bearing items.",
+    },
+    {
+      name: "MenubarSeparator",
+      type: "MenubarSeparatorProps",
+      description: "Visual and semantic divider between groups of commands.",
+    },
+    {
+      name: "MenubarShortcut",
+      type: "MenubarShortcutProps",
+      description: "Trailing keyboard hint; display only, not a key binding.",
+    },
+    {
+      name: "MenubarSub",
+      type: "MenubarSubProps",
+      description: "Root context for a nested submenu.",
+    },
+    {
+      name: "MenubarSubTrigger / MenubarSubContent",
+      type: "MenubarSubTriggerProps / MenubarSubContentProps",
+      description: "Opens and displays a direction-aware nested menu.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Dropdown Menu](/components/dropdown-menu) for compact contextual actions.
+- [Context Menu](/components/context-menu) for pointer-triggered actions.
+- [Button](/components/button) for standalone command actions.

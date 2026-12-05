@@ -1,0 +1,114 @@
+---
+title: Navigation Menu
+description: A keyboard-accessible navigation bar with expandable content panels.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Navigation Menu
+</div>
+
+# Navigation Menu
+
+Navigation Menu provides a site-navigation landmark with keyboard-operable triggers and expandable content panels. Use direct links for destinations that do not need a panel, and keep each trigger's panel focused on a small set of related destinations.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+For local development in this monorepo, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="navigation-menu-import.tsx"
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Give the navigation landmark an accessible name. Compose each expandable destination from an item, trigger, and content; the root supplies the viewport used to display the active panel.
+
+<ComponentPreview name="navigation-menu-basic" />
+
+## Examples
+
+### Link component
+
+Use `NavigationMenuLink` with `asChild` to compose its styles and active-link behavior onto your own anchor or routing link.
+
+<ComponentPreview name="navigation-menu-link" />
+
+### Right-to-left
+
+Set `dir="rtl"` on the root to align the menu and apply direction-aware keyboard behavior.
+
+<ComponentPreview name="navigation-menu-rtl" />
+
+## Accessibility
+
+Navigation Menu uses Radix UI Navigation Menu for navigation semantics, focus management, pointer interactions, keyboard navigation, and directionality.
+
+- Provide a useful accessible name with `aria-label` or `aria-labelledby`.
+- Use `NavigationMenuTrigger` only for expandable panels; use `NavigationMenuLink` for destinations.
+- Arrow keys move among menu items and open panels according to the configured activation mode. `Escape` closes an active panel and returns focus to its trigger.
+- Keep link text descriptive. For custom routing links, compose `NavigationMenuLink` with `asChild`.
+- Set `dir="rtl"` for right-to-left layouts; the primitive uses it for orientation-aware interaction.
+
+## API reference
+
+All parts forward their primitive attributes, ARIA props, event handlers, and refs. The root renders its own viewport, so do not add a separate `NavigationMenuViewport`.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "NavigationMenu",
+      type: "NavigationMenuProps",
+      description:
+        "Root navigation landmark; supports controlled value, defaultValue, onValueChange, dir, orientation, delayDuration, skipDelayDuration, and activationMode.",
+    },
+    {
+      name: "NavigationMenuList",
+      type: "NavigationMenuListProps",
+      description: "Semantic list containing navigation items.",
+    },
+    {
+      name: "NavigationMenuItem",
+      type: "NavigationMenuItemProps",
+      description: "Groups one trigger and its content, or a direct link.",
+    },
+    {
+      name: "NavigationMenuTrigger",
+      type: "NavigationMenuTriggerProps",
+      description: "Button that opens its associated content panel.",
+    },
+    {
+      name: "NavigationMenuContent",
+      type: "NavigationMenuContentProps",
+      description: "Panel displayed in the root's internal viewport.",
+    },
+    {
+      name: "NavigationMenuLink",
+      type: "NavigationMenuLinkProps",
+      description:
+        "Navigation destination; supports the primitive's active state and asChild composition.",
+    },
+    {
+      name: "NavigationMenuIndicator",
+      type: "NavigationMenuIndicatorProps",
+      description:
+        "Optional visual indicator positioned for the active navigation item.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Breadcrumb](/components/breadcrumb) for showing a page's location in a hierarchy.
+- [Menubar](/components/menubar) for persistent desktop-style application commands.
+- [Dropdown Menu](/components/dropdown-menu) for compact contextual actions.

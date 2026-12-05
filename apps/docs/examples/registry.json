@@ -1379,6 +1379,69 @@
     "language": "tsx"
   },
   {
+    "id": "menubar-basic",
+    "sourceFile": "examples/menubar/menubar-basic.tsx",
+    "exportName": "MenubarBasic",
+    "title": "Basic menubar",
+    "language": "tsx"
+  },
+  {
+    "id": "menubar-checkbox",
+    "sourceFile": "examples/menubar/menubar-checkbox.tsx",
+    "exportName": "MenubarCheckbox",
+    "title": "Checkbox items",
+    "language": "tsx"
+  },
+  {
+    "id": "menubar-radio",
+    "sourceFile": "examples/menubar/menubar-radio.tsx",
+    "exportName": "MenubarRadio",
+    "title": "Radio items",
+    "language": "tsx"
+  },
+  {
+    "id": "menubar-submenu",
+    "sourceFile": "examples/menubar/menubar-submenu.tsx",
+    "exportName": "MenubarSubmenu",
+    "title": "Nested submenu",
+    "language": "tsx"
+  },
+  {
+    "id": "menubar-with-icons",
+    "sourceFile": "examples/menubar/menubar-with-icons.tsx",
+    "exportName": "MenubarWithIcons",
+    "title": "Menubar with icons",
+    "language": "tsx"
+  },
+  {
+    "id": "menubar-rtl",
+    "sourceFile": "examples/menubar/menubar-rtl.tsx",
+    "exportName": "MenubarRtl",
+    "title": "Right-to-left menubar",
+    "language": "tsx"
+  },
+  {
+    "id": "navigation-menu-basic",
+    "sourceFile": "examples/navigation-menu/navigation-menu-basic.tsx",
+    "exportName": "NavigationMenuBasic",
+    "title": "Basic navigation menu",
+    "language": "tsx"
+  },
+  {
+    "id": "navigation-menu-link",
+    "sourceFile": "examples/navigation-menu/navigation-menu-link.tsx",
+    "exportName": "NavigationMenuLinkComposition",
+    "title": "Navigation links",
+    "language": "tsx"
+  },
+  {
+    "id": "navigation-menu-rtl",
+    "sourceFile": "examples/navigation-menu/navigation-menu-rtl.tsx",
+    "exportName": "NavigationMenuRtl",
+    "title": "Right-to-left navigation",
+    "language": "tsx"
+  },
+  {
     "id": "empty-basic",
     "sourceFile": "examples/empty/empty-basic.tsx",
     "exportName": "EmptyBasic",

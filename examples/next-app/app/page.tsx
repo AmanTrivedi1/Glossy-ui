@@ -21,6 +21,8 @@ import { ItemDemo } from "./item-demo";
 import { KbdDemo } from "./kbd-demo";
 import { LabelDemo } from "./label-demo";
 import { MarkerDemo } from "./marker-demo";
+import { MenubarDemo } from "./menubar-demo";
+import { NavigationMenuDemo } from "./navigation-menu-demo";
 import { PaginationDemo } from "./pagination-demo";
 import { PopoverDemo } from "./popover-demo";
 import { SidebarDemo } from "./sidebar-demo";
@@ -66,6 +68,8 @@ export default function Home() {
         <KbdDemo />
         <LabelDemo />
         <MarkerDemo />
+        <MenubarDemo />
+        <NavigationMenuDemo />
         <DropdownMenuDemo />
         <ContextMenuDemo />
         <CollapsibleDemo />
