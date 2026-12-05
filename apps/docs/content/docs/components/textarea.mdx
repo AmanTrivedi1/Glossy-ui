@@ -1,0 +1,91 @@
+---
+title: Textarea
+description: A styled native control for multi-line text entry.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Textarea
+</div>
+
+# Textarea
+
+Textarea wraps the native HTML `<textarea>` with Glossy UI field styling. It preserves native editing, validation, form submission, and resizing behavior.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+For local development in this monorepo, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="textarea-import.tsx"
+import { Textarea } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Use the native `rows`, `name`, `placeholder`, and other textarea attributes as needed. Provide an accessible name with a visible label or `aria-label`.
+
+<ComponentPreview name="textarea-basic" />
+
+## Examples and variants
+
+### Field
+
+Compose Textarea with Field and FieldLabel for an associated visible label and description.
+
+<ComponentPreview name="textarea-field" />
+
+### Disabled
+
+Use the native `disabled` attribute to prevent editing and exclude the value from form submission.
+
+<ComponentPreview name="textarea-disabled" />
+
+### Invalid
+
+Set `aria-invalid` when validation fails and connect the error and help text with `aria-describedby`. Validation state remains the application's responsibility.
+
+<ComponentPreview name="textarea-invalid" />
+
+### Button
+
+Pair a labeled Textarea with a Button inside a form when the text is submitted as an action.
+
+<ComponentPreview name="textarea-button" />
+
+### Right-to-left
+
+Textarea inherits direction from its surrounding `dir` attribute.
+
+<ComponentPreview name="textarea-rtl" />
+
+## Accessibility
+
+- Always provide a visible label or an accessible name with `aria-label` or `aria-labelledby`.
+- Use `aria-describedby` to associate descriptions and validation errors.
+- Native keyboard editing, selection, form, disabled, read-only, and constraint-validation behavior is preserved.
+- The control can be resized vertically. Set `resize-none` or another resize utility with `className` when the layout requires it.
+
+## API reference
+
+Textarea forwards native `textarea` attributes, event handlers, and refs.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Textarea",
+      type: "TextareaProps",
+      defaultValue: "min-height=6rem, resize-y",
+      description:
+        "Native multi-line text control with Glossy UI surface and focus styles. Native rows, name, value, disabled, required, readOnly, ARIA, and className props are forwarded.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Input](/components/input) for single-line and native input controls.
+- [Input Group](/components/input-group) for a textarea with related addons or actions.
+- [Field](/components/field) for labels, descriptions, and validation messages.

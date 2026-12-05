@@ -497,6 +497,16 @@ export type {
   InputGroupTextProps,
   InputGroupTextareaProps,
 } from "./components/input-group/index.js";
+export { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/tabs/index.js";
+export type {
+  TabsContentProps,
+  TabsListProps,
+  TabsListVariant,
+  TabsProps,
+  TabsTriggerProps,
+} from "./components/tabs/index.js";
+export { Textarea } from "./components/textarea/index.js";
+export type { TextareaProps } from "./components/textarea/index.js";
 export { InputOTP } from "./components/input-otp/index.js";
 export type { InputOTPProps } from "./components/input-otp/index.js";
 export { Separator } from "./components/separator/index.js";

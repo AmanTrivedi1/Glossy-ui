@@ -2336,5 +2336,89 @@
     "exportName": "SpinnerRtl",
     "title": "Right-to-left Spinner",
     "language": "tsx"
+  },
+  {
+    "id": "tabs-basic",
+    "sourceFile": "examples/tabs/tabs-basic.tsx",
+    "exportName": "TabsBasic",
+    "title": "Basic Tabs",
+    "language": "tsx"
+  },
+  {
+    "id": "tabs-line",
+    "sourceFile": "examples/tabs/tabs-line.tsx",
+    "exportName": "TabsLine",
+    "title": "Line variant",
+    "language": "tsx"
+  },
+  {
+    "id": "tabs-vertical",
+    "sourceFile": "examples/tabs/tabs-vertical.tsx",
+    "exportName": "TabsVertical",
+    "title": "Vertical Tabs",
+    "language": "tsx"
+  },
+  {
+    "id": "tabs-disabled",
+    "sourceFile": "examples/tabs/tabs-disabled.tsx",
+    "exportName": "TabsDisabled",
+    "title": "Disabled tab",
+    "language": "tsx"
+  },
+  {
+    "id": "tabs-icons",
+    "sourceFile": "examples/tabs/tabs-icons.tsx",
+    "exportName": "TabsIcons",
+    "title": "Tabs with icons",
+    "language": "tsx"
+  },
+  {
+    "id": "tabs-rtl",
+    "sourceFile": "examples/tabs/tabs-rtl.tsx",
+    "exportName": "TabsRtl",
+    "title": "Right-to-left Tabs",
+    "language": "tsx"
+  },
+  {
+    "id": "textarea-basic",
+    "sourceFile": "examples/textarea/textarea-basic.tsx",
+    "exportName": "TextareaBasic",
+    "title": "Basic Textarea",
+    "language": "tsx"
+  },
+  {
+    "id": "textarea-field",
+    "sourceFile": "examples/textarea/textarea-field.tsx",
+    "exportName": "TextareaField",
+    "title": "Field composition",
+    "language": "tsx"
+  },
+  {
+    "id": "textarea-disabled",
+    "sourceFile": "examples/textarea/textarea-disabled.tsx",
+    "exportName": "TextareaDisabled",
+    "title": "Disabled Textarea",
+    "language": "tsx"
+  },
+  {
+    "id": "textarea-invalid",
+    "sourceFile": "examples/textarea/textarea-invalid.tsx",
+    "exportName": "TextareaInvalid",
+    "title": "Invalid Textarea",
+    "language": "tsx"
+  },
+  {
+    "id": "textarea-button",
+    "sourceFile": "examples/textarea/textarea-button.tsx",
+    "exportName": "TextareaButton",
+    "title": "Textarea with Button",
+    "language": "tsx"
+  },
+  {
+    "id": "textarea-rtl",
+    "sourceFile": "examples/textarea/textarea-rtl.tsx",
+    "exportName": "TextareaRtl",
+    "title": "Right-to-left Textarea",
+    "language": "tsx"
   }
 ]

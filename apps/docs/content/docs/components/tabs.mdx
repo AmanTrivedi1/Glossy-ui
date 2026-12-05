@@ -1,0 +1,120 @@
+---
+title: Tabs
+description: A keyboard-accessible set of switchable content panels.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Tabs
+</div>
+
+# Tabs
+
+Tabs organize related content into panels that share the same page area. Use them when users may switch between a small number of peer sections without navigating away.
+
+## Installation
+
+Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+
+For local development in this monorepo, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="tabs-import.tsx"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Set a `defaultValue` for uncontrolled Tabs. Each trigger value must match the value of its corresponding content panel.
+
+<ComponentPreview name="tabs-basic" />
+
+## Composition
+
+`Tabs` provides the selected value and orientation. Place `TabsTrigger` elements inside `TabsList`, then pair each trigger value with a `TabsContent`.
+
+## Examples and variants
+
+### Line
+
+Set `variant="line"` on `TabsList` for an underline-style active tab.
+
+<ComponentPreview name="tabs-line" />
+
+### Vertical
+
+Set `orientation="vertical"` on `Tabs`. Arrow-key navigation follows the orientation.
+
+<ComponentPreview name="tabs-vertical" />
+
+### Disabled
+
+Set `disabled` on an individual trigger to keep it out of keyboard navigation and prevent activation.
+
+<ComponentPreview name="tabs-disabled" />
+
+### Icons
+
+Icons can accompany trigger labels. Keep the text label so the tab remains understandable to assistive technology.
+
+<ComponentPreview name="tabs-icons" />
+
+### Right-to-left
+
+Pass `dir="rtl"` to Tabs to enable direction-aware focus movement.
+
+<ComponentPreview name="tabs-rtl" />
+
+## Accessibility
+
+- Radix supplies `tablist`, `tab`, and `tabpanel` semantics and their relationships.
+- Tabs supports automatic activation by default: arrow keys move focus and activate enabled tabs. `Enter` and `Space` also activate a focused tab.
+- Use a concise accessible name on `TabsList`, such as `aria-label`, when the purpose is not otherwise clear.
+- `orientation` and `dir` configure keyboard movement for horizontal, vertical, and RTL layouts.
+- `activationMode="manual"` keeps the selected panel unchanged while arrow keys move focus; Enter or Space activates the focused tab.
+
+## API reference
+
+The root, list, trigger, and content forward supported Radix props, native attributes, event handlers, and refs.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Tabs",
+      type: "TabsProps",
+      defaultValue: "orientation=horizontal, activationMode=automatic",
+      description:
+        "Root state provider and layout; supports value, defaultValue, onValueChange, orientation, activationMode, dir, and native div props.",
+    },
+    {
+      name: "TabsList",
+      type: "TabsListProps",
+      defaultValue: "variant=default",
+      description:
+        "Accessible tablist container. The line variant adds an underline treatment.",
+    },
+    {
+      name: "TabsTrigger",
+      type: "TabsTriggerProps",
+      description:
+        "Tab button. Its required value selects the matching TabsContent; disabled prevents focus and activation.",
+    },
+    {
+      name: "TabsContent",
+      type: "TabsContentProps",
+      description:
+        "Panel associated with a trigger by its value; inactive panels are hidden by Radix.",
+    },
+    {
+      name: "TabsList.variant",
+      type: '"default" | "line"',
+      defaultValue: '"default"',
+      description: "Visual treatment applied to the list and its triggers.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Radio Group](/components/radio-group) when the options represent one form value rather than alternate content.
+- [Select](/components/select) when choices should be presented in a compact menu.
