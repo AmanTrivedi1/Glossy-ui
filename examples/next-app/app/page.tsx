@@ -17,6 +17,8 @@ import { DropdownMenuDemo } from "./dropdown-menu-demo";
 import { ContextMenuDemo } from "./context-menu-demo";
 import { InputGroupDemo } from "./input-group-demo";
 import { InputOTPDemo } from "./input-otp-demo";
+import { ItemDemo } from "./item-demo";
+import { KbdDemo } from "./kbd-demo";
 import { PaginationDemo } from "./pagination-demo";
 import { PopoverDemo } from "./popover-demo";
 import { SidebarDemo } from "./sidebar-demo";
@@ -58,6 +60,8 @@ export default function Home() {
         <PopoverDemo />
         <InputGroupDemo />
         <InputOTPDemo />
+        <ItemDemo />
+        <KbdDemo />
         <DropdownMenuDemo />
         <ContextMenuDemo />
         <CollapsibleDemo />

@@ -59,6 +59,38 @@ export type {
   BreadcrumbSeparatorProps,
 } from "./components/breadcrumb/index.js";
 export {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemFooter,
+  ItemGroup,
+  ItemHeader,
+  ItemMedia,
+  ItemSeparator,
+  ItemTitle,
+} from "./components/item/index.js";
+export type {
+  ItemActionsProps,
+  ItemContentProps,
+  ItemDescriptionProps,
+  ItemFooterProps,
+  ItemGroupProps,
+  ItemHeaderProps,
+  ItemMediaProps,
+  ItemMediaVariant,
+  ItemProps,
+  ItemSeparatorProps,
+  ItemSize,
+  ItemTitleProps,
+  ItemVariant,
+} from "./components/item/index.js";
+export { Kbd, KbdGroup } from "./components/kbd/index.js";
+export type {
+  KbdGroupProps,
+  KbdProps,
+} from "./components/kbd/index.js";
+export {
   Carousel,
   CarouselContent,
   CarouselItem,

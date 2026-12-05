@@ -1176,6 +1176,125 @@
     "language": "tsx"
   },
   {
+    "id": "item-basic",
+    "sourceFile": "examples/item/item-basic.tsx",
+    "exportName": "ItemBasic",
+    "title": "Basic Item",
+    "language": "tsx"
+  },
+  {
+    "id": "item-variants",
+    "sourceFile": "examples/item/item-variants.tsx",
+    "exportName": "ItemVariants",
+    "title": "Item variants",
+    "language": "tsx"
+  },
+  {
+    "id": "item-sizes",
+    "sourceFile": "examples/item/item-sizes.tsx",
+    "exportName": "ItemSizes",
+    "title": "Item sizes",
+    "language": "tsx"
+  },
+  {
+    "id": "item-icon",
+    "sourceFile": "examples/item/item-icon.tsx",
+    "exportName": "ItemIcon",
+    "title": "Item with icon",
+    "language": "tsx"
+  },
+  {
+    "id": "item-avatar",
+    "sourceFile": "examples/item/item-avatar.tsx",
+    "exportName": "ItemAvatar",
+    "title": "Item with avatar",
+    "language": "tsx"
+  },
+  {
+    "id": "item-image",
+    "sourceFile": "examples/item/item-image.tsx",
+    "exportName": "ItemImage",
+    "title": "Item with image",
+    "language": "tsx"
+  },
+  {
+    "id": "item-group",
+    "sourceFile": "examples/item/item-group.tsx",
+    "exportName": "ItemGroupExample",
+    "title": "Grouped items",
+    "language": "tsx"
+  },
+  {
+    "id": "item-header",
+    "sourceFile": "examples/item/item-header.tsx",
+    "exportName": "ItemHeaderExample",
+    "title": "Item with header",
+    "language": "tsx"
+  },
+  {
+    "id": "item-link",
+    "sourceFile": "examples/item/item-link.tsx",
+    "exportName": "ItemLink",
+    "title": "Link items",
+    "language": "tsx"
+  },
+  {
+    "id": "item-dropdown",
+    "sourceFile": "examples/item/item-dropdown.tsx",
+    "exportName": "ItemDropdown",
+    "title": "Item with dropdown actions",
+    "language": "tsx"
+  },
+  {
+    "id": "item-rtl",
+    "sourceFile": "examples/item/item-rtl.tsx",
+    "exportName": "ItemRtl",
+    "title": "Right-to-left items",
+    "language": "tsx"
+  },
+  {
+    "id": "kbd-basic",
+    "sourceFile": "examples/kbd/kbd-basic.tsx",
+    "exportName": "KbdBasic",
+    "title": "Basic keyboard key",
+    "language": "tsx"
+  },
+  {
+    "id": "kbd-group",
+    "sourceFile": "examples/kbd/kbd-group.tsx",
+    "exportName": "KbdGroupExample",
+    "title": "Keyboard shortcut groups",
+    "language": "tsx"
+  },
+  {
+    "id": "kbd-button",
+    "sourceFile": "examples/kbd/kbd-button.tsx",
+    "exportName": "KbdButton",
+    "title": "Kbd inside a Button",
+    "language": "tsx"
+  },
+  {
+    "id": "kbd-tooltip",
+    "sourceFile": "examples/kbd/kbd-tooltip.tsx",
+    "exportName": "KbdTooltip",
+    "title": "Kbd inside a Tooltip",
+    "language": "tsx"
+  },
+  {
+    "id": "kbd-input-group",
+    "sourceFile": "examples/kbd/kbd-input-group.tsx",
+    "exportName": "KbdInputGroup",
+    "title": "Kbd inside an Input Group",
+    "language": "tsx"
+  },
+  {
+    "id": "kbd-rtl",
+    "sourceFile": "examples/kbd/kbd-rtl.tsx",
+    "exportName": "KbdRtl",
+    "title": "Right-to-left Kbd",
+    "language": "tsx"
+  },
+  {
     "id": "empty-basic",
     "sourceFile": "examples/empty/empty-basic.tsx",
     "exportName": "EmptyBasic",

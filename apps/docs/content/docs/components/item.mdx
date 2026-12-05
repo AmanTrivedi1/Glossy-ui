@@ -1,0 +1,193 @@
+---
+title: Item
+description: A composable layout for media, content, and actions.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Item
+</div>
+
+# Item
+
+Item is a flexible presentation row for a title, description, media, and optional actions. Compose its parts to create settings rows, resource links, team lists, or similar content. Use [Field](/components/field) for form controls and their labels and validation.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="item-import.tsx"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Combine media, content, and an optional action. Each part forwards native attributes and can be reused independently for custom layouts.
+
+<ComponentPreview name="item-basic" />
+
+## Examples and variants
+
+These eleven examples cover the reference's Basic, Variant, Size, Icon, Avatar, Image, Group, Header, Link, Dropdown, and RTL scenarios.
+
+### Variants
+
+Choose the transparent `default`, bordered `outline`, or raised-surface `muted` variant.
+
+<ComponentPreview name="item-variants" />
+
+### Sizes
+
+Use `default`, `sm`, or `xs` to tune spacing for the surrounding layout.
+
+<ComponentPreview name="item-sizes" />
+
+### Icon media
+
+Set `ItemMedia` to `variant="icon"` for compact iconography.
+
+<ComponentPreview name="item-icon" />
+
+### Avatar media
+
+Use `variant="avatar"` with the existing Avatar component or another image/fallback composition.
+
+<ComponentPreview name="item-avatar" />
+
+### Image media
+
+Set `variant="image"` to size a thumbnail alongside the item content.
+
+<ComponentPreview name="item-image" />
+
+### Groups
+
+`ItemGroup` arranges related items vertically. Add `ItemSeparator` between items when a visible divider helps scanning.
+
+<ComponentPreview name="item-group" />
+
+### Header and footer
+
+Use `ItemHeader` for a full-width eyebrow or status row and `ItemFooter` for supporting metadata below the main content.
+
+<ComponentPreview name="item-header" />
+
+### Link
+
+Set `asChild` to compose Item's layout and focus styles onto an anchor.
+
+<ComponentPreview name="item-link" />
+
+### Dropdown actions
+
+Place an existing menu trigger inside `ItemActions`; give icon-only controls an accessible name.
+
+<ComponentPreview name="item-dropdown" />
+
+### Right-to-left
+
+The layout uses logical text alignment and follows the surrounding `dir` attribute.
+
+<ComponentPreview name="item-rtl" />
+
+## Composition
+
+- `Item` is the root layout. Its `variant` and `size` control surface and density.
+- `ItemMedia` displays a generic slot, icon, avatar, or image.
+- `ItemContent` flexes to fill the available space and commonly contains `ItemTitle` and `ItemDescription`.
+- `ItemActions` groups trailing controls.
+- `ItemHeader` and `ItemFooter` provide full-width regions before or after the main row.
+- `ItemGroup` and `ItemSeparator` organize related items visually.
+
+The components do not impose list semantics. When the content is a semantic list, compose items inside native `<ul>`/`<li>` elements or provide appropriate roles and labels.
+
+## Accessibility
+
+Item is presentational by default. `Item` with `asChild` forwards its styling and focus-visible feedback to the single child element, preserving native anchor or button semantics. Use a meaningful link name, label icon-only actions, and do not nest interactive controls inside a linked Item. `ItemSeparator` is decorative and hidden from assistive technology.
+
+## API reference
+
+Each part forwards the supported native attributes, `className`, and ref for its rendered element.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Item",
+      type: "ItemProps",
+      defaultValue: 'variant="default", size="default", asChild=false',
+      description:
+        "Root flex layout. Supports default, outline, and muted variants; default, sm, and xs sizes; and asChild composition for a single child element.",
+    },
+    {
+      name: "ItemGroup",
+      type: "ItemGroupProps",
+      description: "Vertical visual grouping for related items.",
+    },
+    {
+      name: "ItemSeparator",
+      type: "ItemSeparatorProps",
+      description:
+        "Decorative horizontal divider between items; hidden from assistive technology.",
+    },
+    {
+      name: "ItemMedia",
+      type: "ItemMediaProps",
+      defaultValue: 'variant="default"',
+      description:
+        "Media area supporting default, icon, avatar, and image variants.",
+    },
+    {
+      name: "ItemContent",
+      type: "ItemContentProps",
+      description: "Flexible content wrapper for title and description.",
+    },
+    {
+      name: "ItemTitle / ItemDescription",
+      type: "ItemTitleProps / ItemDescriptionProps",
+      description:
+        "Text parts rendered as paragraphs; choose heading levels or labels separately when semantic structure requires them.",
+    },
+    {
+      name: "ItemActions",
+      type: "ItemActionsProps",
+      description: "Trailing area for buttons, menus, or other controls.",
+    },
+    {
+      name: "ItemHeader / ItemFooter",
+      type: "ItemHeaderProps / ItemFooterProps",
+      description: "Full-width regions for supplemental content.",
+    },
+    {
+      name: "Item.variant",
+      type: '"default" | "outline" | "muted"',
+      defaultValue: '"default"',
+      description: "Selects the Item surface treatment.",
+    },
+    {
+      name: "Item.size",
+      type: '"default" | "sm" | "xs"',
+      defaultValue: '"default"',
+      description: "Controls Item spacing and density.",
+    },
+    {
+      name: "ItemMedia.variant",
+      type: '"default" | "icon" | "avatar" | "image"',
+      defaultValue: '"default"',
+      description: "Selects the media frame sizing and shape.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Field](/components/field) for labeled form controls and validation.
+- [Attachment](/components/attachment) for files with upload states and actions.
+- [Card](/components/card) for larger, standalone content surfaces.

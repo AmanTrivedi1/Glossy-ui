@@ -1,0 +1,93 @@
+---
+title: Kbd
+description: Display keyboard keys and shortcut sequences.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Kbd
+</div>
+
+# Kbd
+
+Use `Kbd` to visually represent a key or key combination in instructions, buttons, tooltips, and search fields. It is presentational; it does not register or handle keyboard shortcuts.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="kbd-import.tsx"
+import { Kbd, KbdGroup } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Render a single `Kbd` for a key or place multiple keycaps in a `KbdGroup` to describe a shortcut.
+
+<ComponentPreview name="kbd-basic" />
+
+## Examples
+
+### Group
+
+Group the keys in a shortcut and provide a text label so the shortcut’s purpose is clear.
+
+<ComponentPreview name="kbd-group" />
+
+### Button
+
+Place a visual shortcut hint inside a Button. Hide the hint from assistive technology when the button’s accessible name already describes the action.
+
+<ComponentPreview name="kbd-button" />
+
+### Tooltip
+
+Use Kbd inside a Tooltip to show the shortcut when users request more context.
+
+<ComponentPreview name="kbd-tooltip" />
+
+### Input Group
+
+Place a keyboard hint in an Input Group addon without changing the input’s native behavior.
+
+<ComponentPreview name="kbd-input-group" />
+
+### Right-to-left
+
+Kbd and KbdGroup follow the surrounding text direction.
+
+<ComponentPreview name="kbd-rtl" />
+
+## Accessibility
+
+`Kbd` renders the native `<kbd>` element and forwards its attributes. It only displays key names; it does not implement shortcut listeners, platform detection, or key remapping. Use readable labels such as `Ctrl` and `Esc` where appropriate. Decorative shortcut hints inside controls can use `aria-hidden="true"`; for standalone shortcuts, label the surrounding instruction or group when the purpose would otherwise be unclear.
+
+`KbdGroup` is an inline `<span>` wrapper. It does not impose a role or accessible name; pass `role="group"` and an `aria-label` when the grouping needs an explicit accessible name.
+
+## API reference
+
+Both components forward native attributes, `className`, and refs for their rendered elements.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Kbd",
+      type: "KbdProps",
+      description:
+        'Renders a styled native <kbd> element for a key name or key symbol. Accepts standard kbd attributes.',
+    },
+    {
+      name: "KbdGroup",
+      type: "KbdGroupProps",
+      description:
+        "Renders an inline span that groups multiple keys or shortcut parts. Accepts standard span attributes.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Button](/components/button) for actionable controls with a shortcut hint.
+- [Tooltip](/components/tooltip) for supplemental shortcut information.
+- [Input Group](/components/input-group) for keyboard hints adjacent to an input.

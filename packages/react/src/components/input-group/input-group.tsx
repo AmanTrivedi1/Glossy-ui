@@ -52,7 +52,7 @@ export const InputGroupAddon = forwardRef<
     <div
       {...props}
       ref={ref}
-      className={joinClasses("glossy-input-group-addon", className)}
+      className={joinClasses("glossy-input-group-addon pl-glossy-2", className)}
       data-position={position}
       data-slot="input-group-addon"
     />
