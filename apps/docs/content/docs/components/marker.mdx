@@ -1,0 +1,111 @@
+---
+title: Marker
+description: An inline status, note, bordered row, or labeled separator.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Marker
+</div>
+
+# Marker
+
+`Marker` composes a short system note, activity update, status, or labeled divider. Use `MarkerIcon` for decorative iconography and `MarkerContent` for the text. The root is presentational by default and supports native `div` attributes.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="marker-import.tsx"
+import { Marker, MarkerContent, MarkerIcon } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Use the default marker for concise updates in an activity or conversation thread.
+
+<ComponentPreview name="marker-basic" />
+
+## Examples
+
+### Variants
+
+Choose `default` for inline notes, `border` for a row boundary, or `separator` for a labeled divider.
+
+<ComponentPreview name="marker-variants" />
+
+### Status
+
+For progress messages that should be announced when rendered, set `role="status"`. Icons inside `MarkerIcon` are decorative.
+
+<ComponentPreview name="marker-status" />
+
+### Streaming text
+
+The reference pairs Marker with a separate shimmer utility, which Glossy UI does not currently provide. This example uses Tailwind's built-in pulse animation as a simple streaming-text treatment.
+
+<ComponentPreview name="marker-shimmer" />
+
+### Labeled separator
+
+Use the `separator` variant for dates or section labels. Its decorative lines do not add separator semantics to the text.
+
+<ComponentPreview name="marker-separator" />
+
+### Bordered row
+
+Use the `border` variant to visually divide activity rows while keeping the default marker semantics.
+
+<ComponentPreview name="marker-border" />
+
+### With icons
+
+Use `MarkerIcon` to pair a decorative icon with meaningful visible text.
+
+<ComponentPreview name="marker-with-icon" />
+
+### Links and buttons
+
+Set `asChild` to compose Marker styling onto a native link or button. The example's button updates its status message when activated.
+
+<ComponentPreview name="marker-links-buttons" />
+
+## Accessibility
+
+- Marker is presentational by default. Choose a semantic role based on its purpose; use `role="status"` for in-progress updates that should be announced.
+- `MarkerIcon` is always hidden from assistive technology. Include meaningful visible text in `MarkerContent`, or give the root an accessible name when the marker is intentionally icon-only.
+- A labeled `separator` variant is ordinary text with decorative divider lines. Do not assign `role="separator"` to it.
+- For interactive markers, use `asChild` with a native `<a>` or `<button>` so keyboard and browser semantics are preserved.
+
+## API reference
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Marker",
+      type: "MarkerProps",
+      defaultValue: 'variant="default", asChild=false',
+      description:
+        'Presentational root that forwards native div attributes, role, className, and ref. Supports "default", "border", and "separator" variants; asChild composes onto one child element.',
+    },
+    {
+      name: "MarkerIcon",
+      type: "MarkerIconProps",
+      description:
+        "Decorative span slot. Always renders aria-hidden=true and forwards other native span attributes, className, and ref.",
+    },
+    {
+      name: "MarkerContent",
+      type: "MarkerContentProps",
+      description:
+        "Text content span. Forwards native span attributes, className, and ref.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Item](/components/item) for richer structured rows and content.
+- [Badge](/components/badge) for compact categorical labels.
+- [Separator](/components/separator) for an unlabeled semantic divider.

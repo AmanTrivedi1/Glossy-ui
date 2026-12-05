@@ -90,6 +90,19 @@ export type {
   KbdGroupProps,
   KbdProps,
 } from "./components/kbd/index.js";
+export { Label } from "./components/label/index.js";
+export type { LabelProps } from "./components/label/index.js";
+export {
+  Marker,
+  MarkerContent,
+  MarkerIcon,
+} from "./components/marker/index.js";
+export type {
+  MarkerContentProps,
+  MarkerIconProps,
+  MarkerProps,
+  MarkerVariant,
+} from "./components/marker/index.js";
 export {
   Carousel,
   CarouselContent,

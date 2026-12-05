@@ -1295,6 +1295,90 @@
     "language": "tsx"
   },
   {
+    "id": "label-basic",
+    "sourceFile": "examples/label/label-basic.tsx",
+    "exportName": "LabelBasic",
+    "title": "Basic Label",
+    "language": "tsx"
+  },
+  {
+    "id": "label-in-field",
+    "sourceFile": "examples/label/label-in-field.tsx",
+    "exportName": "LabelInField",
+    "title": "Label in a Field",
+    "language": "tsx"
+  },
+  {
+    "id": "label-payment-form",
+    "sourceFile": "examples/label/label-payment-form.tsx",
+    "exportName": "LabelPaymentForm",
+    "title": "Payment form",
+    "language": "tsx"
+  },
+  {
+    "id": "label-rtl",
+    "sourceFile": "examples/label/label-rtl.tsx",
+    "exportName": "LabelRtl",
+    "title": "Right-to-left Label",
+    "language": "tsx"
+  },
+  {
+    "id": "marker-basic",
+    "sourceFile": "examples/marker/marker-basic.tsx",
+    "exportName": "MarkerBasic",
+    "title": "Basic marker",
+    "language": "tsx"
+  },
+  {
+    "id": "marker-variants",
+    "sourceFile": "examples/marker/marker-variants.tsx",
+    "exportName": "MarkerVariants",
+    "title": "Marker variants",
+    "language": "tsx"
+  },
+  {
+    "id": "marker-status",
+    "sourceFile": "examples/marker/marker-status.tsx",
+    "exportName": "MarkerStatus",
+    "title": "Status marker",
+    "language": "tsx"
+  },
+  {
+    "id": "marker-shimmer",
+    "sourceFile": "examples/marker/marker-shimmer.tsx",
+    "exportName": "MarkerShimmer",
+    "title": "Streaming marker",
+    "language": "tsx"
+  },
+  {
+    "id": "marker-separator",
+    "sourceFile": "examples/marker/marker-separator.tsx",
+    "exportName": "MarkerSeparator",
+    "title": "Labeled separator",
+    "language": "tsx"
+  },
+  {
+    "id": "marker-border",
+    "sourceFile": "examples/marker/marker-border.tsx",
+    "exportName": "MarkerBorder",
+    "title": "Bordered marker",
+    "language": "tsx"
+  },
+  {
+    "id": "marker-with-icon",
+    "sourceFile": "examples/marker/marker-with-icon.tsx",
+    "exportName": "MarkerWithIcon",
+    "title": "Markers with icons",
+    "language": "tsx"
+  },
+  {
+    "id": "marker-links-buttons",
+    "sourceFile": "examples/marker/marker-links-buttons.tsx",
+    "exportName": "MarkerLinksButtons",
+    "title": "Links and buttons",
+    "language": "tsx"
+  },
+  {
     "id": "empty-basic",
     "sourceFile": "examples/empty/empty-basic.tsx",
     "exportName": "EmptyBasic",

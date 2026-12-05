@@ -1,0 +1,76 @@
+---
+title: Label
+description: A styled native label associated with a form control.
+---
+
+<div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
+  Components / Label
+</div>
+
+# Label
+
+`Label` renders a native `<label>` for naming a form control. For complete form fields, prefer [Field](/components/field), which includes `FieldLabel`, description, and error parts.
+
+## Installation
+
+The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+
+## Import
+
+```tsx title="label-import.tsx"
+import { Label } from "@glossy-ui/react";
+```
+
+## Basic usage
+
+Connect the label to its control with matching `htmlFor` and `id` values. Clicking the label activates its associated control.
+
+<ComponentPreview name="label-basic" />
+
+## Examples
+
+### Label in a Field
+
+Use `FieldLabel` when you need the full Field family's validation and disabled-state styling. A standalone `Label` can also be composed with `Field` for simpler forms.
+
+<ComponentPreview name="label-in-field" />
+
+### Payment form
+
+Build a larger form from existing Field, Input, Checkbox, and Button components. Each control has an explicit visible label.
+
+<ComponentPreview name="label-payment-form" />
+
+### Right-to-left
+
+Set `dir="rtl"` on the surrounding form or layout; the native label follows the text direction.
+
+<ComponentPreview name="label-rtl" />
+
+## Accessibility
+
+- Use `htmlFor` to reference the control's `id`, or nest a labelable control inside the label.
+- A label's text supplies the control's accessible name; placeholder text is not a replacement.
+- Do not use a label to name non-labelable elements such as buttons.
+- For form descriptions, validation, and error associations, compose [Field](/components/field) and connect IDs with `aria-describedby`.
+
+## API reference
+
+`Label` forwards native label attributes, `className`, and its `HTMLLabelElement` ref.
+
+<ComponentApiReference
+  rows={[
+    {
+      name: "Label",
+      type: "LabelProps",
+      description:
+        "Styled native label. Supports htmlFor, id, children, native label event/ARIA attributes, className, and ref.",
+    },
+  ]}
+/>
+
+## Related components
+
+- [Field](/components/field) for labels, descriptions, errors, and layout.
+- [Checkbox](/components/checkbox) for a labeled boolean control.
+- [Input](/components/input) for text and form controls.
