@@ -1,0 +1,21 @@
+{
+  "$schema": "http://127.0.0.1:4173/config.schema.json",
+  "schemaVersion": 1,
+  "style": "default",
+  "registry": "http://127.0.0.1:4173/",
+  "tailwind": {
+    "css": "app/globals.css",
+    "theme": "styles/glossy-ui"
+  },
+  "aliases": {
+    "components": "@/components",
+    "ui": "@/components/ui",
+    "utils": "@/lib/utils"
+  },
+  "registries": {
+    "@glossy": "http://127.0.0.1:4173/{name}.json"
+  },
+  "paths": {
+    "ui": "components/ui"
+  }
+}

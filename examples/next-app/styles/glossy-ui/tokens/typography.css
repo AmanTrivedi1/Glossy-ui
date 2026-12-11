@@ -1,0 +1,21 @@
+:root {
+  --glossy-font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  --glossy-type-xs: 0.75rem;
+  --glossy-leading-xs: 1rem;
+  --glossy-type-sm: 0.875rem;
+  --glossy-leading-sm: 1.25rem;
+  --glossy-type-base: 1rem;
+  --glossy-leading-base: 1.5rem;
+  --glossy-type-lg: 1.125rem;
+  --glossy-leading-lg: 1.75rem;
+  --glossy-type-xl: 1.25rem;
+  --glossy-leading-xl: 1.75rem;
+  --glossy-type-2xl: 1.5rem;
+  --glossy-leading-2xl: 2rem;
+  --glossy-type-3xl: 1.875rem;
+  --glossy-leading-3xl: 2.25rem;
+  --glossy-weight-normal: 400;
+  --glossy-weight-medium: 500;
+  --glossy-weight-semibold: 600;
+}

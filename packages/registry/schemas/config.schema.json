@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glossy-ui.com/schema/config.json",
+  "title": "Glossy UI consumer configuration",
+  "type": "object",
+  "required": ["schemaVersion", "style", "registry", "tailwind", "aliases", "paths"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "style": { "const": "default" },
+    "registry": { "type": "string", "format": "uri" },
+    "tailwind": {
+      "type": "object",
+      "required": ["css", "theme"],
+      "properties": {
+        "css": { "type": "string" },
+        "theme": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "aliases": {
+      "type": "object",
+      "required": ["components", "ui", "utils"],
+      "properties": {
+        "components": { "type": "string" },
+        "ui": { "type": "string" },
+        "utils": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "registries": {
+      "type": "object",
+      "patternProperties": {
+        "^@[a-z0-9][a-z0-9._-]*$": {
+          "type": "string",
+          "pattern": "\\{name\\}"
+        }
+      },
+      "additionalProperties": false
+    },
+    "paths": {
+      "type": "object",
+      "required": ["ui"],
+      "properties": {
+        "ui": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

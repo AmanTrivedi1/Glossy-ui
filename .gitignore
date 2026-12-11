@@ -6,4 +6,5 @@ dist/
 coverage/
 .turbo/
 .vercel/
+apps/docs/public/r/
 *.tsbuildinfo

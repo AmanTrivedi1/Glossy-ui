@@ -1,0 +1,42 @@
+{
+  "name": "@glossy-ui/cli",
+  "version": "0.1.0",
+  "description": "Install editable Glossy UI component source into Tailwind CSS v4 projects.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AmanTrivedi1/Glossy-ui.git",
+    "directory": "packages/cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "glossy-ui",
+    "react",
+    "components",
+    "tailwindcss",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "type": "module",
+  "main": "./dist/cli.js",
+  "files": [
+    "bin",
+    "dist"
+  ],
+  "bin": {
+    "glossy-ui": "./bin/glossy-ui.mjs"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "pnpm build && node --test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "typescript": "~5.9.3"
+  }
+}

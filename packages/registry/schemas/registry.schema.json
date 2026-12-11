@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glossy-ui.com/schema/registry.json",
+  "description": "A Glossy UI registry catalogue.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string" },
+    "homepage": { "type": "string" },
+    "include": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "https://glossy-ui.com/schema/registry-item.json" }
+    }
+  },
+  "required": ["name", "homepage"],
+  "anyOf": [
+    { "required": ["items"] },
+    { "required": ["include"] }
+  ]
+}

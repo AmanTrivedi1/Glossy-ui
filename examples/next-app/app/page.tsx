@@ -38,6 +38,7 @@ import { TabsTextareaDemo } from "./tabs-textarea-demo";
 import { ToggleDemo } from "./toggle-demo";
 import { ToastDemo } from "./toast-demo";
 import { TooltipDemo } from "./tooltip-demo";
+import { SourceInstallDemo } from "./source-install-demo";
 
 export default function Home() {
   return (
@@ -51,10 +52,11 @@ export default function Home() {
             Component integrations
           </h1>
           <p className="max-w-2xl text-glossy-base text-glossy-foreground/70">
-            This separate Next.js app imports reusable components from the
-            public package entry point.
+            Most examples use the workspace package; the source-install
+            section uses editable files added by the CLI.
           </p>
         </header>
+        <SourceInstallDemo />
         <DialogDemo />
         <AlertDemo />
         <AccordionDemo />

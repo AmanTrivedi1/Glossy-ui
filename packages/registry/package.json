@@ -1,0 +1,20 @@
+{
+  "name": "@glossy-ui/registry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "lint": "node --check scripts/build.mjs && node --check scripts/serve.mjs && node --check scripts/copy-to-docs.mjs",
+    "typecheck": "node --check scripts/build.mjs && node --check scripts/serve.mjs && node --check scripts/copy-to-docs.mjs",
+    "test": "node scripts/build.mjs && node --test"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}

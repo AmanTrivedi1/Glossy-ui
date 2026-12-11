@@ -5,6 +5,15 @@
       "dependsOn": ["^build"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
+    "@glossy-ui/docs#build": {
+      "dependsOn": ["@glossy-ui/registry#build", "^build"],
+      "outputs": [".next/**", "!.next/cache/**", "public/r/**"]
+    },
+    "@glossy-ui/docs#dev": {
+      "dependsOn": ["@glossy-ui/registry#build", "^build"],
+      "cache": false,
+      "persistent": true
+    },
     "@glossy-ui/styles#build": {
       "inputs": ["$TURBO_DEFAULT$", "../react/src/**"]
     },
