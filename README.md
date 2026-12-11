@@ -38,3 +38,7 @@ The registry is generated into `packages/registry/dist` as static JSON and
 editable source files. The CLI and React package are prepared for packing, but
 have not been published. The expected hosting layout and consumer setup are
 documented in [`docs/DISTRIBUTION.md`](docs/DISTRIBUTION.md).
+
+## License
+
+Glossy UI is licensed under the MIT License. See [`LICENSE`](LICENSE).

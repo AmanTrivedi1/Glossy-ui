@@ -5,7 +5,8 @@ Glossy UI uses two separate distribution paths:
 1. **Registry source install:** the CLI copies editable component source and the shared theme into a consumer project. Installed source uses relative imports and does not import from `@glossy-ui/react`.
 2. **React package:** `@glossy-ui/react` is an optional ESM package with declarations and a CSS export.
 
-Neither path is published. No production registry hostname has been selected.
+Neither package path is published. The static production registry is hosted at
+`https://glossy-ui.vercel.app/r/`.
 
 ## Registry architecture
 
@@ -33,7 +34,9 @@ The preview server listens on `http://127.0.0.1:4173/`. Production hosting is st
 
 ## CLI and consumer config
 
-Until a public registry URL and npm release exist, initialize with an explicit registry URL. For local development, use the local preview URL. The CLI package can be built and packed without publishing:
+The CLI defaults to the production registry. For local development, select the
+local preview URL with `--registry`. The CLI package can be built and packed
+without publishing:
 
 ```sh
 pnpm --filter @glossy-ui/cli build
@@ -41,7 +44,12 @@ cd packages/cli
 npm pack --dry-run
 ```
 
-In a consumer project, run `glossy-ui init --registry <local-or-deployed-registry-base-url>`. The base URL serves `registry.json` and individual files such as `button.json`. `init` requires Tailwind CSS v4, writes `glossy-ui.json`, installs the `glossy-theme` item, and adds Tailwind imports/source registration without replacing the existing stylesheet.
+In a consumer project, run `glossy-ui init` to use the production registry, or
+`glossy-ui init --registry <local-registry-base-url>` for local development.
+The base URL serves `registry.json` and individual files such as `button.json`.
+`init` requires Tailwind CSS v4, writes `glossy-ui.json`, installs the
+`glossy-theme` item, and adds Tailwind imports/source registration without
+replacing the existing stylesheet.
 
 The configuration stores the registry base URL, consumer paths, and an item-name template for the `@glossy` namespace:
 
@@ -106,4 +114,4 @@ npm pack --dry-run
 
 ## Release blockers
 
-Before a public release, maintainers must choose and add the repository license, select and configure the registry hostname, verify the Vercel deployment serves `/r/` from `apps/docs/public/r`, and approve npm publishing. This documentation does not claim that public install commands or registry URLs are available.
+Before the first public npm release, maintainers must verify write access to the `@glossy-ui` scope, confirm `@glossy-ui/cli` is available, and approve publishing. The static production registry is hosted at `https://glossy-ui.vercel.app/r/`; npm packages have not been published. The repository is licensed under MIT.

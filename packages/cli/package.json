@@ -2,10 +2,15 @@
   "name": "@glossy-ui/cli",
   "version": "0.1.0",
   "description": "Install editable Glossy UI component source into Tailwind CSS v4 projects.",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/AmanTrivedi1/Glossy-ui.git",
     "directory": "packages/cli"
+  },
+  "homepage": "https://glossy-ui.vercel.app/",
+  "bugs": {
+    "url": "https://github.com/AmanTrivedi1/Glossy-ui/issues"
   },
   "publishConfig": {
     "access": "public"

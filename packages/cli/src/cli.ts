@@ -14,6 +14,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { createInterface } from "node:readline/promises";
 
 const configFileName = "glossy-ui.json";
+const defaultRegistryUrl =
+  "https://glossy-ui.vercel.app/r/registry.json";
 
 type RegistryFile = {
   path: string;
@@ -206,7 +208,7 @@ async function readConsumerConfig(cwd: string): Promise<GlossyConfig> {
   } catch (error) {
     if (isRecord(error) && error.code === "ENOENT") {
       return fail(
-        `Glossy UI is not initialized in this project. Run "glossy-ui init --registry <URL>" first.`,
+        `Glossy UI is not initialized in this project. Run "glossy-ui init" first.`,
       );
     }
     throw error;
@@ -881,12 +883,7 @@ function defaultConfig(
 }
 
 function getRegistryUrl(options: Options, config?: GlossyConfig): URL {
-  const value = options.registry ?? config?.registry;
-  if (!value) {
-    return fail(
-      'A registry URL is required. Pass "--registry <URL>" or initialize the project with a registry.',
-    );
-  }
+  const value = options.registry ?? config?.registry ?? defaultRegistryUrl;
   return normalizeRegistryUrl(value);
 }
 
@@ -963,10 +960,7 @@ async function commandInit(
       config.registry = normalizeRegistryUrl(options.registry).toString();
     }
   } else {
-    if (!options.registry) {
-      fail('A registry URL is required for init. Pass "--registry <URL>".');
-    }
-    config = defaultConfig(normalizeRegistryUrl(options.registry), cssPath, hasSrc);
+    config = defaultConfig(getRegistryUrl(options), cssPath, hasSrc);
   }
   const activeRegistry = getRegistryUrl(options, config);
   const previousSchemaUrl = config.$schema;
@@ -1099,13 +1093,13 @@ function printHelp(): void {
   log(`Glossy UI CLI
 
 Usage:
-  glossy-ui init --registry URL
+  glossy-ui init [--registry URL]
   glossy-ui add <component|@namespace/component|item.json URL...> [--overwrite | --skip-existing] [--no-install]
   glossy-ui list [--registry URL]
   glossy-ui info <component|item.json URL> [--registry URL]
 
 Options:
-  --registry URL      Use a custom registry base URL.
+  --registry URL      Use a custom registry base URL (default: production registry).
   --overwrite         Explicitly replace files with different content.
   --skip-existing     Keep existing files and install only missing files.
   --no-install        Do not install external npm dependencies.
