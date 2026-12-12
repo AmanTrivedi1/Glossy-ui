@@ -19,8 +19,8 @@ export function GettingStarted() {
             Build something that glows.
           </h2>
           <p className="mt-glossy-3 text-glossy-sm text-glossy-foreground/70 sm:text-glossy-base">
-            Explore the Card documentation today. Editable source installation
-            through the CLI and registry is a planned milestone.
+            Initialize a Tailwind CSS v4 project with the CLI, then install
+            components as editable source from the hosted registry.
           </p>
         </div>
 
@@ -46,19 +46,20 @@ export function GettingStarted() {
           <article className="rounded-glossy-xl border border-glossy-border bg-glossy-surface/70 p-glossy-5 sm:p-glossy-6">
             <div className="flex items-center justify-between gap-glossy-3">
               <p className="text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
-                Planned
+                Available now
               </p>
               <span className="rounded-glossy-full border border-glossy-border px-glossy-3 py-glossy-1 text-glossy-xs text-glossy-foreground/70">
                 CLI + registry
               </span>
             </div>
             <h3 className="mt-glossy-3 text-glossy-lg font-semibold">
-              Own the source
+              Install editable source
             </h3>
             <p className="mt-glossy-2 text-glossy-sm text-glossy-foreground/70">
-              The future registry-only install flow will copy editable
-              components into your application. No consumer install command is
-              available yet.
+              <code className="block font-mono">npx @glossy-ui/cli init</code>
+              <code className="mt-glossy-2 block font-mono">
+                npx @glossy-ui/cli add button
+              </code>
             </p>
           </article>
         </div>

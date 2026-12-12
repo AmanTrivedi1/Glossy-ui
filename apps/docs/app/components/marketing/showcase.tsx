@@ -16,7 +16,6 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuShortcut,
   DropdownMenuTrigger,
   Separator,
 } from "@glossy-ui/react";
@@ -31,7 +30,7 @@ export function Showcase() {
       <div className="mb-glossy-6 flex flex-col gap-glossy-3 sm:mb-glossy-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-glossy-xs font-semibold uppercase tracking-[0.18em] text-glossy-primary">
-            The first component
+            Component showcase
           </p>
           <h2
             className="mt-glossy-2 text-glossy-2xl font-semibold tracking-tight sm:text-3xl"
@@ -79,13 +78,17 @@ export function Showcase() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuLabel>Component options</DropdownMenuLabel>
-                  <DropdownMenuItem>
-                    Copy import
-                    <DropdownMenuShortcut>⌘I</DropdownMenuShortcut>
+                  <DropdownMenuItem asChild>
+                    <Link href="/docs/installation">Install components</Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    View source
-                    <DropdownMenuShortcut>⌘U</DropdownMenuShortcut>
+                  <DropdownMenuItem asChild>
+                    <a
+                      href="https://github.com/AmanTrivedi1/Glossy-ui/blob/main/packages/react/src/components/card/card.tsx"
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      View Card source
+                    </a>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -145,7 +148,7 @@ export function Showcase() {
           <Separator />
           <CardFooter className="flex-wrap justify-between pt-glossy-4">
             <span className="text-glossy-xs text-glossy-foreground/70">
-              Canonical component from packages/react
+              Installable as editable source with the CLI
             </span>
             <Link
               className="rounded-glossy-md text-glossy-sm font-medium text-glossy-primary hover:underline focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glossy-focus"

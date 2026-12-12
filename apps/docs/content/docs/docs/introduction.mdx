@@ -42,6 +42,14 @@ The canonical React components live in `packages/react`. They are framework-inde
 
 Shared semantic tokens and material styles are maintained in `packages/styles`. The docs application provides its own theme preference; consumers remain free to choose their own theme-management solution.
 
-## Distribution status
+## Install components
 
-The React and styles packages are currently private workspace packages. Public component installation through a CLI and registry is planned, but is not available yet. See the [installation status](/docs/installation).
+The published `@glossy-ui/cli` installs selected components as editable source
+from the hosted registry. Start with the shared theme, then add a component:
+
+```bash
+npx @glossy-ui/cli init
+npx @glossy-ui/cli add button
+```
+
+See the [installation guide](/docs/installation) for details.

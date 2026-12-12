@@ -13,21 +13,24 @@ A composable surface with default, glass, and elevated variants.
 
 ## Installation
 
-Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+Install Card as editable source with the [Glossy UI CLI](/docs/installation):
+
+```bash
+npx @glossy-ui/cli init
+npx @glossy-ui/cli add card
+```
 
 ## Import
 
 ```tsx title="card-import.tsx"
 import {
-  Button,
   Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-  Separator,
-} from "@glossy-ui/react";
+} from "@/components/ui/card";
 ```
 
 ## Basic usage

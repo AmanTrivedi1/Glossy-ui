@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Current installation status and the supported way to work with Glossy UI today.
+description: Install editable React component source with the Glossy UI CLI and hosted registry.
 ---
 
 <div className="mb-glossy-2 text-glossy-xs font-semibold uppercase tracking-[0.14em] text-glossy-primary">
@@ -9,15 +9,25 @@ description: Current installation status and the supported way to work with Glos
 
 # Installation
 
-Current installation status and the supported way to work with the project today.
+Install Glossy UI components as editable source in your React application.
 
 ## Consumer installation
 
 <div className="rounded-glossy-lg border border-glossy-border bg-glossy-surface/50 p-glossy-4">
   <div className="text-glossy-sm leading-relaxed text-glossy-foreground/75">
-    Glossy UI now has a working monorepo CLI and generated static registry, but neither npm package is published and the public registry host is not configured. Public npx install commands are therefore not available yet. See the <a href="/docs/distribution">Distribution guide</a> for local testing and release prerequisites.
+    Install the published <a href="https://www.npmjs.com/package/@glossy-ui/cli">@glossy-ui/cli</a> from a Tailwind CSS v4 project. The CLI uses the hosted Glossy UI registry by default and copies selected components into your project as editable source.
   </div>
 </div>
+
+```bash title="install-components.sh"
+npx @glossy-ui/cli init
+npx @glossy-ui/cli add button
+```
+
+`init` writes `glossy-ui.json` and installs the shared theme. `add` installs
+the selected component source and its declared registry and npm dependencies.
+Browse the [available components](/components/button) in the documentation
+sidebar.
 
 ## Local development
 
@@ -46,11 +56,12 @@ node packages/cli/bin/glossy-ui.mjs init --registry http://127.0.0.1:4173/
 node packages/cli/bin/glossy-ui.mjs add button
 ```
 
-For a remote registry, use its configured base URL. A public registry URL is
-not available yet. The CLI will refuse to overwrite differing files unless
-explicitly given `--overwrite` or `--skip-existing`.
+The production registry base URL is `https://glossy-ui.vercel.app/r/`. The CLI
+will refuse to overwrite differing files unless explicitly given `--overwrite`
+or `--skip-existing`.
 
-## Future distribution
+## Package model
 
-The React package is prepared for npm packing, but publication remains a
-separate, approval-gated release step.
+The CLI and hosted registry are the consumer installation path. The
+`@glossy-ui/react` package is a private workspace package used by repository
+apps and examples; consumers should not install it from npm.

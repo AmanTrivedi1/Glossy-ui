@@ -3,7 +3,7 @@ const features = [
     number: "01",
     title: "React + TypeScript",
     description:
-      "Reusable, composable components with their canonical source in packages/react.",
+      "Reusable React components written in TypeScript and available as editable source.",
   },
   {
     number: "02",
@@ -77,15 +77,15 @@ export function Features() {
               06
             </p>
             <span className="rounded-glossy-full border border-glossy-border px-glossy-3 py-glossy-1 text-glossy-xs font-medium text-glossy-foreground/70">
-              Planned
+              Available now
             </span>
           </div>
           <h3 className="mt-glossy-4 text-glossy-lg font-semibold">
-            Registry installation
+            CLI + hosted registry
           </h3>
           <p className="mt-glossy-2 text-glossy-sm text-glossy-foreground/70">
-            A source-first CLI and registry are planned. They are not available
-            yet.
+            Initialize projects and install selected components as editable
+            source with their registry-declared dependencies.
           </p>
         </article>
       </div>
