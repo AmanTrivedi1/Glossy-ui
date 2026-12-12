@@ -13,7 +13,11 @@ Empty provides a composable layout for communicating that a page, list, or secti
 
 ## Installation
 
-Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. For local development, install workspace dependencies from the repository root with `pnpm install`.
+```bash
+npx @glossy-ui/cli add empty
+```
+
+Run `npx @glossy-ui/cli init` once in your project before adding components. The CLI installs this component's declared Glossy UI registry dependencies and external npm packages automatically. See the [installation guide](/docs/installation) for project setup.
 
 ## Import
 
@@ -25,8 +29,8 @@ import {
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
-  EmptyTitle,
-} from "@glossy-ui/react";
+  EmptyTitle
+} from "@/components/ui/empty";
 ```
 
 ## Basic usage

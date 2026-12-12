@@ -13,12 +13,19 @@ Radio Group is a form control for choosing one option from a related set. It wra
 
 ## Installation
 
-Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+```bash
+npx @glossy-ui/cli add radio-group
+```
+
+Run `npx @glossy-ui/cli init` once in your project before adding components. The CLI installs this component's declared Glossy UI registry dependencies and external npm packages automatically. See the [installation guide](/docs/installation) for project setup.
 
 ## Import
 
 ```tsx title="radio-group-import.tsx"
-import { RadioGroup, RadioGroupItem } from "@glossy-ui/react";
+import {
+  RadioGroup,
+  RadioGroupItem
+} from "@/components/ui/radio-group";
 ```
 
 ## Basic usage

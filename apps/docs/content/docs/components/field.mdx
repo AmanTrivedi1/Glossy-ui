@@ -13,17 +13,22 @@ The Field family provides composable structure for labels, controls, description
 
 ## Installation
 
-Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. See the [installation status](/docs/installation) for the current supported workflow.
+```bash
+npx @glossy-ui/cli add field
+```
+
+Run `npx @glossy-ui/cli init` once in your project before adding components. The CLI installs this component's declared Glossy UI registry dependencies and external npm packages automatically. See the [installation guide](/docs/installation) for project setup.
 
 ## Import
 
 ```tsx
+// Install these Glossy UI components: npx @glossy-ui/cli add field input
 import {
   Field,
   FieldDescription,
-  FieldLabel,
-  Input,
-} from "@glossy-ui/react";
+  FieldLabel
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 ```
 
 ## Basic usage

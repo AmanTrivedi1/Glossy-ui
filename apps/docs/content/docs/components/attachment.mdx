@@ -13,7 +13,11 @@ Attachment is a composable presentation for files and images in upload lists, ch
 
 ## Installation
 
-The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+```bash
+npx @glossy-ui/cli add attachment
+```
+
+Run `npx @glossy-ui/cli init` once in your project before adding components. The CLI installs this component's declared Glossy UI registry dependencies and external npm packages automatically. See the [installation guide](/docs/installation) for project setup.
 
 ## Import
 
@@ -27,8 +31,8 @@ import {
   AttachmentGroup,
   AttachmentMedia,
   AttachmentTitle,
-  AttachmentTrigger,
-} from "@glossy-ui/react";
+  AttachmentTrigger
+} from "@/components/ui/attachment";
 ```
 
 ## Basic usage

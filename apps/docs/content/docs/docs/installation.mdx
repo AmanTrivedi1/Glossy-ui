@@ -29,6 +29,9 @@ the selected component source and its declared registry and npm dependencies.
 Browse the [available components](/components/button) in the documentation
 sidebar.
 
+The examples use the CLI's default `@/components/ui` import alias. If you
+customize `aliases.ui` in `glossy-ui.json`, update imports to match your alias.
+
 ## Local development
 
 If you already have a checkout of the monorepo, these commands install workspace dependencies and run the documentation app from the repository root:
@@ -62,6 +65,6 @@ or `--skip-existing`.
 
 ## Package model
 
-The CLI and hosted registry are the consumer installation path. The
-`@glossy-ui/react` package is a private workspace package used by repository
-apps and examples; consumers should not install it from npm.
+The CLI and hosted registry are the consumer installation path. The compiled
+React workspace source is private and is used only by repository apps and
+documentation previews; consumers install editable source with the CLI.

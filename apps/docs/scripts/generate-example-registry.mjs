@@ -1,4 +1,4 @@
-import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import {
   basename,
   dirname,
@@ -8,10 +8,16 @@ import {
   sep,
 } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createConsumerImportMap, rewriteConsumerImports } from "./consumer-imports.mjs";
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const examplesRoot = resolve(appRoot, "examples");
 const registryPath = resolve(examplesRoot, "registry.json");
+const reactEntryPath = resolve(appRoot, "../../packages/react/src/index.ts");
+const componentRegistryPath = resolve(
+  appRoot,
+  "../../packages/registry/registry/components.json",
+);
 const outputPath = resolve(appRoot, ".source", "example-registry.ts");
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const exportNamePattern = /^[A-Za-z_$][\w$]*$/;
@@ -96,7 +102,7 @@ function createRegistrySource(entries) {
       entry.language === undefined
         ? ""
         : `\n    language: ${JSON.stringify(entry.language)},`
-    }
+    }\n    consumerSource: ${JSON.stringify(entry.consumerSource)}
   }`,
   );
 
@@ -109,6 +115,7 @@ export type ComponentExample = {
   fileName: string;
   id: string;
   language?: string;
+  consumerSource: string;
   sourceFile: string;
   title?: string;
 };
@@ -128,6 +135,19 @@ export async function generateExampleRegistry() {
     throw new Error("The example registry must be a non-empty array.");
   }
 
+  const [reactEntrySource, componentRegistrySource] = await Promise.all([
+    readFile(reactEntryPath, "utf8"),
+    readFile(componentRegistryPath, "utf8"),
+  ]);
+  const componentRegistry = JSON.parse(componentRegistrySource);
+  if (!Array.isArray(componentRegistry.items)) {
+    throw new Error("The component registry must include an items array.");
+  }
+  const importMap = createConsumerImportMap(
+    reactEntrySource,
+    componentRegistry.items.map((item) => item.name),
+  );
+
   const ids = new Set();
   const entries = [];
   for (const [index, rawEntry] of parsedRegistry.entries()) {
@@ -136,8 +156,15 @@ export async function generateExampleRegistry() {
       throw new Error(`Duplicate example ID "${entry.id}".`);
     }
     ids.add(entry.id);
-    await access(entry.sourcePath);
-    entries.push(entry);
+    const source = await readFile(entry.sourcePath, "utf8");
+    entries.push({
+      ...entry,
+      consumerSource: rewriteConsumerImports(
+        source,
+        importMap,
+        entry.sourceFile,
+      ),
+    });
   }
 
   const generatedSource = createRegistrySource(entries);

@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import {
   Children,
   isValidElement,
@@ -18,7 +16,7 @@ import { CodeBlock } from "./app/components/docs/code-block";
 import { ComponentPreview } from "./app/components/docs/component-preview";
 import { DocsSection } from "./app/components/docs/docs-section";
 
-async function MdxComponentPreview({ name }: { name: string }) {
+function MdxComponentPreview({ name }: { name: string }) {
   if (!Object.prototype.hasOwnProperty.call(exampleRegistry, name)) {
     throw new Error(`Unknown ComponentPreview example "${name}".`);
   }
@@ -26,20 +24,12 @@ async function MdxComponentPreview({ name }: { name: string }) {
   const exampleId = name as ExampleId;
   const example = exampleRegistry[exampleId];
   const Example = example.component;
-  const source = await readFile(
-    resolve(
-      process.cwd(),
-      "examples",
-      example.sourceFile.slice("examples/".length),
-    ),
-    "utf8",
-  );
 
   return (
     <ComponentPreview
       codePanel={
         <CodeBlock
-          code={source}
+          code={example.consumerSource}
           filename={example.fileName}
           language={example.language ?? "tsx"}
         />

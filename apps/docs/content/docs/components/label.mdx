@@ -13,12 +13,16 @@ description: A styled native label associated with a form control.
 
 ## Installation
 
-The public package and CLI are not available yet. For local monorepo development, install workspace dependencies from the repository root with `pnpm install`.
+```bash
+npx @glossy-ui/cli add label
+```
+
+Run `npx @glossy-ui/cli init` once in your project before adding components. The CLI installs this component's declared Glossy UI registry dependencies and external npm packages automatically. See the [installation guide](/docs/installation) for project setup.
 
 ## Import
 
 ```tsx title="label-import.tsx"
-import { Label } from "@glossy-ui/react";
+import { Label } from "@/components/ui/label";
 ```
 
 ## Basic usage

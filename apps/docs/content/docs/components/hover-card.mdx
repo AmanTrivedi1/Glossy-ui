@@ -13,7 +13,11 @@ Hover Card reveals a small preview when a trigger is hovered or receives focus. 
 
 ## Installation
 
-Public consumer installation is not available yet. The component package is private and the planned CLI/registry is not implemented. For local development, install workspace dependencies from the repository root with `pnpm install`.
+```bash
+npx @glossy-ui/cli add hover-card
+```
+
+Run `npx @glossy-ui/cli init` once in your project before adding components. The CLI installs this component's declared Glossy UI registry dependencies and external npm packages automatically. See the [installation guide](/docs/installation) for project setup.
 
 ## Import
 
@@ -21,8 +25,8 @@ Public consumer installation is not available yet. The component package is priv
 import {
   HoverCard,
   HoverCardContent,
-  HoverCardTrigger,
-} from "@glossy-ui/react";
+  HoverCardTrigger
+} from "@/components/ui/hover-card";
 ```
 
 ## Basic usage

@@ -1,15 +1,24 @@
 ---
 title: Distribution
-description: How Glossy UI registry source and the optional React package are distributed.
+description: How the Glossy UI CLI installs editable component source from the hosted registry.
 ---
 
 # Distribution
 
-Glossy UI provides editable source through a static registry and, separately, a compiled React package. Registry-installed components remain in your project and do not import from `@glossy-ui/react`.
+Glossy UI distributes components as editable source through the published CLI and hosted static registry. The CLI copies selected components into your project and installs their declared dependencies.
 
 ## Current availability
 
-The CLI and registry can be built and tested locally. Neither npm package has been published, and a public registry hostname has not been selected. Do not use an assumed public install URL.
+The `@glossy-ui/cli` package is published on npm. The production registry is hosted at `https://glossy-ui.vercel.app/r/`.
+
+Initialize a Tailwind CSS v4 project, then add a component:
+
+```bash
+npx @glossy-ui/cli init
+npx @glossy-ui/cli add button
+```
+
+`init` configures the shared theme and component paths. `add` copies the selected source into the project and recursively installs registry-declared Glossy UI components and external npm dependencies.
 
 ## Build and preview the registry
 
@@ -24,7 +33,7 @@ The generator reads the authored standard catalogue from `packages/registry/regi
 
 The current catalogue contains the 49 implemented components plus the `glossy-theme` support item. It does not contain a Music Player item.
 
-## Initialize a local consumer
+## Test against a local registry
 
 The preview server is available at `http://127.0.0.1:4173/`. Build the CLI in another terminal:
 
@@ -32,36 +41,25 @@ The preview server is available at `http://127.0.0.1:4173/`. Build the CLI in an
 pnpm --filter @glossy-ui/cli build
 ```
 
-Run the CLI with the consumer project as its working directory and the local registry URL:
+From the consumer project directory, point the CLI at the local registry:
 
 ```text
-glossy-ui init --registry http://127.0.0.1:4173/
-glossy-ui add button card
+npx @glossy-ui/cli init --registry http://127.0.0.1:4173/
+npx @glossy-ui/cli add button card
 ```
 
-The commands above show the CLI syntax; run the locally built executable or install its local npm tarball while testing. A published `npx` command is not available yet. `init` requires Tailwind CSS v4 and preserves the existing global CSS while adding the theme import and component `@source`. The CLI recursively installs registry dependencies, supports `--overwrite` and `--skip-existing`, and installs declared npm dependencies.
+`init` requires Tailwind CSS v4 and preserves existing global CSS while adding the theme import and component `@source`. The CLI supports `--overwrite` and `--skip-existing`.
 
 The generated `glossy-ui.json` includes a `registries` map for item-name templates, for example `@glossy` mapping to the selected registry's `{name}.json` endpoint. Consumers can use `glossy-ui add @glossy/button` after initialization. The CLI also accepts direct item URLs.
 
 ## Tailwind CSS v4
 
-The registry theme includes design-token CSS variables, light and dark themes, glass material rules, and specialized styles. The CLI copies these CSS files into the consumer project; the consumer does not need `@glossy-ui/styles`. Tailwind v4 scans the installed source directory through the appended `@source` directive. Existing CSS is retained.
+The registry theme includes design-token CSS variables, light and dark themes, glass material rules, and specialized styles. The CLI installs these CSS files and adds the Tailwind v4 source directive for installed components. Consumers do not need a separate Glossy UI styles package.
 
-The optional React package has a different setup. Import its theme and register its compiled ESM source explicitly; package installation does not generate Tailwind utilities:
+## Internal documentation previews
 
-```css
-@import "tailwindcss";
-@import "@glossy-ui/react/styles.css";
-@source "../../node_modules/@glossy-ui/react/dist";
-```
-
-## Internal React workspace package
-
-`@glossy-ui/react` is a private workspace package used by repository
-applications and examples. It is not published to npm or available for
-consumer installation. External consumers should use the CLI and static
-registry to install editable component source and shared styles.
+The documentation app renders its live previews from the monorepo's canonical React source. Those internal imports are separate from the consumer snippets, which use the local paths created by the CLI.
 
 ## Hosting and release
 
-The generated registry is static and is built into the existing docs site's `public/r` directory for the monorepo build. No separate hosting project is required or created. The production registry is hosted at `https://glossy-ui.vercel.app/r/`. Before npm packages are released, maintainers must verify scope access and package-name availability and approve publishing. The repository is licensed under MIT.
+The generated registry is static and is built into the docs site's `public/r` directory. No separate hosting project is required. The repository is licensed under MIT.
