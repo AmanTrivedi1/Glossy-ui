@@ -3,7 +3,7 @@
 Glossy UI uses two separate distribution paths:
 
 1. **Registry source install:** the CLI copies editable component source and the shared theme into a consumer project. Installed source uses relative imports and does not import from `@glossy-ui/react`.
-2. **React package:** `@glossy-ui/react` is an optional ESM package with declarations and a CSS export.
+2. **Internal React workspace:** `@glossy-ui/react` is used by repository applications and examples; it is private and is not an external consumer distribution path.
 
 Neither package path is published. The static production registry is hosted at
 `https://glossy-ui.vercel.app/r/`.

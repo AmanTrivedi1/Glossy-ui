@@ -2,14 +2,12 @@
   "name": "@glossy-ui/react",
   "version": "0.1.0",
   "description": "Themeable, accessible React components with a Liquid Glass-inspired design language.",
+  "private": true,
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/AmanTrivedi1/Glossy-ui.git",
     "directory": "packages/react"
-  },
-  "publishConfig": {
-    "access": "public"
   },
   "keywords": [
     "react",

@@ -1,15 +1,15 @@
 # @glossy-ui/react
 
-Glossy UI is an ESM React component package. React and React DOM are peer
-dependencies and must be provided by the consuming application.
+This is an internal ESM workspace package used by the documentation site and
+consumer example. It is not published to npm. For external projects, use the
+Glossy UI CLI to install editable component source from the hosted registry.
 
-## Install
+## Workspace usage
 
-```sh
-npm install @glossy-ui/react
-```
+Install workspace dependencies from the repository root with `pnpm install`.
+React and React DOM are peer dependencies provided by the consuming apps.
 
-Import components from the package:
+Workspace consumers can import components from the package:
 
 ```tsx
 import { Button } from "@glossy-ui/react";
